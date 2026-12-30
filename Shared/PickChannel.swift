@@ -14,27 +14,14 @@ struct ChannelEntity: AppEntity {
 struct ChannelQuery: EntityQuery {
     private var all: [ChannelEntity] { (Store.read()?.mine ?? []).map { ChannelEntity(id: $0.id, name: $0.name) } }
     func entities(for ids: [String]) async throws -> [ChannelEntity] { all.filter { ids.contains($0.id) } }
-    func suggestedEntities() async throws -> [ChannelEntity] { all }
+    func suggestedEntities() async throws -> [ChannelEntity] {
+        // An empty list just closes the menu, so say what to do instead.
+        all.isEmpty ? [ChannelEntity(id: "none", name: "Open SubCount and add a channel first")] : all
+    }
 }
 
 struct PickChannel: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "Choose a channel"
-    static let description = IntentDescription("Pick a saved channel, or paste a widget code from SubCount.")
+    static let description = IntentDescription("Pick one of your saved channels.")
     @Parameter(title: "Channel") var channel: ChannelEntity?
-    @Parameter(title: "Widget code") var code: String?
-}
-
-/// "SC1." plus base64 JSON, copied from a channel's page in the app.
-/// Lets the widget work when the sideloading tool blocks shared data.
-struct WidgetCode: Decodable {
-    let id: String
-    let key: String
-    let fmt: String
-
-    init?(_ text: String?) {
-        guard let t = text?.trimmingCharacters(in: .whitespacesAndNewlines), t.hasPrefix("SC1."),
-              let d = Data(base64Encoded: String(t.dropFirst(4))),
-              let c = try? JSONDecoder().decode(WidgetCode.self, from: d) else { return nil }
-        self = c
-    }
 }

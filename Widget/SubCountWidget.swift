@@ -27,24 +27,14 @@ struct Provider: AppIntentTimelineProvider {
     }
 
     private func entry(_ config: PickChannel) async -> CountEntry {
-        let state = Store.read()
-        let code = WidgetCode(config.code)
-        if code == nil, let t = config.code, !t.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return note("That widget code isn’t complete. Copy it again in SubCount.")
+        guard let state = Store.read() else { return note("Open SubCount once to connect this widget") }
+        // A removed channel, or none chosen yet, falls back to the first one.
+        guard let saved = state.mine.first(where: { $0.id == config.channel?.id }) ?? state.mine.first else {
+            return note("Add a channel in SubCount")
         }
-        guard state != nil || code != nil else {
-            return note("In SubCount, open a channel and tap Copy widget code. Paste it in Edit Widget.")
-        }
-        // The app's own settings win when the widget can read them.
-        let key = state.map(\.key).flatMap { $0.isEmpty ? nil : $0 } ?? code?.key ?? ""
-        let fmt = state?.fmt ?? code?.fmt ?? "exact"
-        let mine = state?.mine ?? []
-        guard let id = code?.id ?? config.channel?.id ?? mine.first?.id else { return note("Add a channel in SubCount") }
-        guard let c = await YouTube.channel(id, key: key) ?? mine.first(where: { $0.id == id }) ?? YouTube.last(id) else {
-            return note("Can’t reach YouTube. Trying again soon.")
-        }
+        let c = await YouTube.channel(saved.id, key: state.key) ?? saved
         let avatar = await YouTube.picture(c.pic)
-        return CountEntry(date: Date(), model: CountModel(channel: c, fmt: fmt, avatar: avatar, background: avatar.flatMap(Blur.backdrop)))
+        return CountEntry(date: Date(), model: CountModel(channel: c, fmt: state.fmt, avatar: avatar, background: avatar.flatMap(Blur.backdrop)))
     }
 
     private func note(_ s: String) -> CountEntry { CountEntry(date: Date(), message: s) }
@@ -72,16 +62,9 @@ enum YouTube {
               let item = (try? JSONDecoder().decode(Reply.self, from: d))?.items?.first else { return nil }
         let s = item.statistics
         let pics = item.snippet.thumbnails
-        let c = Channel(id: id, name: item.snippet.title, pic: (pics?["medium"] ?? pics?["default"])?.url ?? "",
-                        subs: s.hiddenSubscriberCount == true ? nil : s.subscriberCount.flatMap(Double.init),
-                        views: s.viewCount.flatMap(Double.init) ?? 0)
-        if let d = try? JSONEncoder().encode(c) { UserDefaults.standard.set(d, forKey: "last." + id) }
-        return c
-    }
-
-    /// The last numbers this widget loaded, for when it is offline.
-    static func last(_ id: String) -> Channel? {
-        UserDefaults.standard.data(forKey: "last." + id).flatMap { try? JSONDecoder().decode(Channel.self, from: $0) }
+        return Channel(id: id, name: item.snippet.title, pic: (pics?["medium"] ?? pics?["default"])?.url ?? "",
+                       subs: s.hiddenSubscriberCount == true ? nil : s.subscriberCount.flatMap(Double.init),
+                       views: s.viewCount.flatMap(Double.init) ?? 0)
     }
 
     /// Profile picture, kept on disk so the widget still looks right offline.

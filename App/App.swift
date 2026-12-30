@@ -114,7 +114,6 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
             clean = v == "1"
             setNeedsStatusBarAppearanceUpdate()
             setNeedsUpdateOfHomeIndicatorAutoHidden()
-        case "copy": UIPasteboard.general.string = v
         case "tap": UIImpactFeedbackGenerator(style: .light).impactOccurred()
         case "win": UINotificationFeedbackGenerator().notificationOccurred(.success)
         case "open":

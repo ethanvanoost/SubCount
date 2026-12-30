@@ -18,9 +18,10 @@ struct AppState: Codable {
     static func parse(_ data: Data) -> AppState? { try? JSONDecoder().decode(AppState.self, from: data) }
 }
 
-/// Moves the app's state to the widget.
-/// Sideloading tools rename app groups, so the real group name is read from the signing profile.
-/// A shared keychain item is the fallback when no group is available.
+/// Moves the app's state to the widget, by whichever route the install allows.
+/// - AltStore, SideStore and Xcode provide an app group, often renamed, so its real name is read from the signature.
+/// - Sideloadly with a free Apple ID provides none. It signs the app and widget with one keychain group,
+///   literally named "TEAMID.*", which both can use.
 enum Store {
     private static let file = "state.json"
 
@@ -28,17 +29,17 @@ enum Store {
     @discardableResult static func write(_ data: Data) -> Bool {
         var ok = false
         if let u = groupURL { ok = (try? data.write(to: u.appendingPathComponent(file), options: .atomic)) != nil }
-        return keychainWrite(data) || ok
+        return Keychain.write(data) || ok
     }
 
     static func read() -> AppState? {
         if let u = groupURL, let d = try? Data(contentsOf: u.appendingPathComponent(file)), let s = AppState.parse(d) { return s }
-        return keychainRead().flatMap(AppState.parse)
+        return Keychain.read().flatMap(AppState.parse)
     }
 
     static let groupURL: URL? = {
         var names = Bundle.main.object(forInfoDictionaryKey: "ALTAppGroups") as? [String] ?? []
-        names += entitlements["com.apple.security.application-groups"] as? [String] ?? []
+        names += Signature.list("com.apple.security.application-groups")
         names.append("group.com.subcount.viewer")
         let ours = names.filter { $0.contains("subcount") } + names.filter { !$0.contains("subcount") }
         for n in ours {
@@ -47,41 +48,82 @@ enum Store {
         return nil
     }()
 
-    /// Entitlements listed in the provisioning profile that the sideloading tool embeds.
-    private static let entitlements: [String: Any] = {
+}
+
+/// What the installed app is really allowed to use, after the sideloading tool re-signed it.
+enum Signature {
+    static func list(_ key: String) -> [String] {
+        var out: [String] = []
+        for source in [signed, profile] {
+            for v in source[key] as? [String] ?? [] where !out.contains(v) { out.append(v) }
+        }
+        return out
+    }
+
+    /// Entitlements inside this program's own code signature.
+    private static let signed: [String: Any] = {
+        guard let u = Bundle.main.executableURL, let d = try? Data(contentsOf: u, options: .mappedIfSafe) else { return [:] }
+        let magic = Data([0xFA, 0xDE, 0x71, 0x71])
+        var from = d.startIndex
+        while let m = d.range(of: magic, in: from..<d.endIndex) {
+            from = m.upperBound
+            guard m.upperBound + 4 <= d.endIndex else { break }
+            let size = d[m.upperBound..<m.upperBound + 4].reduce(0) { $0 << 8 | Int($1) }
+            guard size > 8, m.lowerBound + size <= d.endIndex else { continue }
+            if let e = plist(d.subdata(in: m.upperBound + 4..<m.lowerBound + size)) { return e }
+        }
+        return [:]
+    }()
+
+    /// Entitlements listed in the provisioning profile.
+    private static let profile: [String: Any] = {
         guard let u = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision"),
               let d = try? Data(contentsOf: u),
               let a = d.range(of: Data("<?xml".utf8)),
-              let b = d.range(of: Data("</plist>".utf8), in: a.lowerBound..<d.endIndex),
-              let p = try? PropertyListSerialization.propertyList(from: d.subdata(in: a.lowerBound..<b.upperBound), format: nil),
-              let e = (p as? [String: Any])?["Entitlements"] as? [String: Any] else { return [:] }
-        return e
+              let b = d.range(of: Data("</plist>".utf8), in: a.lowerBound..<d.endIndex) else { return [:] }
+        return plist(d.subdata(in: a.lowerBound..<b.upperBound))?["Entitlements"] as? [String: Any] ?? [:]
     }()
 
-    private static var keychainQuery: [CFString: Any]? {
-        guard let team = entitlements["com.apple.developer.team-identifier"] as? String else { return nil }
-        return [kSecClass: kSecClassGenericPassword,
-                kSecAttrService: "subcount.state",
-                kSecAttrAccount: "state",
-                kSecAttrAccessGroup: team + ".com.subcount.shared"]
+    private static func plist(_ d: Data) -> [String: Any]? {
+        (try? PropertyListSerialization.propertyList(from: d, format: nil)) as? [String: Any]
     }
+}
 
-    private static func keychainWrite(_ data: Data) -> Bool {
-        guard var q = keychainQuery else { return false }
-        let updated = SecItemUpdate(q as CFDictionary, [kSecValueData: data] as CFDictionary)
-        if updated == errSecItemNotFound {
+enum Keychain {
+    private static let item: [CFString: Any] = [kSecClass: kSecClassGenericPassword,
+                                                kSecAttrService: "subcount.state",
+                                                kSecAttrAccount: "state"]
+
+    /// Stores the data in every keychain group this app may use.
+    /// Returns true when one of them is more than the app's private group.
+    static func write(_ data: Data) -> Bool {
+        // Without a group, an update reaches every copy.
+        SecItemUpdate(item as CFDictionary, [kSecValueData: data] as CFDictionary)
+        let groups: [String?] = [nil] + Signature.list("keychain-access-groups")
+        for g in groups {
+            var q = item
             q[kSecValueData] = data
             q[kSecAttrAccessible] = kSecAttrAccessibleAfterFirstUnlock
-            return SecItemAdd(q as CFDictionary, nil) == errSecSuccess
+            if let g { q[kSecAttrAccessGroup] = g }
+            SecItemAdd(q as CFDictionary, nil)   // fails harmlessly when it exists or the group is not allowed
         }
-        return updated == errSecSuccess
+        let own = Bundle.main.bundleIdentifier ?? ""
+        return copies().contains { ($0[kSecAttrAccessGroup as String] as? String).map { !$0.hasSuffix(own) } ?? false }
     }
 
-    private static func keychainRead() -> Data? {
-        guard var q = keychainQuery else { return nil }
+    static func read() -> Data? {
+        func date(_ i: [String: Any]) -> Date { i[kSecAttrModificationDate as String] as? Date ?? .distantPast }
+        return copies().max { date($0) < date($1) }?[kSecValueData as String] as? Data
+    }
+
+    private static func copies() -> [[String: Any]] {
+        var q = item
+        q[kSecMatchLimit] = kSecMatchLimitAll
+        q[kSecReturnAttributes] = true
         q[kSecReturnData] = true
         var out: CFTypeRef?
-        return SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess ? out as? Data : nil
+        guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess else { return [] }
+        return out as? [[String: Any]] ?? []
     }
 }
 
