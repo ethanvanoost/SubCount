@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>SubCount</title>
+<style>
+:root{--ink:#08080a;--text:#fff;--dim:rgba(255,255,255,.62);--round:ui-rounded,-apple-system,system-ui,sans-serif;
+--t:max(env(safe-area-inset-top),14px);--b:max(env(safe-area-inset-bottom),16px);--l:max(env(safe-area-inset-left),18px);--r:max(env(safe-area-inset-right),18px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--text);font:17px/1.35 -apple-system,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit;border:0;background:none;outline:none}
+input{-webkit-user-select:text;user-select:text}
+button{cursor:pointer}
+[hidden]{display:none!important}
+
+/* backdrop: the channel's own picture, blurred */
+#bg{position:fixed;inset:-14%;z-index:0;background:var(--ink)}
+#bg i{position:absolute;inset:0;background:center/cover;filter:blur(60px) saturate(1.7) brightness(.6);opacity:0;transition:opacity .7s}
+#bg i.on{opacity:1}
+#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.08),rgba(0,0,0,.34))}
+
+.screen{position:fixed;inset:0;z-index:1;overflow-y:auto;-webkit-overflow-scrolling:touch;transition:opacity .28s,transform .38s cubic-bezier(.2,.9,.25,1)}
+.screen.off{opacity:0;pointer-events:none;transform:scale(.965);visibility:hidden;transition:opacity .2s,transform .3s,visibility 0s .3s}
+.wrap{max-width:656px;margin:0 auto;padding:calc(var(--t) + 8px) var(--r) calc(var(--b) + 16px) var(--l)}
+
+/* glass: only on things you can press */
+.glass{position:relative;background:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:0 6px 24px rgba(0,0,0,.2),inset 0 1px 1px rgba(255,255,255,.22),inset 0 -1px 1px rgba(255,255,255,.07)}
+button{transition:transform .35s cubic-bezier(.2,1.6,.4,1),background .2s,opacity .2s}
+button.glass:active,.main:active{transform:scale(1.05)}
+.pill{height:54px;padding:0 24px;border-radius:27px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap}
+.pill.wide{width:100%}
+.pill.small{height:46px;padding:0 19px}
+.main{background:#fff;color:#0a0a0c}
+.round{width:46px;height:46px;border-radius:50%;display:inline-grid;place-items:center;flex:none;padding:0}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card{border-radius:26px;background:rgba(255,255,255,.085)}
+
+.top{display:flex;align-items:center;gap:10px;height:46px;margin-bottom:18px;position:sticky;top:calc(var(--t) + 8px);z-index:3;pointer-events:none}
+.top button{pointer-events:auto}.top .sp{flex:1}
+h1{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1;margin-bottom:16px}
+.search{display:flex;align-items:center;height:48px;border-radius:24px;padding:0 6px 0 15px;gap:9px;background:rgba(255,255,255,.1);margin-bottom:20px}
+.search svg{color:var(--dim);width:20px}
+.search input{flex:1;min-width:0;height:100%}
+::placeholder{color:rgba(255,255,255,.55)}
+.search .x{width:38px;height:38px;display:grid;place-items:center;padding:0;flex:none}
+.note{color:var(--dim);margin:4px 2px 0;max-width:34em}
+.err{margin-bottom:16px;padding:14px 18px;border-radius:20px;font-size:15px;background:rgba(255,69,58,.24)}
+.av{border-radius:50%;object-fit:cover;background:rgba(255,255,255,.14);flex:none}
+
+/* my channels: every card wears its channel's picture */
+.mine{display:grid;gap:10px}
+.ch{position:relative;isolation:isolate;overflow:hidden;width:100%;height:96px;border-radius:28px;display:flex;align-items:center;gap:15px;padding:0 18px;text-align:left;background:#1b1b1f}
+.ch:active{transform:scale(.975)}
+.ch .bk{position:absolute;inset:-30px;z-index:-1;background:center/cover;filter:blur(26px) saturate(1.7) brightness(.58)}
+.ch .av{width:58px;height:58px}
+.ch div{flex:1;min-width:0}
+.ch span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:500;color:rgba(255,255,255,.88)}
+.ch b{display:block;white-space:nowrap;font:700 27px/1.15 var(--round);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.ch b small{font:500 15px var(--round);letter-spacing:0;color:rgba(255,255,255,.78);margin-left:5px}
+.ch .rm{width:32px;height:32px;border-radius:50%;background:#ff453a;display:grid;place-items:center;flex:none}
+.ch .rm svg{width:18px;stroke-width:3}
+
+.row{width:100%;display:flex;align-items:center;gap:14px;padding:10px 2px;text-align:left;min-height:70px;border-radius:18px}
+.row:active{background:rgba(255,255,255,.08)}
+.row .av{width:50px;height:50px}
+.row div{flex:1;min-width:0}
+.row b,.row span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row b{font-weight:600}.row span{color:var(--dim);font-size:15px}
+.row .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.13)}
+.row .ic svg{width:19px}
+.row .ic.on{background:#fff;color:#0a0a0c}
+
+.hero{text-align:center;padding:4px 0 26px}
+.hero .av{width:128px;height:128px;box-shadow:0 14px 44px rgba(0,0,0,.35)}
+.hero h1{margin:18px 0 0;overflow-wrap:anywhere;font-size:30px}
+.hero p{overflow-wrap:anywhere;color:rgba(255,255,255,.78);margin-top:4px}
+.stats{padding:4px 20px;margin-bottom:18px;background:rgba(0,0,0,.2)}
+.stats div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:15px 0}
+.stats div+div{box-shadow:inset 0 .5px rgba(255,255,255,.18)}
+.stats span{color:rgba(255,255,255,.78)}
+.stats b{font:600 21px var(--round);font-variant-numeric:tabular-nums}
+.stack{display:grid;gap:12px}
+
+/* settings */
+.box{padding:18px 20px;margin-bottom:16px}
+.box h3{font-size:17px;margin-bottom:4px}
+.box p,.box li{color:var(--dim);font-size:15px}
+.box ol{padding-left:20px;margin:10px 0 16px}.box li{margin:5px 0}
+.field{display:block;width:100%;height:50px;border-radius:18px;background:rgba(0,0,0,.26);padding:0 16px;margin:12px 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.26);border-radius:22px;padding:4px;margin-top:14px;position:relative}
+.seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:18px;background:rgba(255,255,255,.27);transition:transform .4s cubic-bezier(.2,1.3,.4,1)}
+.seg.short::before{transform:translateX(100%)}
+.seg button{position:relative;padding:9px 4px;line-height:1.25;font-weight:600}
+.seg small{display:block;font-weight:400;color:var(--dim);font-size:13px}
+
+/* live */
+#live{display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:0 var(--r) 0 var(--l)}
+#live .who{display:flex;flex-direction:column;align-items:center;gap:14px;font-weight:600;font-size:21px;max-width:100%;text-align:center}
+#live .who .av{width:92px;height:92px;box-shadow:0 14px 44px rgba(0,0,0,.4)}
+#count{display:block;padding:20px 6px 12px;margin-top:8px;max-width:100%}
+#num{display:flex;justify-content:center;font-family:ui-rounded,-apple-system,system-ui,sans-serif;font-weight:700;line-height:1.12;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#num .d{height:1.12em;overflow:hidden;display:block}
+#num .d>i{display:block;font-style:normal;transition:transform 1s cubic-bezier(.2,.9,.2,1)}
+#num .d>i>em{display:block;height:1.12em;font-style:normal;text-align:center}
+#lab{display:block;color:rgba(255,255,255,.8);font-size:19px;margin-top:4px}
+#goal{width:min(460px,86%);margin-top:20px}
+#goal .bar{height:12px;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.24)}
+#goal .bar i{display:block;height:100%;width:0;border-radius:7px;background:#fff;transition:width 1s cubic-bezier(.2,.9,.2,1)}
+#goal p{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:15px;color:rgba(255,255,255,.8);font-variant-numeric:tabular-nums}
+#lerr{position:absolute;left:var(--l);right:var(--r);bottom:calc(var(--b) + 84px);text-align:center;font-size:15px;color:#ffd0cf}
+.chrome{position:absolute;left:var(--l);right:var(--r);display:flex;justify-content:space-between;align-items:center;transition:opacity .3s,transform .45s cubic-bezier(.2,1.2,.4,1),visibility 0s}
+.chrome.t{top:calc(var(--t) + 8px)}.chrome.b{bottom:var(--b);justify-content:center}
+.clean .chrome{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .3s,visibility 0s .3s}
+.clean .chrome.t{transform:translateY(-16px)}.clean .chrome.b{transform:translateY(16px)}
+@media (max-height:480px){#live .who{flex-direction:row;font-size:18px}#live .who .av{width:44px;height:44px}#count{padding:4px 6px;margin:0}#goal{margin-top:6px}.chrome.b{justify-content:flex-end;left:auto}#lerr{bottom:var(--b)}}
+
+/* goal sheet */
+#sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:calc(var(--t) + 70px) 16px 16px;background:rgba(0,0,0,.35);transition:opacity .25s;overflow:auto}
+#sheet.off{opacity:0;visibility:hidden;pointer-events:none}
+#sheet .card{width:100%;max-width:420px;padding:22px;background:rgba(44,44,48,.94)}
+#sheet h3{font-size:21px}
+#sheet .field{font:600 22px ui-rounded,-apple-system,sans-serif;height:56px}
+.two{display:flex;gap:10px}.two .pill{flex:1;padding:0 12px}
+.spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:s .8s linear infinite;margin:32px auto}
+@keyframes s{to{transform:rotate(1turn)}}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="bg"><i></i><i></i></div>
+
+<main id="home" class="screen"><div class="wrap">
+  <div class="top"><button class="glass pill small" id="edit">Edit</button><span class="sp"></span><button class="glass round" id="openSet" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button><button class="glass round" id="openAdd" aria-label="Add channel"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  <h1>My Channels</h1>
+  <form class="search" id="hForm" action="#">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="hQ" type="text" inputmode="search" enterkeyhint="search" placeholder="Search YouTube channels" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search YouTube channels">
+    <button type="button" class="x" id="hX" aria-label="Clear" hidden><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+  </form>
+  <div id="hErr" class="err" hidden></div>
+  <div id="hOut"></div>
+  <div id="mine"></div>
+</div></main>
+
+<section id="add" class="screen off"><div class="wrap">
+  <div class="top"><button class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
+  <h1>Add a channel</h1>
+  <form class="search" id="aForm" action="#">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="aQ" type="text" inputmode="search" enterkeyhint="search" placeholder="Channel name or link" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Channel name or link">
+    <button type="button" class="x" id="aX" aria-label="Clear" hidden><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+  </form>
+  <div id="aErr" class="err" hidden></div>
+  <div id="aOut"></div>
+</div></section>
+
+<section id="chan" class="screen off"><div class="wrap">
+  <div class="top"><button class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
+  <div class="hero"><img class="av" id="cAv" alt=""><h1 id="cName"></h1><p id="cHan"></p></div>
+  <div class="card stats"><div><span>Subscribers</span><b id="cSub"></b></div><div><span>Total views</span><b id="cView"></b></div><div><span>Videos</span><b id="cVid"></b></div></div>
+  <div class="stack"><button class="pill wide main" id="goLive">View live subscriber count</button><button class="pill wide glass" id="togMine"></button></div>
+</div></section>
+
+<section id="live" class="screen off">
+  <div class="who"><img class="av" id="lAv" alt=""><span id="lName"></span></div>
+  <button id="count"><span id="num"></span><span id="lab"></span></button>
+  <div id="goal" hidden><div class="bar"><i></i></div><p><span id="gLeft"></span><span id="gOf"></span></p></div>
+  <div id="lerr"></div>
+  <div class="chrome t"><button class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
+  <div class="chrome b"><button class="glass pill" id="setGoal"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/></svg><span id="setGoalT">Set a goal</span></button></div>
+</section>
+
+<section id="settings" class="screen off"><div class="wrap">
+  <div class="top"><button class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
+  <h1>Settings</h1>
+  <div class="card box"><h3>Number style</h3><p>Used everywhere in the app.</p>
+    <div class="seg" id="seg"><button data-v="exact">Exact<small>1.894.000</small></button><button data-v="short">Compact<small>1.89M</small></button></div>
+    <p style="margin-top:14px">YouTube only shares subscriber counts rounded to 3 digits, so 1.432.231 arrives as 1.430.000. Total views are not rounded.</p></div>
+  <div class="card box"><h3>YouTube API key</h3><p>Saved only on this device.</p>
+    <input class="field" id="key" type="password" placeholder="Paste your key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="YouTube API key">
+    <button class="pill wide main" id="saveKey">Save key</button><p id="keyMsg" style="margin-top:12px" hidden></p></div>
+  <div class="card box" id="how"><h3>Get a free key</h3>
+    <ol><li>Open Google Cloud and create a project</li><li>In the Library, enable YouTube Data API v3</li><li>In Credentials, create an API key</li><li>Copy it and paste it above</li></ol>
+    <button class="pill wide glass" id="openGC">Open Google Cloud</button></div>
+</div></section>
+
+<div id="sheet" class="off"><form class="card" id="gform" action="#"><h3 id="gTitle"></h3>
+  <input class="field" id="gIn" type="text" inputmode="numeric" autocomplete="off" aria-label="Goal">
+  <div class="two"><button type="button" class="pill glass" id="gClear"></button><button class="pill main">Save goal</button></div></form></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const native=(a,v)=>{try{webkit.messageHandlers.app.postMessage({a,v:v??''})}catch(e){}};
+const POLL=10000;
+let S={key:'',fmt:'exact',goals:{}};
+try{Object.assign(S,JSON.parse(window.__saved||localStorage.getItem('s')||'{}'))}catch(e){}
+if(!S.mine)S.mine=S.recent||[];
+delete S.recent;
+function save(){const j=JSON.stringify(S);native('save',j);try{localStorage.setItem('s',j)}catch(e){}}
+
+/* numbers */
+const dots=n=>String(Math.trunc(n)).replace(/\B(?=(\d{3})+$)/g,'.');
+function short(n){for(const [u,s] of [[1e9,'B'],[1e6,'M'],[1e3,'K']])if(n>=u){const h=Math.floor(n*100/u);return String(h/100)+s}return String(n)}
+const fmt=n=>n==null?'Hidden':S.fmt==='exact'?dots(n):short(n);
+
+/* YouTube */
+class ApiError extends Error{constructor(m,r){super(m);this.reason=r}}
+async function yt(path,p,key=S.key){
+  if(!key)throw new ApiError('Add your YouTube API key in Settings first.','nokey');
+  let r,j;
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+  try{r=await fetch('https://www.googleapis.com/youtube/v3/'+path+'?'+new URLSearchParams({...p,key}),{signal:c.signal,cache:'no-store'});j=await r.json()}
+  catch(e){throw new ApiError('Can’t reach YouTube. Check your internet connection.','net')}
+  finally{clearTimeout(t)}
+  if(!r.ok){
+    const e=j.error||{},why=(e.errors&&e.errors[0]&&e.errors[0].reason)||'',det=JSON.stringify(e);
+    if(/quota|rateLimit/i.test(why)||r.status===429)throw new ApiError('Today’s free YouTube limit is used up. It resets at midnight Pacific time.','quota');
+    if(/API_KEY_INVALID|API key not valid|API_KEY_EXPIRED/i.test(det)||why==='keyInvalid')throw new ApiError('That API key isn’t valid. Copy it again from Google Cloud and paste it in Settings.','key');
+    if(/accessNotConfigured|SERVICE_DISABLED/i.test(det))throw new ApiError('YouTube Data API v3 isn’t enabled for this key yet. Enable it in Google Cloud, then wait a few minutes.','key');
+    if(/BLOCKED/i.test(det)||r.status===403)throw new ApiError('This key’s restrictions block the app. In Google Cloud set application restrictions to None and allow YouTube Data API v3.','key');
+    throw new ApiError('YouTube returned an error ('+r.status+'). Try again.','http')}
+  return j}
+const map=c=>({id:c.id,name:c.snippet.title,handle:c.snippet.customUrl||'',pic:(c.snippet.thumbnails.medium||c.snippet.thumbnails.default||{}).url||'',subs:c.statistics.hiddenSubscriberCount?null:+(c.statistics.subscriberCount||0),views:+(c.statistics.viewCount||0),videos:+(c.statistics.videoCount||0)});
+const chans=async p=>((await yt('channels',{part:'snippet,statistics',...p})).items||[]).map(map);
+async function byName(q){
+  const ids=((await yt('search',{part:'snippet',type:'channel',maxResults:12,q})).items||[]).map(i=>i.id.channelId).filter(Boolean);
+  if(!ids.length)return[];
+  const l=await chans({id:ids.join(','),maxResults:50});
+  return ids.map(i=>l.find(c=>c.id===i)).filter(Boolean)}
+async function byVideo(id){
+  const v=((await yt('videos',{part:'snippet',id})).items||[])[0];
+  return v?chans({id:v.snippet.channelId}):[]}
+async function lookup(raw){
+  const q=raw.trim();
+  if(/^UC[\w-]{22}$/.test(q))return chans({id:q});
+  if(/^@\S+$/.test(q))return chans({forHandle:q});
+  const m=q.match(/(?:https?:\/\/)?(?:[\w-]+\.)?(youtube\.com|youtu\.be)(\/[^\s]*)?/i);
+  if(!m)return byName(q);
+  let u;try{u=new URL('https://'+m[1]+(m[2]||'/'))}catch(e){return[]}
+  let seg=u.pathname.split('/').filter(Boolean).map(s=>{try{return decodeURIComponent(s)}catch(e){return s}});
+  if(/youtu\.be/i.test(m[1]))return seg[0]?byVideo(seg[0]):[];
+  if(!seg.length)return[];
+  if(seg[0]==='channel')return seg[1]?chans({id:seg[1]}):[];
+  if(seg[0]==='user')return seg[1]?chans({forUsername:seg[1]}):[];
+  if(seg[0]==='watch')return u.searchParams.get('v')?byVideo(u.searchParams.get('v')):[];
+  if(seg[0]==='shorts'||seg[0]==='live')return seg[1]?byVideo(seg[1]):[];
+  if(seg[0][0]==='@')return chans({forHandle:seg[0]});
+  const n=seg[0]==='c'?seg[1]:seg[0];
+  if(!n)return[];
+  const l=await chans({forHandle:'@'+n});
+  return l.length?l:byName(n)}
+
+/* navigation */
+let stack=['home'],cur=null,homeT=0;
+function show(){const top=stack[stack.length-1];
+  for(const s of ['home','add','chan','live','settings'])$(s).classList.toggle('off',s!==top);
+  native('awake',top==='live'?'1':'0');
+  if(top==='live')startLive();else{stopLive();native('clean','0')}
+  backdrop(top==='chan'||top==='live'?cur.pic:'');
+  clearInterval(homeT);if(top==='home'){refresh();homeT=setInterval(refresh,60000)}}
+function go(s){document.activeElement&&document.activeElement.blur();stack.push(s);$(s).scrollTop=0;show()}
+function back(){if(stack.length>1){stack.pop();const t=stack[stack.length-1];if(t==='chan')fillChan();if(t==='home'){A.reset();H.draw();home()}if(t==='add')A.draw();show()}}
+document.querySelectorAll('.back').forEach(b=>b.onclick=e=>{e.stopPropagation();native('tap');back()});
+let bgUrl='',bgI=0;
+function backdrop(u){u=u||'';if(u===bgUrl)return;bgUrl=u;const l=document.querySelectorAll('#bg i');l[bgI].classList.remove('on');if(!u)return;bgI^=1;l[bgI].style.backgroundImage='url('+JSON.stringify(u)+')';l[bgI].classList.add('on')}
+
+/* my channels */
+const isMine=id=>S.mine.some(x=>x.id===id);
+function toggleMine(c){S.mine=isMine(c.id)?S.mine.filter(x=>x.id!==c.id):[...S.mine,c];save()}
+const icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>',PLUS='M12 5v14M5 12h14',CHECK='m5 12.5 4.5 4.5L19 7.5',CHEV='m9 5 7 7-7 7';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const avatar=c=>{const i=new Image();i.className='av';i.alt='';i.src=c.pic;return i};
+let editing=false;
+function home(){const o=$('mine');o.replaceChildren();o.hidden=H.active();
+  if(!S.mine.length)editing=false;
+  $('edit').hidden=!S.mine.length||H.active();$('edit').textContent=editing?'Done':'Edit';
+  if(!S.mine.length){
+    o.append(el('p','note',S.key?'Channels you add show up here with their subscriber count.':'Add your free YouTube API key, then add your first channel.'));
+    const b=el('button','pill main wide',S.key?'Add a channel':'Add API key');b.style.marginTop='18px';b.onclick=()=>S.key?openAdd():openSet();o.append(b);return}
+  const g=el('div','mine');
+  for(const c of S.mine){const b=el('button','ch'),k=el('i','bk'),t=el('div'),n=el('b','',fmt(c.subs));
+    if(c.pic)k.style.backgroundImage='url('+JSON.stringify(c.pic)+')';
+    if(c.subs!=null)n.append(el('small','','subs'));
+    t.append(el('span','',c.name),n);b.append(k,avatar(c),t);
+    if(editing){b.insertAdjacentHTML('beforeend','<i class="rm">'+icon('M6 12h12')+'</i>');b.setAttribute('aria-label','Remove '+c.name)}
+    b.onclick=()=>{native('tap');if(editing){toggleMine(c);home()}else openChan(c)};
+    g.append(b)}
+  o.append(g)}
+async function refresh(){if(!S.key||!S.mine.length||document.hidden)return;
+  try{const ids=S.mine.map(c=>c.id),got=[];
+    for(let i=0;i<ids.length;i+=50)got.push(...await chans({id:ids.slice(i,i+50).join(','),maxResults:50}));
+    S.mine=S.mine.map(c=>got.find(x=>x.id===c.id)||c);save();if(stack[stack.length-1]==='home')home()}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&stack[stack.length-1]==='home')refresh()});
+
+/* search, used on the home and add screens */
+function searcher(p,adding,changed){
+  let list=null,busy=false,seq=0;const q=$(p+'Q'),err=$(p+'Err'),out=$(p+'Out');
+  const fail=m=>{err.hidden=!m;err.textContent=m||''};
+  function draw(){out.replaceChildren();$(p+'X').hidden=!q.value;
+    if(busy)out.append(el('div','spin'));
+    else if(list&&!list.length)out.append(el('p','note','No channel found. Check the spelling, or paste the channel’s link.'));
+    else if(list)for(const c of list){const b=el('button','row'),t=el('div'),on=isMine(c.id);
+      t.append(el('b','',c.name),el('span','',c.subs==null?'Subscriber count hidden':fmt(c.subs)+' subscribers'));b.append(avatar(c),t);
+      b.insertAdjacentHTML('beforeend',adding?'<i class="ic'+(on?' on':'')+'">'+icon(on?CHECK:PLUS)+'</i>':'<i>'+icon(CHEV)+'</i>');
+      if(adding){b.setAttribute('aria-label',(on?'Remove ':'Add ')+c.name);b.setAttribute('aria-pressed',on)}
+      b.onclick=()=>{native('tap');if(adding){toggleMine(c);draw()}else openChan(c)};out.append(b)}
+    else if(adding)out.append(el('p','note','Type a name, or paste a youtube.com link.'));
+    changed&&changed()}
+  function reset(){seq++;busy=false;list=null;q.value='';fail();draw()}
+  $(p+'Form').onsubmit=async e=>{e.preventDefault();const v=q.value.trim();if(!v)return;q.blur();fail();const me=++seq;busy=true;draw();
+    let r=null;try{r=await lookup(v)}catch(x){if(me===seq)fail(x instanceof ApiError?x.message:'Something went wrong. Try again.')}
+    if(me!==seq)return;busy=false;list=r;draw()};
+  q.oninput=()=>{$(p+'X').hidden=!q.value;if(!q.value)reset()};
+  $(p+'X').onclick=()=>{reset();q.focus()};
+  return{draw,reset,active:()=>busy||!!list}}
+const H=searcher('h',false,()=>home()),A=searcher('a',true);
+function openSet(){native('tap');fillSet();go('settings')}
+function openAdd(){native('tap');A.reset();go('add');$('aQ').focus()}
+$('openSet').onclick=openSet;$('openAdd').onclick=openAdd;
+$('edit').onclick=()=>{native('tap');editing=!editing;home()};
+
+/* channel */
+/* keep a saved channel's numbers fresh */
+function remember(c){const i=S.mine.findIndex(x=>x.id===c.id);if(i>=0){S.mine[i]=c;save()}}
+function fillChan(){$('cAv').src=cur.pic;$('cName').textContent=cur.name;$('cHan').textContent=cur.handle;$('cSub').textContent=fmt(cur.subs);$('cView').textContent=fmt(cur.views);$('cVid').textContent=fmt(cur.videos);
+  const on=isMine(cur.id);$('togMine').innerHTML=icon(on?CHECK:PLUS)+(on?'In My Channels':'Add to My Channels')}
+$('togMine').onclick=()=>{native('tap');toggleMine(cur);fillChan()};
+function openChan(c){cur=c;remember(c);fillChan();go('chan');
+  chans({id:c.id}).then(l=>{if(l[0]&&cur.id===c.id){cur=l[0];remember(cur);fillChan()}}).catch(()=>{})}
+$('goLive').onclick=()=>{native('tap');metric='subs';clean(false);$('lAv').src=cur.pic;$('lName').textContent=cur.name;$('num').replaceChildren();$('lerr').textContent='';go('live')};
+
+/* live */
+let metric='subs',timer=0,run=0;
+const value=()=>metric==='subs'?cur.subs:cur.views;
+function clean(v){$('live').classList.toggle('clean',v);native('clean',v?'1':'0')}
+function startLive(){stopLive();draw();tick()}
+function stopLive(){clearTimeout(timer);run++}
+async function tick(){const me=run,id=cur.id;let stop=false;
+  try{const l=await chans({id});if(me!==run)return;$('lerr').textContent='';
+    if(l[0]){cur=l[0];remember(cur);draw()}else{$('lerr').textContent='This channel is no longer available.';stop=true}}
+  catch(e){if(me!==run)return;$('lerr').textContent=e instanceof ApiError?e.message:'Update failed. Trying again.';stop=['quota','key','nokey'].includes(e.reason)}
+  if(!stop)timer=setTimeout(tick,POLL)}
+document.addEventListener('visibilitychange',()=>{if(stack[stack.length-1]!=='live')return;document.hidden?stopLive():startLive()});
+function draw(){const v=value(),t=fmt(v);roll(t);
+  $('lab').textContent=metric!=='subs'?'Total views':S.fmt==='exact'&&v>=1000?'Subscribers, rounded by YouTube':'Subscribers';
+  const g=S.goals[cur.id+metric];$('goal').hidden=!g||v==null;
+  $('setGoalT').textContent=g?'Edit goal':'Set a goal';$('setGoal').hidden=v==null;
+  if(g&&v!=null){const p=Math.min(100,v/g.n*100);$('goal').querySelector('.bar i').style.width=p+'%';
+    $('gLeft').textContent=v>=g.n?'Goal reached!':fmt(g.n-v)+' to go';$('gOf').textContent='Goal '+fmt(g.n);
+    if(v>=g.n&&!g.done){g.done=true;save();confetti();native('win')}}}
+function size(t){const el=$('num');let w=0;for(const ch of t)w+=ch==='.'?.3:/[MKB]/.test(ch)?.85:.64;
+  const W=Math.min(innerWidth-36,1100);el.style.fontSize=Math.min(W/w,innerHeight*.34,190)+'px'}
+function roll(t){const el=$('num'),old=[...el.children];size(t);el.setAttribute('aria-label',t);
+  /* keep columns aligned from the right so a new digit appears on the left */
+  const cols=[...t].map((ch,i)=>{const o=old[old.length-t.length+i],dg=/\d/.test(ch);
+    if(o&&(o.dataset.k==='d')===dg){if(!dg)o.textContent=ch;return o}
+    const s=document.createElement('span');s.setAttribute('aria-hidden','true');s.dataset.k=dg?'d':'c';
+    if(dg){s.className='d';s.innerHTML='<i>'+[0,1,2,3,4,5,6,7,8,9].map(x=>'<em>'+x+'</em>').join('')+'</i>'}else s.textContent=ch;
+    return s});
+  el.replaceChildren(...cols);void el.offsetWidth;
+  cols.forEach((c,i)=>{if(c.dataset.k==='d')c.firstChild.style.transform='translateY(-'+t[i]*10+'%)'})}
+addEventListener('resize',()=>{if(cur&&stack[stack.length-1]==='live')size(fmt(value()))});
+$('live').onclick=()=>clean(!$('live').classList.contains('clean'));
+$('count').onclick=e=>{e.stopPropagation();native('tap');metric=metric==='subs'?'views':'subs';draw()};
+
+/* goal */
+$('setGoal').onclick=e=>{e.stopPropagation();native('tap');const g=S.goals[cur.id+metric];
+  $('gTitle').textContent=metric==='subs'?'Subscriber goal':'View goal';$('gIn').value=g?dots(g.n):'';$('gIn').placeholder=dots(next(value()));
+  $('gClear').textContent=g?'Remove':'Cancel';$('sheet').classList.remove('off');$('gIn').focus()};
+function next(v){if(v<100)return 100;const p=10**Math.floor(Math.log10(v));return (Math.floor(v/p)+1)*p}
+const closeSheet=()=>{$('gIn').blur();$('sheet').classList.add('off')};
+$('gIn').oninput=()=>{const d=$('gIn').value.replace(/\D/g,'').slice(0,13);$('gIn').value=d?dots(+d):''};
+$('sheet').onclick=e=>{if(e.target===$('sheet'))closeSheet()};
+$('gClear').onclick=()=>{delete S.goals[cur.id+metric];save();closeSheet();draw()};
+$('gform').onsubmit=e=>{e.preventDefault();const n=+$('gIn').value.replace(/\D/g,'');if(!n)return;S.goals[cur.id+metric]={n,done:value()>=n};save();closeSheet();draw()};
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight;document.body.append(c);
+  const P=Array.from({length:130},()=>({x:Math.random()*W,y:-Math.random()*H*.6,v:3+Math.random()*4,s:5+Math.random()*7,a:Math.random()*6,c:['#fff','#ff453a','#ffd60a','#64d2ff'][Math.random()*4|0]}));
+  const t0=performance.now();(function f(t){x.clearRect(0,0,W,H);for(const p of P){p.y+=p.v;p.a+=.09;x.save();x.translate(p.x+Math.sin(p.a)*14,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}
+    t-t0<4500?requestAnimationFrame(f):c.remove()})(t0)}
+
+/* settings */
+function fillSet(){$('key').value=S.key;$('keyMsg').hidden=true;fillHow();$('seg').classList.toggle('short',S.fmt==='short')}
+$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;native('tap');S.fmt=b.dataset.v;save();fillSeg()};
+function fillHow(){$('how').hidden=!!S.key}
+function fillSeg(){$('seg').classList.toggle('short',S.fmt==='short')}
+$('saveKey').onclick=async()=>{const k=$('key').value.trim(),m=$('keyMsg');$('key').blur();m.hidden=false;
+  if(!k){S.key='';save();m.textContent='Key removed.';return}
+  m.textContent='Checking key…';
+  try{await yt('channels',{part:'id',forHandle:'@youtube'},k);S.key=k;save();fillHow();m.textContent='Key works and is saved.'}
+  catch(e){if(e.reason==='net'||e.reason==='quota'||e.reason==='http'){S.key=k;save();m.textContent='Saved, but not checked. '+e.message}else m.textContent=e.message}};
+$('openGC').onclick=()=>native('open');
+
+/* tapping a widget opens that channel's live view */
+window.openFromWidget=id=>{const c=S.mine.find(x=>x.id===id);if(!c)return;closeSheet();cur=c;stack=['home','chan'];fillChan();$('goLive').click()};
+
+fillSet();A.draw();H.draw();show();
+</script>
+</body>
+</html>

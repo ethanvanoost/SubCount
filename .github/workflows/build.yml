@@ -1,0 +1,50 @@
+name: Build IPA
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: build, cancel-in-progress: true }
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate project
+        run: brew install xcodegen && xcodegen && mkdir -p out && xcodebuild -version
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild -project SubCount.xcodeproj -scheme SubCount -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > out/build.log 2>&1
+      - name: Package
+        run: |
+          APP=build/Build/Products/Release-iphoneos/SubCount.app
+          # Ad-hoc signing records the entitlements that sideloading tools read.
+          codesign -f -s - --entitlements App/SubCount.entitlements "$APP/PlugIns/SubCountWidget.appex"
+          codesign -f -s - --entitlements App/SubCount.entitlements "$APP"
+          mkdir Payload && cp -R "$APP" Payload/ && zip -qry out/SubCount.ipa Payload
+          { find Payload -type f; codesign -d --entitlements - "$APP/PlugIns/SubCountWidget.appex" 2>&1; } > out/contents.txt
+      - name: Simulator check
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          xcodebuild -project SubCount.xcodeproj -scheme SubCount -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > out/sim.log 2>&1
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;print([x['udid'] for r,l in json.load(sys.stdin)['devices'].items() if 'iOS' in r for x in l if 'iPhone' in x['name']][-1])")
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
+          xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/SubCount.app
+          xcrun simctl launch "$ID" com.subcount.viewer; sleep 12
+          xcrun simctl io "$ID" screenshot out/app.png
+          xcrun simctl terminate "$ID" com.subcount.viewer
+          xcrun simctl launch "$ID" com.subcount.viewer -widgets; sleep 8
+          xcrun simctl io "$ID" screenshot out/widgets.png
+      - name: Publish to the build branch
+        if: always()
+        run: |
+          grep -E 'error:|warning: unre|BUILD' out/*.log | sort -u | head -60 > out/summary.txt || true
+          echo "${{ github.sha }} ${{ job.status }}" >> out/summary.txt
+          cd out && git init -q -b build && git add -A
+          git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Build ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" build
