@@ -37,6 +37,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
     private var loaded = false
     private var pending: String?
     private var shown: String?
+    private var link: Bool?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -70,7 +71,11 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
     }
 
     func webViewWebContentProcessDidTerminate(_ w: WKWebView) { load() }
-    func webView(_ w: WKWebView, didFinish n: WKNavigation!) { loaded = true; openPending() }
+    func webView(_ w: WKWebView, didFinish n: WKNavigation!) {
+        loaded = true
+        if let link { web.evaluateJavaScript("setLinked(\(link))") }
+        openPending()
+    }
 
     /// subcount://channel/<id>, sent by a tapped widget.
     func open(_ url: URL?) {
@@ -93,7 +98,8 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         let sign = "\(s.key)|\(s.fmt)|\(s.mine)"
         guard sign != shown else { return }
         shown = sign
-        Store.write(data)
+        let linked = Store.write(data)
+        if loaded { web.evaluateJavaScript("setLinked(\(linked))") } else { link = linked }
         WidgetCenter.shared.reloadAllTimelines()
     }
 
@@ -108,6 +114,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
             clean = v == "1"
             setNeedsStatusBarAppearanceUpdate()
             setNeedsUpdateOfHomeIndicatorAutoHidden()
+        case "copy": UIPasteboard.general.string = v
         case "tap": UIImpactFeedbackGenerator(style: .light).impactOccurred()
         case "win": UINotificationFeedbackGenerator().notificationOccurred(.success)
         case "open":

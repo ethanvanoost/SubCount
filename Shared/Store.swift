@@ -24,9 +24,11 @@ struct AppState: Codable {
 enum Store {
     private static let file = "state.json"
 
-    static func write(_ data: Data) {
-        if let u = groupURL { try? data.write(to: u.appendingPathComponent(file), options: .atomic) }
-        keychainWrite(data)
+    /// Returns whether the data went somewhere the widget can read.
+    @discardableResult static func write(_ data: Data) -> Bool {
+        var ok = false
+        if let u = groupURL { ok = (try? data.write(to: u.appendingPathComponent(file), options: .atomic)) != nil }
+        return keychainWrite(data) || ok
     }
 
     static func read() -> AppState? {
@@ -64,13 +66,15 @@ enum Store {
                 kSecAttrAccessGroup: team + ".com.subcount.shared"]
     }
 
-    private static func keychainWrite(_ data: Data) {
-        guard var q = keychainQuery else { return }
-        if SecItemUpdate(q as CFDictionary, [kSecValueData: data] as CFDictionary) == errSecItemNotFound {
+    private static func keychainWrite(_ data: Data) -> Bool {
+        guard var q = keychainQuery else { return false }
+        let updated = SecItemUpdate(q as CFDictionary, [kSecValueData: data] as CFDictionary)
+        if updated == errSecItemNotFound {
             q[kSecValueData] = data
             q[kSecAttrAccessible] = kSecAttrAccessibleAfterFirstUnlock
-            SecItemAdd(q as CFDictionary, nil)
+            return SecItemAdd(q as CFDictionary, nil) == errSecSuccess
         }
+        return updated == errSecSuccess
     }
 
     private static func keychainRead() -> Data? {
