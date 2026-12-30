@@ -1,6 +1,5 @@
 import WidgetKit
 import SwiftUI
-import CryptoKit
 
 // MARK: Data
 
@@ -33,52 +32,13 @@ struct Provider: AppIntentTimelineProvider {
             return note("Add a channel in SubCount")
         }
         let live = await YouTube.channel(saved.id, key: state.key)
-        if let live { Store.log(live) }
+        if let live { Store.log(live); await Alerts.check(live, state) }
         let c = live ?? saved
         let avatar = await YouTube.picture(c.pic)
         return CountEntry(date: Date(), model: CountModel(channel: c, fmt: state.fmt, avatar: avatar, background: avatar.flatMap(Blur.backdrop)))
     }
 
     private func note(_ s: String) -> CountEntry { CountEntry(date: Date(), message: s) }
-}
-
-enum YouTube {
-    private struct Reply: Decodable {
-        struct Item: Decodable { let snippet: Snippet; let statistics: Stats }
-        struct Snippet: Decodable { let title: String; let thumbnails: [String: Thumb]? }
-        struct Thumb: Decodable { let url: String }
-        struct Stats: Decodable { let subscriberCount: String?; let viewCount: String?; let hiddenSubscriberCount: Bool? }
-        let items: [Item]?
-    }
-
-    private static let session: URLSession = {
-        let c = URLSessionConfiguration.ephemeral
-        c.timeoutIntervalForRequest = 10
-        return URLSession(configuration: c)
-    }()
-
-    static func channel(_ id: String, key: String) async -> Channel? {
-        guard !key.isEmpty, var u = URLComponents(string: "https://www.googleapis.com/youtube/v3/channels") else { return nil }
-        u.queryItems = [.init(name: "part", value: "snippet,statistics"), .init(name: "id", value: id), .init(name: "key", value: key)]
-        guard let url = u.url, let (d, r) = try? await session.data(from: url), (r as? HTTPURLResponse)?.statusCode == 200,
-              let item = (try? JSONDecoder().decode(Reply.self, from: d))?.items?.first else { return nil }
-        let s = item.statistics
-        let pics = item.snippet.thumbnails
-        return Channel(id: id, name: item.snippet.title, pic: (pics?["medium"] ?? pics?["default"])?.url ?? "",
-                       subs: s.hiddenSubscriberCount == true ? nil : s.subscriberCount.flatMap(Double.init),
-                       views: s.viewCount.flatMap(Double.init) ?? 0)
-    }
-
-    /// Profile picture, kept on disk so the widget still looks right offline.
-    static func picture(_ address: String) async -> UIImage? {
-        guard let url = URL(string: address), let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first else { return nil }
-        let name = SHA256.hash(data: Data(address.utf8)).map { String(format: "%02x", $0) }.joined()
-        let file = dir.appendingPathComponent(name)
-        if let d = try? Data(contentsOf: file), let i = UIImage(data: d) { return i }
-        guard let (d, _) = try? await session.data(from: url), let i = UIImage(data: d) else { return nil }
-        try? d.write(to: file)
-        return i
-    }
 }
 
 // MARK: Widget
@@ -112,12 +72,88 @@ struct WidgetBody: View {
     }
 }
 
-@main
 struct SubCountWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: "SubCountWidget", intent: PickChannel.self, provider: Provider()) { WidgetBody(entry: $0) }
             .configurationDisplayName("Subscribers")
             .description("Subscriber count for one of your channels.")
             .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline])
+    }
+}
+
+// MARK: Versus widget
+
+struct VersusEntry: TimelineEntry {
+    let date: Date
+    var a: CountModel?
+    var b: CountModel?
+    var message = ""
+}
+
+struct VersusProvider: AppIntentTimelineProvider {
+    func placeholder(in context: Context) -> VersusEntry { sample }
+
+    func snapshot(for config: PickTwo, in context: Context) async -> VersusEntry {
+        let e = await entry(config)
+        return e.a == nil && context.isPreview ? sample : e
+    }
+
+    func timeline(for config: PickTwo, in context: Context) async -> Timeline<VersusEntry> {
+        Timeline(entries: [await entry(config)], policy: .after(Date().addingTimeInterval(15 * 60)))
+    }
+
+    private var sample: VersusEntry {
+        func m(_ n: String, _ s: Double) -> CountModel { CountModel(channel: Channel(id: "", name: n, pic: "", subs: s, views: 0), fmt: "exact") }
+        return VersusEntry(date: Date(), a: m("You", 2010), b: m("Your friend", 1890))
+    }
+
+    private func entry(_ config: PickTwo) async -> VersusEntry {
+        guard let state = Store.read() else { return VersusEntry(date: Date(), message: "Open SubCount once to connect this widget") }
+        let first = state.mine.first { $0.id == config.first?.id } ?? state.mine.first { $0.id != config.second?.id }
+        let second = state.mine.first { $0.id == config.second?.id && $0.id != first?.id } ?? state.mine.first { $0.id != first?.id }
+        guard let first, let second else { return VersusEntry(date: Date(), message: "Add two channels in SubCount") }
+        let live = await YouTube.channels([first.id, second.id], key: state.key)
+        for c in live { Store.log(c); await Alerts.check(c, state) }
+        return VersusEntry(date: Date(),
+                           a: await model(live.first { $0.id == first.id } ?? first, state.fmt),
+                           b: await model(live.first { $0.id == second.id } ?? second, state.fmt))
+    }
+
+    private func model(_ c: Channel, _ fmt: String) async -> CountModel {
+        let avatar = await YouTube.picture(c.pic)
+        return CountModel(channel: c, fmt: fmt, avatar: avatar, background: avatar.flatMap(Blur.backdrop))
+    }
+}
+
+struct VersusWidget: Widget {
+    var body: some WidgetConfiguration {
+        AppIntentConfiguration(kind: "VersusWidget", intent: PickTwo.self, provider: VersusProvider()) { e in
+            Group {
+                if let a = e.a, let b = e.b {
+                    VersusCount(a: a, b: b)
+                        .widgetURL(URL(string: "subcount://versus/\(a.channel.id)/\(b.channel.id)"))
+                } else {
+                    Text(e.message).font(.system(size: 15, weight: .medium)).foregroundStyle(.white)
+                }
+            }
+            .containerBackground(for: .widget) {
+                HStack(spacing: 0) {
+                    Backdrop(image: e.a?.background)
+                    Backdrop(image: e.b?.background)
+                }
+            }
+        }
+        .configurationDisplayName("Versus")
+        .description("Two channels and the gap between them.")
+        .supportedFamilies([.systemMedium])
+        .contentMarginsDisabled()
+    }
+}
+
+@main
+struct SubCountWidgets: WidgetBundle {
+    var body: some Widget {
+        SubCountWidget()
+        VersusWidget()
     }
 }

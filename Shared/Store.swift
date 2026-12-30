@@ -14,6 +14,13 @@ struct AppState: Codable {
     var key: String
     var fmt: String
     var mine: [Channel]
+    var goals: [String: Goal]?   // by channel id + "subs" or "views"
+    var alerts: Bool?
+
+    struct Goal: Codable {
+        var n: Double
+        var done: Bool?
+    }
 
     static func parse(_ data: Data) -> AppState? { try? JSONDecoder().decode(AppState.self, from: data) }
 }

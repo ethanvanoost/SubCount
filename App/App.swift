@@ -2,10 +2,42 @@ import UIKit
 import WebKit
 import WidgetKit
 import SwiftUI
+import AVFoundation
+import BackgroundTasks
+import UserNotifications
 
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {
-    func application(_ app: UIApplication, didFinishLaunchingWithOptions o: [UIApplication.LaunchOptionsKey: Any]?) -> Bool { true }
+    func application(_ app: UIApplication, didFinishLaunchingWithOptions o: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: Background.id, using: nil) { task in
+            Background.schedule()
+            let work = Task {
+                await Background.run()
+                task.setTaskCompleted(success: !Task.isCancelled)
+            }
+            task.expirationHandler = { work.cancel() }
+        }
+        return true
+    }
+}
+
+/// Now and then iOS lets the app check its channels while it is closed: for goal alerts and the daily numbers.
+enum Background {
+    static let id = "com.subcount.refresh"
+
+    static func schedule() {
+        let r = BGAppRefreshTaskRequest(identifier: id)
+        r.earliestBeginDate = Date(timeIntervalSinceNow: 30 * 60)
+        try? BGTaskScheduler.shared.submit(r)
+    }
+
+    static func run() async {
+        guard let d = UserDefaults.standard.string(forKey: "state")?.data(using: .utf8), let s = AppState.parse(d) else { return }
+        for c in await YouTube.channels(s.mine.map(\.id), key: s.key) {
+            Store.log(c)
+            await Alerts.check(c, s)
+        }
+    }
 }
 
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
@@ -30,7 +62,10 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     func sceneWillEnterForeground(_ scene: UIScene) { (window?.rootViewController as? WebController)?.mergeLog() }
 
-    func sceneDidEnterBackground(_ scene: UIScene) { WidgetCenter.shared.reloadAllTimelines() }
+    func sceneDidEnterBackground(_ scene: UIScene) {
+        WidgetCenter.shared.reloadAllTimelines()
+        Background.schedule()
+    }
 }
 
 final class WebController: UIViewController, WKScriptMessageHandler, WKNavigationDelegate {
@@ -40,6 +75,8 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
     private var pending: String?
     private var shown: String?
     private var link: Bool?
+    private var glass: GlassButtons?
+    private var ding: AVAudioPlayer?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -55,6 +92,9 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
             c.userContentController.addUserScript(WKUserScript(source: "window.\(name)=\(js);", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         }
         if let saved { share(saved) }
+        if GlassButtons.available {
+            c.userContentController.addUserScript(WKUserScript(source: "window.__glass=true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
         c.userContentController.add(self, name: "app")
         web = WKWebView(frame: view.bounds, configuration: c)
         web.autoresizingMask = [.flexibleWidth, .flexibleHeight]
@@ -65,6 +105,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         web.scrollView.isScrollEnabled = false
         web.navigationDelegate = self
         view.addSubview(web)
+        glass = GlassButtons(host: view) { [weak self] id in self?.web.evaluateJavaScript("gtap(\(id))") }
         load()
     }
 
@@ -93,25 +134,29 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         openPending()
     }
 
-    /// subcount://channel/<id>, sent by a tapped widget.
+    /// subcount://channel/<id> or subcount://versus/<id>/<id>, sent by a tapped widget.
     func open(_ url: URL?) {
-        guard let url, url.scheme == "subcount", url.host == "channel" else { return }
-        let id = url.lastPathComponent
-        guard id.range(of: "^UC[A-Za-z0-9_-]{22}$", options: .regularExpression) != nil else { return }
-        pending = id
+        guard let url, url.scheme == "subcount" else { return }
+        let ids = url.pathComponents.filter { $0.range(of: "^UC[A-Za-z0-9_-]{22}$", options: .regularExpression) != nil }
+        if url.host == "channel", ids.count == 1 {
+            pending = "openFromWidget('\(ids[0])')"
+        } else if url.host == "versus", ids.count == 2 {
+            pending = "openVersus('\(ids[0])','\(ids[1])')"
+        } else { return }
         openPending()
     }
     private func openPending() {
-        guard loaded, let id = pending else { return }
+        guard loaded, let js = pending else { return }
         pending = nil
-        web.evaluateJavaScript("openFromWidget('\(id)')")
+        web.evaluateJavaScript(js)
     }
 
     /// Hands the state to the widget and refreshes it when something it shows has changed.
     private func share(_ json: String) {
         let data = Data(json.utf8)
         guard let s = AppState.parse(data) else { return }
-        let sign = "\(s.key)|\(s.fmt)|\(s.mine)"
+        let goals = (s.goals ?? [:]).map { "\($0.key)\($0.value.n)\($0.value.done ?? false)" }.sorted()
+        let sign = "\(s.key)|\(s.fmt)|\(s.mine)|\(goals)|\(s.alerts ?? false)"
         guard sign != shown else { return }
         shown = sign
         let linked = Store.write(data)
@@ -131,12 +176,42 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
             clean = v == "1"
             setNeedsStatusBarAppearanceUpdate()
             setNeedsUpdateOfHomeIndicatorAutoHidden()
+        case "glass": glass?.show(v)
+        case "ding": playDing()
+        case "icon": UIApplication.shared.setAlternateIconName(["Midnight", "Ocean", "Gold"].contains(v) ? v : nil)
+        case "alerts": askForAlerts()
+        case "share": Task { await shareCard(v) }
         case "tap": UIImpactFeedbackGenerator(style: .light).impactOccurred()
         case "win": UINotificationFeedbackGenerator().notificationOccurred(.success)
         case "open":
             if let u = URL(string: "https://console.cloud.google.com/apis/library/youtube.googleapis.com") { UIApplication.shared.open(u) }
         default: break
         }
+    }
+
+    private func playDing() {
+        if ding == nil, let u = Bundle.main.url(forResource: "ding", withExtension: "wav") {
+            // Ambient: silent mode mutes it, and music keeps playing.
+            try? AVAudioSession.sharedInstance().setCategory(.ambient)
+            ding = try? AVAudioPlayer(contentsOf: u)
+        }
+        ding?.currentTime = 0
+        ding?.play()
+    }
+
+    private func askForAlerts() {
+        Task {
+            let ok = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
+            _ = try? await web.evaluateJavaScript("setAlerts(\(ok));0")
+        }
+    }
+
+    private func shareCard(_ json: String) async {
+        guard let ask = try? JSONDecoder().decode(ShareAsk.self, from: Data(json.utf8)), let image = await ShareCard.image(ask) else { return }
+        let sheet = UIActivityViewController(activityItems: [image], applicationActivities: nil)
+        sheet.popoverPresentationController?.sourceView = view
+        sheet.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.maxY - 60, width: 1, height: 1)
+        present(sheet, animated: true)
     }
 
     override var prefersStatusBarHidden: Bool { clean }

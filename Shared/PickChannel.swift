@@ -25,3 +25,10 @@ struct PickChannel: WidgetConfigurationIntent {
     static let description = IntentDescription("Pick one of your saved channels.")
     @Parameter(title: "Channel") var channel: ChannelEntity?
 }
+
+struct PickTwo: WidgetConfigurationIntent {
+    static let title: LocalizedStringResource = "Choose two channels"
+    static let description = IntentDescription("Pick two of your saved channels.")
+    @Parameter(title: "First channel") var first: ChannelEntity?
+    @Parameter(title: "Second channel") var second: ChannelEntity?
+}

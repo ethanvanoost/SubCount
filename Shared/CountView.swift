@@ -55,6 +55,38 @@ struct LongCount: View {
     }
 }
 
+/// Two channels next to each other, with the gap underneath.
+struct VersusCount: View {
+    let a: CountModel
+    let b: CountModel
+    var body: some View {
+        VStack(spacing: 6) {
+            HStack(spacing: 0) { side(a); side(b) }
+            Text(gap).font(.system(size: 13, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                .padding(.horizontal, 12).padding(.vertical, 4)
+                .background(Capsule().fill(.black.opacity(0.3)))
+        }
+        .padding(.vertical, 12)
+        .foregroundStyle(.white)
+    }
+    private func side(_ m: CountModel) -> some View {
+        VStack(spacing: 2) {
+            Avatar(image: m.avatar, size: 40)
+            Text(m.channel.name).font(.system(size: 13, weight: .medium)).lineLimit(1)
+            Text(formatCount(m.channel.subs, m.fmt))
+                .font(.system(size: 26, weight: .bold, design: .rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
+        }
+        .padding(.horizontal, 10)
+        .frame(maxWidth: .infinity)
+    }
+    private var gap: String {
+        guard let x = a.channel.subs, let y = b.channel.subs else { return "One channel hides its count" }
+        if x == y { return "Tied" }
+        // YouTube rounds counts from 1000 up, so the gap is rounded too.
+        return (max(x, y) >= 1000 ? "About " : "") + formatCount(abs(x - y), a.fmt) + " apart"
+    }
+}
+
 /// Lock Screen, round. Too small for a full number, so it is always compact.
 struct LockCircle: View {
     let m: CountModel
