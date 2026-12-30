@@ -1,0 +1,1216 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project SubCount.xcodeproj -scheme SubCount -configuration Debug -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    SDKROOT = iphonesimulator26.5
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'SubCount' in project 'SubCount'
+        ➜ Explicit dependency on target 'SubCountWidget' in project 'SubCount'
+    Target 'SubCountWidget' in project 'SubCount' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 446163fe6995146c8302d9fa84875b4c
+Build description path: /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/XCBuildData/446163fe6995146c8302d9fa84875b4c.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/SubCount/SubCount/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/SubCount/SubCount/SubCount.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/SubCount/SubCount/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount-084f2a86eae3556defda5f92aeb09e54-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/SubCount/SubCount/SubCount.xcodeproj
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount-084f2a86eae3556defda5f92aeb09e54-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/SubCount/SubCount/SubCount.xcodeproj
+    builtin-create-build-directory /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/SubCount/SubCount/SubCount.xcodeproj
+    builtin-create-build-directory /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget.hmap (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget.hmap
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget.DependencyStaticMetadataFileList (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget.DependencyMetadataFileList (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-project-headers.hmap (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-own-target-headers.hmap (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-generated-files.hmap (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-all-target-headers.hmap (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-all-non-framework-target-headers.hmap (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-DebugEntryPoint-normal-x86_64.txt (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-DebugEntryPoint-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-DebugEntryPoint-normal-arm64.txt (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-DebugEntryPoint-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-DebugDylibPath-normal-x86_64.txt (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-DebugDylibPath-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-DebugDylibPath-normal-arm64.txt (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-DebugDylibInstallName-normal-x86_64.txt (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-DebugDylibInstallName-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-DebugDylibInstallName-normal-arm64.txt (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget_const_extract_protocols.json (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.SwiftFileList (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.SwiftConstValuesFileList (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.LinkFileList (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget-OutputFileMap.json (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget_const_extract_protocols.json (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.SwiftFileList (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.SwiftConstValuesFileList (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.LinkFileList (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget-OutputFileMap.json (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount.hmap (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount.hmap
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount.DependencyStaticMetadataFileList (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount.DependencyMetadataFileList (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-project-headers.hmap (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-own-target-headers.hmap (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-generated-files.hmap (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-all-target-headers.hmap (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-all-non-framework-target-headers.hmap (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-DebugDylibPath-normal-x86_64.txt (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-DebugDylibPath-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-DebugDylibPath-normal-arm64.txt (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-DebugDylibInstallName-normal-x86_64.txt (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-DebugDylibInstallName-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-DebugDylibInstallName-normal-arm64.txt (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount_const_extract_protocols.json (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.SwiftFileList (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.SwiftConstValuesFileList (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.LinkFileList (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount-OutputFileMap.json (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount_const_extract_protocols.json (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.SwiftFileList (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.SwiftConstValuesFileList (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.LinkFileList (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount-OutputFileMap.json (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    write-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount-OutputFileMap.json
+
+MkDir /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /bin/mkdir -p /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex
+
+MkDir /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /bin/mkdir -p /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app
+
+MkDir /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/PlugIns (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /bin/mkdir -p /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/PlugIns
+
+ProcessInfoPlistFile /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex/Info.plist /Users/runner/work/SubCount/SubCount/Widget/Info.plist (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-infoPlistUtility /Users/runner/work/SubCount/SubCount/Widget/Info.plist -producttype com.apple.product-type.app-extension -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex/Info.plist
+
+Ld /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/Binary/__preview.dylib normal arm64 (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -install_name @rpath/SubCountWidget.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget_dependency_info.dat -o /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/Binary/__preview.dylib
+
+Ld /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/Binary/__preview.dylib normal x86_64 (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -install_name @rpath/SubCountWidget.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget_dependency_info.dat -o /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/Binary/__preview.dylib
+
+CreateUniversalBinary /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex/__preview.dylib normal arm64\ x86_64 (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/Binary/__preview.dylib /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/Binary/__preview.dylib -output /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex/__preview.dylib
+
+SwiftDriver SubCountWidget normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SubCountWidget -Onone @/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.SwiftFileList -DDEBUG -DWIDGET -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -application-extension -enable-testing -index-store-path /Users/runner/work/SubCount/SubCount/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/SubCount/SubCount/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-generated-files.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-own-target-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-project-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget-Swift.h -working-directory /Users/runner/work/SubCount/SubCount -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver SubCountWidget normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SubCountWidget -Onone @/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.SwiftFileList -DDEBUG -DWIDGET -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -application-extension -enable-testing -index-store-path /Users/runner/work/SubCount/SubCount/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/SubCount/SubCount/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-generated-files.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-own-target-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-project-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget-Swift.h -working-directory /Users/runner/work/SubCount/SubCount -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_stdbool-33LIGRW9OVZ0EPGFY69HE7XNF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_stdarg-C6X48K0L6IFHZMQ04IV4A9TSA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_SwiftConcurrencyShims-3VMAKMQNUH2WHNBMGKR43MKCX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/SwiftShims-2IH59IEHTCGRDZ1KOMGHMO4HK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_float-2O4MKKY6EOG0RY2OM71ECF6KI.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/SwiftShims-4VH8B1ZQYB56ROWEFO1SHDBO4.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/DeveloperToolsSupport-35IODEX9PJEPOSRP9OUT4O123.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ActivityKit-A9DBOBYFB9JOEEAFV4E6KV7B1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ActivityKit-585AE85SJ9X3QTPMJW1G7CJDZ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_stddef-1ZTBVGLGKF8BUTMRDO81YWT5W.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ptrauth-30LTHHZ3Z03DA8WH6GEB6PBYC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ptrauth-1U6R7R53K4A5EMGSIZXAM2CVW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_stddef-92B8K6ZFZ68TQNXMIEF6JSLQF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_AvailabilityInternal-6381FZSKCJQYFIRB09FX8FNV0.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ptrcheck-1DNDYZDD2LGY2EWRX1WGV96XT.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_stdbool-A5B16USNV0LEQO6RAK04A20SW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ptrcheck-GSQOCHD2JVKBK2EOFXGZR5W7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_AvailabilityInternal-5V6ITLWT199ELUV2KHAGEUD29.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_SwiftConcurrencyShims-8EKFUNF8XP4Q7UQQWTCUQQ9Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/DeveloperToolsSupport-E7A1C4L48UZNPZ4CGS6EP70RK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_stdarg-77O01QEEWW29143GLHI38ZSPH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_DarwinFoundation1-E6O99CA9XVLMF4Y7ZQJUFX0AS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_DarwinFoundation1-3UIYOT47JNPPOHFOQTLQ0APU8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_float-4S1XDJNMGRUKLR9FECZ3SA0V6.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ExtensionFoundation-5A5D5D0C8SOJLGXBQVXLISRJJ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_limits-9LWWNTRMSRMCZ6FQ0A5ECR3VJ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_DarwinFoundation2-DE6CCZYQ1V1SHJ7JPSMUTALZJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_limits-1MYNGG8ZONR7HZGC58MF0NGQ8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ExtensionFoundation-BR57R8NEXJXV7VJZBZUS611F7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_DarwinFoundation2-CTZRTHKHGO9R44K8S2YZTT3L3.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_tgmath-6WEBK5F8K6JY6QY0IQKMZ569R.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_stdint-7LNQQHQ9PI5NZYD9IV2AGI8EH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/sys_types-11QJAF8L0DJXBLQ3DNNCMMEOF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_DarwinFoundation3-9M4A82WENV2647Z4J2UF48RNT.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_stdatomic-2DG05JJ30WL9KLCLOB4UCQF7K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/sys_types-3FDC0KMY20FLB5U7969ZFKL6K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_stdint-D9VZ9G4FW94FQZJIAFEFLIK6W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_tgmath-1B678JJ0YYBQ7WHDLFES00W9K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_intrinsics-6Q5TP00PSKT1N22U1R7FM91MM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_DarwinFoundation3-D8FHD2NLXBDPKT4LK23FV7MDU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_stdatomic-6UKFU5KE7H9P23ERWXLT998I.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_intrinsics-4VXWCKXLSMBLPW0728G7ODXPV.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_inttypes-8YO8A16GCMHUZ1959IHJWMQX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_inttypes-5TAA35XPDV5Y2TLC5UYJUX1H.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Darwin-8N7NB0QWXDONQ5PNYJPSAZ9TW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Darwin-211GTCZFPJF6DGHALQVI32OEH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/simd-C3JGKSNAGCCIPS8EN4PUEKV50.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ObjectiveC-44PX58LYGLUYUHYJQLVATQ47L.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/MachO-54XBCS0CQ7N843UTCHADG2CRR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/MachO-7LRYJEQB2FO2NJHH51JME2A8R.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/os_object-3YDK0WDH73YML4IOHI7FK9ILD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ObjectiveC-13YEF1ROOU4UTJZLIDIF4P4WW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/simd-AUXQXGTXWWZ9VCOFME6KUTU.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/os_workgroup-8YAIEISV9TUV6CXDR21O9MPWG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/os_object-1FSR7FLTDD1QCZI15OVSCZ14Q.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Dispatch-5N3IV88T14ICIWTR3JFI0RYFH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/os_workgroup-7DKFORW7TM2ER2YR2IFDXYV4T.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/dnssd-BYT90GNWLC45YBNK8D1WHCDHV.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreFoundation-EVT8O93QWY7DT8TET99YKI35F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Dispatch-2KCQBJ7DAZ85KKYV5KI5D25L7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/XPC-DE49CABNM82XBJIE2G5ZCGN8O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Spatial-DE9S4ZZWGQ2MQBKQ78A2AUBV6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreFoundation-TKEBKQRQSFSD0ZDVY7CE7WL3.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CFNetwork-EFQR2YNJOTOBKNQPEEE9UTBB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Security-A0NGHPP2JBC0KR4HYBO6JH22E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CFNetwork-1MOUVXTAI389A4BHFDZC3B3ZR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/dnssd-D21YKJOO6Z5M45U5VYXTJSPPH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Security-6UDUIRXVJBOJ8QE0GJ40IRCTS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Foundation-2LXFG7YDUJR4SV7ZZJG9K3EAP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/XPC-8AOGRT1JRTHCUE876IFE7PRG9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreGraphics-7N7LUENYOYZU19105P6N89VQH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Spatial-95H0AZ1ZEO6OE0RICM8NDGTYX.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreGraphics-CU48MXAKS3NOPNL2VWK2R1P2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/os-3MSYUF4MHOP8FOQKF9GN9265S.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/os-IEVZ7106GZ63GSONK96PR5XS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ImageIO-58EZ1VMN13FXDOPURAGZNYHH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreText-3Q73MFDRUTJ624FEOMI2MISBR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ImageIO-C0M0NDJD3NR9XWQAWLPD4CQQD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreText-951D3CEV1MWOP218IVM9AC7HR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Foundation-91LVT0EX8KBAJF3OA90DRTY3C.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreData-8SPCIV1VKPJQSM99POWTSWPY3.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreTransferable-1AKA2ZQ1BW8P3QDNR0V8RML9B.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/UniformTypeIdentifiers-3Z1C6WM0EO8J9URMPG4I2A776.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/UserNotifications-R4GI86QM9PRQ9YCZ92QY9RF4.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Network-W4M5IPP62B57HS1OR01D46Z5.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Symbols-16C0L4X5PMSB0LCL3TZKF057H.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreSpotlight-75ROQXTWKWIH08O4GPFXIRONP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/UIUtilities-D9ZWZYTYXEZ373YIL5UTFWJ8E.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/RelevanceKit-3JFX1LLVNP86EQHVS23PF0PSU.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/IOSurface-9HRZFLF741ZALDPJWQEOHN258.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/FileProvider-AMFO3D5CAA0ZLMV7YVB1RDBPX.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/WidgetKit-AR0IQC9MGGB3UJ17VE00VIDXN.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_LocationEssentials-2MUATWD5N2LXA7ZYX4Y1Y6WNA.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Metal-6TL2E3IN1OEO3XCF501HH1AHW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/OSLog-67MRXQP335WZ60020ABMQQE99.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/DataDetection-7JX4H4H2G9CNZVH5LK96ZLDDL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/WidgetKit-AW43PJLARHUMYP9SJZ461BBPB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/UniformTypeIdentifiers-6A5FE1PF34PZNM7OSMQQ521YT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/OpenGLES-66FT8OD86T82Q4Q5ZEJSAF1C4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/LocalAuthentication-5SN7M874UG52T5D3AIPVZ0JRM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Symbols-6859B0BUK6FNCJI2RQABBB2O6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/FileProvider-60MPM1JXV8TE829LSNRY4NY8U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/DataDetection-7YYS3GMPX3DIN2I0CR57O8O4Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/AppIntents-2EQMMJZN1NO3S89VGCDQGVZDO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/UserNotifications-98L0E50TONNIVASAUFZ1ZZ2GS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/RelevanceKit-3SU5C669ZBRP309JBPDJ9UF2W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Network-82YYBJ5DC8BVDN074UFIKFA4E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreData-4CDOQHD4P2QYGED1ZESNMK1W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/OSLog-9H6SMXSR0PWNMGJ609Z5RH9XO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/IOSurface-F4JIUFXKPFJ35J8AASXS1IUTL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_LocationEssentials-AUDL9ILH25PIMR4V3YLMIK5DI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Accessibility-DRNC9IAH8RN0NDP9H04RXVEPE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Metal-ATM045719FSZ4VBH0L0RJ67O1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/UIUtilities-AR7R0HS7XU4X04NMTA3DZ9AHB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Accessibility-4D9KHYP7KHAYQ8P6FKFAR22EN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreLocation-L7YXT856MFCVAV0CXAFGO8ZA.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/LocalAuthentication-E7337965IRHXAO2OESGLP3PSM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreSpotlight-AT8GLL2PKOVG12SYM1ZTAPTPR.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/AppIntents-5VLRND8WRR58ISSS302NKAA5J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Intents-5GP0EYC8Y9518WUOAH7QCXWSH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreLocation-CAA83XRGNCMQZX6O1TUB71G8Y.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/OpenGLES-7TDC6IIHNB83K89G8U0KFAKXL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreTransferable-ARH1C96EHCLXWE104DYZIAIPQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreVideo-4US3CORAKIY8I9C7GY00LYC2X.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Intents-7W53FKQ2EJ5Z41JR1XVK1V41M.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreVideo-EJK22L3LROJQVSYAF8MXW31EK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/QuartzCore-41D9MBOZ3BDL8A2Z6YNVIRO2X.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreImage-4XEZIMEITS0O3D5O474IP2W21.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreImage-BKRPWQLQYF4YP7YWWBF8YXUFQ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/SwiftUICore-CG7R9117SNM8GB80PLH46KQA6.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/UIKit-AOA2J95V8VO2PRU0GTI4L2H2Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/QuartzCore-142F8C7D338YCG6K04HI1AI80.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/SwiftUICore-A8HCQTPE11F6FBO20O6AGHBV6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/UIKit-465T0W4YREC9HR1CKYY6UFR1M.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/SwiftUI-74YXKJU51AQ1IGI4MSXK9JCTM.pcm
+
+SwiftCompile normal x86_64 Compiling\ CountView.swift /Users/runner/work/SubCount/SubCount/Shared/CountView.swift (in target 'SubCountWidget' from project 'SubCount')
+
+SwiftCompile normal x86_64 /Users/runner/work/SubCount/SubCount/Shared/CountView.swift (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ SubCountWidget (in target 'SubCountWidget' from project 'SubCount')
+
+EmitSwiftModule normal x86_64 (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    
+
+SwiftCompile normal x86_64 Compiling\ Store.swift /Users/runner/work/SubCount/SubCount/Shared/Store.swift (in target 'SubCountWidget' from project 'SubCount')
+
+SwiftCompile normal x86_64 /Users/runner/work/SubCount/SubCount/Shared/Store.swift (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    
+
+SwiftCompile normal x86_64 Compiling\ SubCountWidget.swift /Users/runner/work/SubCount/SubCount/Widget/SubCountWidget.swift (in target 'SubCountWidget' from project 'SubCount')
+SwiftCompile normal x86_64 /Users/runner/work/SubCount/SubCount/Widget/SubCountWidget.swift (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/SwiftUI-CNI5A0PQK2EO6MOQKFNESXBGG.pcm
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for SubCountWidget (in target 'SubCountWidget' from project 'SubCount')
+
+SwiftDriver\ Compilation\ Requirements SubCountWidget normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SubCountWidget -Onone @/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.SwiftFileList -DDEBUG -DWIDGET -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -application-extension -enable-testing -index-store-path /Users/runner/work/SubCount/SubCount/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/SubCount/SubCount/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-generated-files.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-own-target-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-project-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget-Swift.h -working-directory /Users/runner/work/SubCount/SubCount -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ SubCountWidget (in target 'SubCountWidget' from project 'SubCount')
+
+EmitSwiftModule normal arm64 (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    
+
+Copy /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.swiftmodule (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.swiftmodule /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for SubCountWidget (in target 'SubCountWidget' from project 'SubCount')
+
+Copy /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.swiftdoc (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.swiftdoc /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+SwiftDriver\ Compilation\ Requirements SubCountWidget normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SubCountWidget -Onone @/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.SwiftFileList -DDEBUG -DWIDGET -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -application-extension -enable-testing -index-store-path /Users/runner/work/SubCount/SubCount/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/SubCount/SubCount/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-generated-files.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-own-target-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-project-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget-Swift.h -working-directory /Users/runner/work/SubCount/SubCount -experimental-emit-module-separately -disable-cmo
+
+Copy /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.abi.json (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.abi.json /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+SwiftMergeGeneratedHeaders /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/DerivedSources/SubCountWidget-Swift.h /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget-Swift.h /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget-Swift.h (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget-Swift.h -arch x86_64 /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget-Swift.h -o /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/DerivedSources/SubCountWidget-Swift.h
+
+Copy /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.swiftmodule (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.swiftmodule /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.swiftdoc (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.swiftdoc /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.abi.json (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.abi.json /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.swiftsourceinfo (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.swiftsourceinfo /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+Copy /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.swiftsourceinfo (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.swiftsourceinfo /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal arm64 Compiling\ Store.swift /Users/runner/work/SubCount/SubCount/Shared/Store.swift (in target 'SubCountWidget' from project 'SubCount')
+
+SwiftCompile normal arm64 /Users/runner/work/SubCount/SubCount/Shared/Store.swift (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    
+
+SwiftCompile normal arm64 Compiling\ CountView.swift /Users/runner/work/SubCount/SubCount/Shared/CountView.swift (in target 'SubCountWidget' from project 'SubCount')
+SwiftCompile normal arm64 /Users/runner/work/SubCount/SubCount/Shared/CountView.swift (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling Store.swift (in target 'SubCountWidget' from project 'SubCount')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Store.swift (in target 'SubCountWidget' from project 'SubCount')
+
+SwiftCompile normal arm64 Compiling\ SubCountWidget.swift /Users/runner/work/SubCount/SubCount/Widget/SubCountWidget.swift (in target 'SubCountWidget' from project 'SubCount')
+SwiftCompile normal arm64 /Users/runner/work/SubCount/SubCount/Widget/SubCountWidget.swift (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling CountView.swift (in target 'SubCountWidget' from project 'SubCount')
+
+SwiftDriver SubCount normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SubCount -Onone @/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/SubCount/SubCount/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/SubCount/SubCount/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-generated-files.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-own-target-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-project-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount-Swift.h -working-directory /Users/runner/work/SubCount/SubCount -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver SubCount normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SubCount -Onone @/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/SubCount/SubCount/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/SubCount/SubCount/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-generated-files.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-own-target-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-project-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount-Swift.h -working-directory /Users/runner/work/SubCount/SubCount -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal x86_64 Compiling SubCountWidget.swift (in target 'SubCountWidget' from project 'SubCount')
+
+SwiftDriver\ Compilation SubCountWidget normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SubCountWidget -Onone @/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.SwiftFileList -DDEBUG -DWIDGET -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -application-extension -enable-testing -index-store-path /Users/runner/work/SubCount/SubCount/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/SubCount/SubCount/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-generated-files.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-own-target-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-project-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget-Swift.h -working-directory /Users/runner/work/SubCount/SubCount -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ptrauth-99080M25770P95H1WG8P6SAO6.pcm
+
+Ld /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/Binary/SubCountWidget.debug.dylib normal x86_64 (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.LinkFileList -install_name @rpath/SubCountWidget.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/../../Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget_dependency_info.dat -fapplication-extension -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.swiftmodule @/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget-linker-args.resp -Xlinker -alias -Xlinker _NSExtensionMain -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/Binary/SubCountWidget.debug.dylib
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_float-10FRD0E1U3O15B9041Q9JSJ0X.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling CountView.swift (in target 'SubCountWidget' from project 'SubCount')
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_SwiftConcurrencyShims-C6VUSN5ABT0M1OOG4XBB75KWW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ptrcheck-87MKKAOZ9TYHJO46B8846RXDD.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/SwiftShims-7YPINWS8RP7T5JSKDHA2SYL52.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_stddef-EAQUN389KIJSUH66UB8H53MUJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_stddef-BOUZ1GY12ERHNWQU84AWQ33HG.pcm
+
+ConstructStubExecutorLinkFileList /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-ExecutorLinkFileList-normal-x86_64.txt (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    construct-stub-executor-link-file-list /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/Binary/SubCountWidget.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-ExecutorLinkFileList-normal-x86_64.txt
+note: Using stub executor library with Swift entry point. (in target 'SubCountWidget' from project 'SubCount')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_stdarg-47VGJVPKGLEMQNSR5FVMIKK88.pcm
+
+Ld /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/Binary/SubCountWidget normal x86_64 (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/../../Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-DebugDylibPath-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_entry -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-DebugEntryPoint-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-DebugDylibInstallName-normal-x86_64.txt -Xlinker -filelist -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-ExecutorLinkFileList-normal-x86_64.txt /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/Binary/SubCountWidget.debug.dylib -o /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/Binary/SubCountWidget
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ptrcheck-9EUWKT2L3J0XBGZ1YG9U7ALEH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/SwiftShims-7YR0XSZBG9FNU2TZVHA5LP0AX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_stdbool-CBBXS152U7P3UP9DYMBC3205M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_SwiftConcurrencyShims-537H4KA61UMFKNUNTSLHJKA6H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_float-1VRH4IO8OSUKL8GO2DGDOZOJX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ActivityKit-BPBHTMPKAPSUKT4BR7DEG0E4E.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_AvailabilityInternal-17MJ2V45YB98YFX998JVN3K.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_stdarg-4O4DQSWOXVHW4III334YFOOOM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ptrauth-5Y3D9UHGO540037PMZ5ZUUJ87.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_stdbool-CQXX79E41BX8N5Y5CGUNQKQUP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ActivityKit-CQYY3XQ73TMLJP2QV6AGV9LCT.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_DarwinFoundation1-2D105OOEPE7Y4FFAGT3FKWBHQ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/DeveloperToolsSupport-E0HVAVQQEEMOQJNO31PEZC4BZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/DeveloperToolsSupport-8MWKKQNT9QXP4AN9ER88M5SNG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_AvailabilityInternal-10XZP3F5EYT1CSO9FJEXNMFSC.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_DarwinFoundation2-B5FKZ209SPRIBGYLRV3T1NB50.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ExtensionFoundation-4XUX6BM5YF7WQZ9C6QQ0MDWNB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_limits-AUWYUG6DIGRURV6FNNKOQ97H4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_DarwinFoundation1-2C61T2WT6BOU3C06S89SVC4XE.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling SubCountWidget.swift (in target 'SubCountWidget' from project 'SubCount')
+
+SwiftDriver\ Compilation SubCountWidget normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SubCountWidget -Onone @/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.SwiftFileList -DDEBUG -DWIDGET -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -application-extension -enable-testing -index-store-path /Users/runner/work/SubCount/SubCount/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/SubCount/SubCount/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-generated-files.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-own-target-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-project-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget-Swift.h -working-directory /Users/runner/work/SubCount/SubCount -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/Binary/SubCountWidget.debug.dylib normal arm64 (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.LinkFileList -install_name @rpath/SubCountWidget.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/../../Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget_dependency_info.dat -fapplication-extension -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.swiftmodule @/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget-linker-args.resp -Xlinker -alias -Xlinker _NSExtensionMain -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/Binary/SubCountWidget.debug.dylib
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/sys_types-CIHQ1ANHD3N2317WLGMBSFH0Z.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_stdint-93WDMOKYZG3ZBOVT42UURX2ZB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_tgmath-6SG2UB34ZQG03G4CPA8HHYHS2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ExtensionFoundation-22V8AKXGN896LCUJ4PA02J450.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_DarwinFoundation3-2H7KTQUKV9SGNNA35CQJ8EBH8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_limits-1U5474IXNIRB70293TOODJIY7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_DarwinFoundation2-1Z6TLYVFGADEX6AEU3EJTGNVY.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_stdatomic-6EWDBUNZRUOE8SQ1GZ5UE1Y5Y.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_intrinsics-7XU2YR0M4ZORNV8IF33YS4DQ8.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_inttypes-ANJJD3XYRI5HBSLHQ0XDR3GY2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/sys_types-12IWPYZ74CSTX44076WGGQJUH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_tgmath-5KIUGAJV259LU60HN7K18UYJX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_stdint-XRXH9OPCN9XY1CMNX4R9FC3F.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Darwin-696U4G762RPL89Z5R6KZNG806.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_intrinsics-1CH0KAOAMVOZ4GFD0ZFXWG11K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_stdatomic-A7N5FYAZKW4CUZCOJV4VD4PHC.pcm
+
+CreateUniversalBinary /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex/SubCountWidget.debug.dylib normal arm64\ x86_64 (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/Binary/SubCountWidget.debug.dylib /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/Binary/SubCountWidget.debug.dylib -output /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex/SubCountWidget.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-ExecutorLinkFileList-normal-arm64.txt (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    construct-stub-executor-link-file-list /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/Binary/SubCountWidget.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'SubCountWidget' from project 'SubCount')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_DarwinFoundation3-A0A6PSXZJFIC32LPMTPQN87NV.pcm
+
+Ld /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/Binary/SubCountWidget normal arm64 (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/../../Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_entry -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-DebugEntryPoint-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/Binary/SubCountWidget.debug.dylib -o /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/Binary/SubCountWidget
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_Builtin_inttypes-AXXXR8TE5V9OQ6X5LTSPKNF61.pcm
+
+CreateUniversalBinary /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex/SubCountWidget normal arm64\ x86_64 (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/Binary/SubCountWidget /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/Binary/SubCountWidget -output /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex/SubCountWidget
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Darwin-958JJ5KI0DV625PXW10XHN33H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/simd-BIQHTA0ZOESZCCDSSCEVLSO58.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ObjectiveC-7WD4GE8HKIKZ4JCMS7P17EN44.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/MachO-3W9MU80MGY1QW90WJ3SCSGKMC.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/os_object-80217QVINHJQQOH5BHMEBPZEQ.pcm
+
+ExtractAppIntentsMetadata (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --module-name SubCountWidget --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.subcount.viewer.widget --output /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex --target-triple arm64-apple-ios17.0-simulator --target-triple x86_64-apple-ios17.0-simulator --binary-file /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex/SubCountWidget --dependency-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget_dependency_info.dat --dependency-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget_dependency_info.dat --stringsdata-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.SwiftFileList --source-file-list /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.SwiftFileList --metadata-file-list /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/arm64/SubCountWidget.SwiftConstValuesFileList --swift-const-vals-list /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/Objects-normal/x86_64/SubCountWidget.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-30 22:26:34.968 appintentsmetadataprocessor[22012:58629] Starting appintentsmetadataprocessor export
+2026-12-30 22:26:35.012 appintentsmetadataprocessor[22012:58629] Writing Metadata.appintents
+2026-12-30 22:26:35.013 appintentsmetadataprocessor[22012:58629] Metadata root: /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex/Metadata.appintents
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/simd-9P2JU3X7YJ3JEPR1YLW54FKCU.pcm
+
+AppIntentsSSUTraining (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex/Info.plist --temp-dir-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/ssu --bundle-id com.subcount.viewer.widget --product-path /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex --extracted-metadata-path /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex/Metadata.appintents --metadata-file-list /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCountWidget.build/SubCountWidget.DependencyMetadataFileList --source-file /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex/Info.plist --archive-ssu-assets
+2026-12-30 22:26:35.124 appintentsnltrainingprocessor[22019:58653] Parsing options for appintentsnltrainingprocessor
+2026-12-30 22:26:35.125 appintentsnltrainingprocessor[22019:58653] Starting AppIntents SSU YAML Generation
+2026-12-30 22:26:35.152 appintentsnltrainingprocessor[22019:58653] No AppShortcuts found - Skipping.
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/os_workgroup-NGC0EWXFFRNZHXMKYJTLYV02.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ObjectiveC-DHOBNARFE7D7FSKOS0IZL7ZX4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/MachO-AOSINSQQTISHC0T63OEF1DEXG.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Dispatch-CCYG36Z5O3531QX1M074I9MCH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/os_object-15QHTUXBDSE7DGP3OAEV0BVWO.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreFoundation-AXAYYJV5CXMP6GYV2YV8P5Q3C.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/XPC-C955ECYV958DXW77T15SCLK26.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/os_workgroup-B3RLOVDS8E36FFYF8SOAWR4PP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/os-3QGM20GX71IUFA6WH2KSDX2LB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CFNetwork-94LX5OWONY04D9H2J5QBKAVPW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Security-AOB3DCD082WASSQ8GN03FI3UO.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreGraphics-E6NQZ3S3VD9V8EWXC4ZNOZ3R4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Dispatch-9RPR15I8OEKXVMMA03QXAFGZQ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/dnssd-EDEAUCPHHFLVI0569J356JE3R.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreText-9QNNDX5JWKQ9KPB3IB4KEWU67.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/XPC-CXTSJZCIZ3YWCE84ZN22OLYQ4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/dnssd-EXOZINUB34G0Y3QO14I2AVEZD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreFoundation-DGQBDIZ2FILAQ848HYPX5WGSD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Spatial-7H52WMTTZVC20EB9ZJ2L01P5J.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ImageIO-5COZT0920N58S4KC8Q7SV4Z7D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/os-8QEU6OUOWSSUTU5B98R8X67U6.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Foundation-5TY0TVIQ4OYMSS77E2MOTU1P4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CFNetwork-9JK421FQSEEJ8SYHDAITZA3Q4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreGraphics-CWJDT17R78VH3ID3KF0DQJXD0.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Spatial-3KG3Z5PFF4X9Z7UBFRMRZJZTP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Security-AQEO0UOGKSD2K1O707F8F205T.pcm
+
+RegisterExecutionPolicyException /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-RegisterExecutionPolicyException /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/ImageIO-4Y58G83394T90DV1ZLFTCXVBE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreText-4C9POP6XIUXCDTHHH45IU6T38.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Foundation-REE47QZR9SGJ4U0HH8QYPO37.pcm
+
+Touch /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex (in target 'SubCountWidget' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /usr/bin/touch -c /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex
+
+CpResource /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/index.html /Users/runner/work/SubCount/SubCount/Web/index.html (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/SubCount/SubCount/Web/index.html /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app
+
+Ld /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/Binary/__preview.dylib normal x86_64 (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -install_name @rpath/SubCount.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount_dependency_info.dat -o /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/Binary/__preview.dylib
+
+Ld /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/Binary/__preview.dylib normal arm64 (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -install_name @rpath/SubCount.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount_dependency_info.dat -o /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/Binary/__preview.dylib
+
+CopyPNGFile /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/AppIcon83.5x83.5@2x~ipad.png /Users/runner/work/SubCount/SubCount/App/AppIcon83.5x83.5@2x~ipad.png (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/SubCount/SubCount/App/AppIcon83.5x83.5@2x\~ipad.png /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/AppIcon83.5x83.5@2x\~ipad.png
+
+CopyPNGFile /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/AppIcon76x76@2x~ipad.png /Users/runner/work/SubCount/SubCount/App/AppIcon76x76@2x~ipad.png (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/SubCount/SubCount/App/AppIcon76x76@2x\~ipad.png /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/AppIcon76x76@2x\~ipad.png
+
+CreateUniversalBinary /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/__preview.dylib normal arm64\ x86_64 (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/Binary/__preview.dylib /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/Binary/__preview.dylib -output /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/__preview.dylib
+
+CopyPNGFile /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/AppIcon60x60@3x.png /Users/runner/work/SubCount/SubCount/App/AppIcon60x60@3x.png (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/SubCount/SubCount/App/AppIcon60x60@3x.png /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/AppIcon60x60@3x.png
+
+CopyPNGFile /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/AppIcon60x60@2x.png /Users/runner/work/SubCount/SubCount/App/AppIcon60x60@2x.png (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/SubCount/SubCount/App/AppIcon60x60@2x.png /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/AppIcon60x60@2x.png
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_LocationEssentials-4EUGWB90MGHWNZ2BP3G8BJ2SZ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/AppIntents-92SCS2GGYR77386XWVFGIQ9GK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/UserNotifications-9L2TX2MP2JV7TVB9LE7VW819B.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreData-2JGAA5G7081O3GGMES8N98LNV.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Network-791OY0CK3C1ERZSK2O3DJGODF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Symbols-8J8UU1WM10MZ0NMSQ2C5OMK50.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/FileProvider-5PYZS2XP9MQFUN6IT6Z8JB02N.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Accessibility-BGFRC1D65LUGTVIDLKUZO5BAL.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/UniformTypeIdentifiers-DWR4YT77D4GLMNYHELIC0WO0O.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreLocation-6K0HZGBSXFQUTZ1QTJ1XEN72B.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/IOSurface-3P63WLZKPASSBLLS7V1N4QKU.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/UIUtilities-B7YIMHVW6ULBFT74B5B99HCZ9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Intents-8C7XOZEIOYSW0HAVTQU39SMXG.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreSpotlight-763V3CKUJ28PI4T6GEL8CIYLM.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Metal-3E5VV7XKR3H8LZTCIEAMLFXDF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/WidgetKit-2YI2Y66H2I56XP2YBMXSER53U.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreTransferable-E3U606LRPUCU0SEP3UO3Y74MN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreTransferable-98AC15HPIWQM97MA7EYKU236J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreData-E6NXHVL3IPY1W01PNB10TLWKB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Accessibility-7ACBQP8FP7S832M66JW9OR0BY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/_LocationEssentials-51CJCSIYV0N2CR4J1LGMAKR3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/RelevanceKit-D1VFPD5FNMBBG5NTVBKHLNDE7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Network-1IZEAE5NB0ALG7DBHT9CMJXGO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/UserNotifications-CGXSF23HPJOPKK7J1ZQAILTOY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/UniformTypeIdentifiers-5AWOEPAX5184UYBIBS6D3YYI1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreLocation-EVEY9DJVNAULHNUTGBASSREJU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/IOSurface-WR2O6C2VD3PGHGSWB58MTMWS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/WidgetKit-3FTDB4RD1XX7XXYSYHNXVIOL8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreSpotlight-4K3BFI3J9NJ29Z9V5U5EL78I4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/OpenGLES-10ENOJA4P7BCWCLOC3VVPLF0N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Metal-BY4TOOO5ONR9X78D1ZIZ5P8SL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/FileProvider-B4JW58O438JC577QNC9JT0XA7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Intents-5LQAMWPZVHX6QUZ5SA6QCRLAX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/OSLog-6E7UAHD9DEDZC1PSVTA6MUE4L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/AppIntents-AZDI2YRWB1DBE8ZM7G5LLNWNC.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/OpenGLES-E1X9MG7NIRE1AUQRIXHPTGE0H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/DataDetection-8C6KRNA6M2RCU79C14O9IM8VF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/UIUtilities-CR3ETXHEK1GGO1LBA9UL2JNPF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreVideo-82BMKLJWP7KW128NE54UHI087.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/RelevanceKit-9152WSL77ML9N4B9RFUP1YMY1.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/OSLog-F4WK8K9I6J8UL5FG6Z7THZFNR.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreVideo-AH3HW8L8AG1UZGOO8LZZA1FUZ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/DataDetection-8TJ3D8YH8IA1DAPUFE1A9N6OT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Symbols-7XVATISYLSBNIJ17NOQ3MBTJJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/QuartzCore-4A7AWG8YCWC3FH2KIKWTBAPP8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreImage-62G0UOG11QY5QNTHFZBZ6W2CI.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/CoreImage-4HDGGUQM94ABT00KQMRA0A2HS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/QuartzCore-C0XNFJJLXO9AUV1OJACV3NOOM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/SwiftUICore-E579JE6LITGPHUXUUATMONSK5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/UIKit-8H46JHX598M2XZMYRRTH405JQ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/SwiftUICore-AK86R708RI2QA1L4XYR0LOPU5.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/UIKit-6QB64P5JNEER3B1DW87UC3W9Q.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/SwiftUI-5CEPPHR54RB64D1B1VHYK9NB5.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/WebKit-D43FN2WX1T0OW1ECHF2GYCS37.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/SwiftUI-E4LGLREX54VTBMBTRA1V1KLAF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/WebKit-CE5SMKSOYLJ7PYOK80TLDY1I.pcm
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ SubCount (in target 'SubCount' from project 'SubCount')
+
+EmitSwiftModule normal x86_64 (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    
+
+SwiftCompile normal x86_64 Compiling\ Store.swift /Users/runner/work/SubCount/SubCount/Shared/Store.swift (in target 'SubCount' from project 'SubCount')
+SwiftCompile normal x86_64 /Users/runner/work/SubCount/SubCount/Shared/Store.swift (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    
+
+SwiftCompile normal x86_64 Compiling\ App.swift /Users/runner/work/SubCount/SubCount/App/App.swift (in target 'SubCount' from project 'SubCount')
+SwiftCompile normal x86_64 /Users/runner/work/SubCount/SubCount/App/App.swift (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    
+
+SwiftCompile normal x86_64 Compiling\ CountView.swift /Users/runner/work/SubCount/SubCount/Shared/CountView.swift (in target 'SubCount' from project 'SubCount')
+
+SwiftCompile normal x86_64 /Users/runner/work/SubCount/SubCount/Shared/CountView.swift (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ SubCount (in target 'SubCount' from project 'SubCount')
+
+EmitSwiftModule normal arm64 (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for SubCount (in target 'SubCount' from project 'SubCount')
+
+SwiftDriver\ Compilation\ Requirements SubCount normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SubCount -Onone @/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/SubCount/SubCount/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/SubCount/SubCount/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-generated-files.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-own-target-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-project-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount-Swift.h -working-directory /Users/runner/work/SubCount/SubCount -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal x86_64 Compiling CountView.swift (in target 'SubCount' from project 'SubCount')
+
+SwiftCompile normal arm64 Compiling\ CountView.swift /Users/runner/work/SubCount/SubCount/Shared/CountView.swift (in target 'SubCount' from project 'SubCount')
+
+SwiftCompile normal arm64 /Users/runner/work/SubCount/SubCount/Shared/CountView.swift (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for SubCount (in target 'SubCount' from project 'SubCount')
+
+Copy /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.swiftmodule (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.swiftmodule /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+SwiftDriver\ Compilation\ Requirements SubCount normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SubCount -Onone @/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/SubCount/SubCount/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/SubCount/SubCount/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-generated-files.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-own-target-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-project-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount-Swift.h -working-directory /Users/runner/work/SubCount/SubCount -experimental-emit-module-separately -disable-cmo
+
+Copy /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.swiftdoc (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.swiftdoc /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+SwiftMergeGeneratedHeaders /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/DerivedSources/SubCount-Swift.h /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount-Swift.h /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount-Swift.h (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount-Swift.h -arch x86_64 /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount-Swift.h -o /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/DerivedSources/SubCount-Swift.h
+
+Copy /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.abi.json (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.abi.json /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.swiftmodule (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.swiftmodule /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.swiftdoc (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.swiftdoc /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.abi.json (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.abi.json /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.swiftsourceinfo (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.swiftsourceinfo /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+Copy /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.swiftsourceinfo (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.swiftsourceinfo /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal arm64 Compiling\ Store.swift /Users/runner/work/SubCount/SubCount/Shared/Store.swift (in target 'SubCount' from project 'SubCount')
+SwiftCompile normal arm64 /Users/runner/work/SubCount/SubCount/Shared/Store.swift (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling Store.swift (in target 'SubCount' from project 'SubCount')
+
+SwiftCompile normal arm64 Compiling\ App.swift /Users/runner/work/SubCount/SubCount/App/App.swift (in target 'SubCount' from project 'SubCount')
+SwiftCompile normal arm64 /Users/runner/work/SubCount/SubCount/App/App.swift (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling CountView.swift (in target 'SubCount' from project 'SubCount')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling App.swift (in target 'SubCount' from project 'SubCount')
+
+SwiftDriver\ Compilation SubCount normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SubCount -Onone @/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/SubCount/SubCount/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/SubCount/SubCount/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-generated-files.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-own-target-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-project-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount-Swift.h -working-directory /Users/runner/work/SubCount/SubCount -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/Binary/SubCount.debug.dylib normal x86_64 (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.LinkFileList -install_name @rpath/SubCount.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.swiftmodule @/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/Binary/SubCount.debug.dylib
+
+SwiftDriverJobDiscovery normal arm64 Compiling Store.swift (in target 'SubCount' from project 'SubCount')
+
+ConstructStubExecutorLinkFileList /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-ExecutorLinkFileList-normal-x86_64.txt (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    construct-stub-executor-link-file-list /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/Binary/SubCount.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-ExecutorLinkFileList-normal-x86_64.txt
+note: Using stub executor library with Swift entry point. (in target 'SubCount' from project 'SubCount')
+
+Ld /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/Binary/SubCount normal x86_64 (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-DebugDylibPath-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-DebugDylibInstallName-normal-x86_64.txt -Xlinker -filelist -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-ExecutorLinkFileList-normal-x86_64.txt /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/Binary/SubCount.debug.dylib -o /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/Binary/SubCount
+
+SwiftDriverJobDiscovery normal arm64 Compiling App.swift (in target 'SubCount' from project 'SubCount')
+
+SwiftDriver\ Compilation SubCount normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SubCount -Onone @/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/SubCount/SubCount/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/SubCount/SubCount/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/SubCount/SubCount/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-generated-files.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-own-target-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-project-headers.hmap -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount-Swift.h -working-directory /Users/runner/work/SubCount/SubCount -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/Binary/SubCount.debug.dylib normal arm64 (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.LinkFileList -install_name @rpath/SubCount.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.swiftmodule @/Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/Binary/SubCount.debug.dylib
+
+CreateUniversalBinary /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/SubCount.debug.dylib normal arm64\ x86_64 (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/Binary/SubCount.debug.dylib /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/Binary/SubCount.debug.dylib -output /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/SubCount.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-ExecutorLinkFileList-normal-arm64.txt (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    construct-stub-executor-link-file-list /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/Binary/SubCount.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'SubCount' from project 'SubCount')
+
+Ld /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/Binary/SubCount normal arm64 (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/Binary/SubCount.debug.dylib -o /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/Binary/SubCount
+
+CreateUniversalBinary /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/SubCount normal arm64\ x86_64 (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/Binary/SubCount /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/Binary/SubCount -output /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/SubCount
+
+Copy /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/PlugIns/SubCountWidget.appex /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCountWidget.appex /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/PlugIns
+
+ProcessInfoPlistFile /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/Info.plist /Users/runner/work/SubCount/SubCount/App/Info.plist (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-infoPlistUtility /Users/runner/work/SubCount/SubCount/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -scanforprivacyfile /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/PlugIns/SubCountWidget.appex -o /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/Info.plist
+warning: User supplied UIDeviceFamily key in the Info.plist will be overwritten. Please use the build setting TARGETED_DEVICE_FAMILY and remove UIDeviceFamily from your Info.plist. (in target 'SubCount' from project 'SubCount')
+
+ExtractAppIntentsMetadata (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --module-name SubCount --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.subcount.viewer --output /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app --target-triple arm64-apple-ios17.0-simulator --target-triple x86_64-apple-ios17.0-simulator --binary-file /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/SubCount --dependency-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount_dependency_info.dat --dependency-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount_dependency_info.dat --stringsdata-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.SwiftFileList --source-file-list /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.SwiftFileList --metadata-file-list /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/arm64/SubCount.SwiftConstValuesFileList --swift-const-vals-list /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/Objects-normal/x86_64/SubCount.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-30 22:26:52.426 appintentsmetadataprocessor[22763:60360] Starting appintentsmetadataprocessor export
+2026-12-30 22:26:52.461 appintentsmetadataprocessor[22763:60360] Extracted no relevant App Intents symbols, skipping writing output
+
+CopySwiftLibs /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/SubCount.debug.dylib --scan-folder /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/Frameworks --scan-folder /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/PlugIns --scan-folder /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/SystemExtensions --scan-folder /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/Extensions --platform iphonesimulator --toolchain /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ValidateEmbeddedBinary /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/PlugIns/SubCountWidget.appex (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/PlugIns/SubCountWidget.appex -info-plist-path /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/Info.plist
+
+AppIntentsSSUTraining (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/Info.plist --temp-dir-path /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/ssu --bundle-id com.subcount.viewer --product-path /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app --extracted-metadata-path /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/Metadata.appintents --metadata-file-list /Users/runner/work/SubCount/SubCount/build/Build/Intermediates.noindex/SubCount.build/Debug-iphonesimulator/SubCount.build/SubCount.DependencyMetadataFileList --source-file /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app/Info.plist --archive-ssu-assets
+2026-12-30 22:26:52.522 appintentsnltrainingprocessor[22772:60378] Parsing options for appintentsnltrainingprocessor
+2026-12-30 22:26:52.523 appintentsnltrainingprocessor[22772:60378] Starting AppIntents SSU YAML Generation
+2026-12-30 22:26:52.523 appintentsnltrainingprocessor[22772:60378] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-RegisterExecutionPolicyException /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app
+
+Validate /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    builtin-validationUtility /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app (in target 'SubCount' from project 'SubCount')
+    cd /Users/runner/work/SubCount/SubCount
+    /usr/bin/touch -c /Users/runner/work/SubCount/SubCount/build/Build/Products/Debug-iphonesimulator/SubCount.app
+
+** BUILD SUCCEEDED **
+

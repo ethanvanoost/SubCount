@@ -1,0 +1,20 @@
+Payload/SubCount.app/_CodeSignature/CodeResources
+Payload/SubCount.app/index.html
+Payload/SubCount.app/PlugIns/SubCountWidget.appex/_CodeSignature/CodeResources
+Payload/SubCount.app/PlugIns/SubCountWidget.appex/Metadata.appintents/version.json
+Payload/SubCount.app/PlugIns/SubCountWidget.appex/Metadata.appintents/extract.actionsdata
+Payload/SubCount.app/PlugIns/SubCountWidget.appex/SubCountWidget
+Payload/SubCount.app/PlugIns/SubCountWidget.appex/Info.plist
+Payload/SubCount.app/AppIcon60x60@2x.png
+Payload/SubCount.app/AppIcon60x60@3x.png
+Payload/SubCount.app/AppIcon76x76@2x~ipad.png
+Payload/SubCount.app/AppIcon83.5x83.5@2x~ipad.png
+Payload/SubCount.app/SubCount
+Payload/SubCount.app/Info.plist
+Payload/SubCount.app/PkgInfo
+Executable=/Users/runner/work/SubCount/SubCount/build/Build/Products/Release-iphoneos/SubCount.app/PlugIns/SubCountWidget.appex/SubCountWidget
+[Dict]
+	[Key] com.apple.security.application-groups
+	[Value]
+		[Array]
+			[String] group.com.subcount.viewer
