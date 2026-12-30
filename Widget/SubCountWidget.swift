@@ -32,7 +32,9 @@ struct Provider: AppIntentTimelineProvider {
         guard let saved = state.mine.first(where: { $0.id == config.channel?.id }) ?? state.mine.first else {
             return note("Add a channel in SubCount")
         }
-        let c = await YouTube.channel(saved.id, key: state.key) ?? saved
+        let live = await YouTube.channel(saved.id, key: state.key)
+        if let live { Store.log(live) }
+        let c = live ?? saved
         let avatar = await YouTube.picture(c.pic)
         return CountEntry(date: Date(), model: CountModel(channel: c, fmt: state.fmt, avatar: avatar, background: avatar.flatMap(Blur.backdrop)))
     }
@@ -87,13 +89,25 @@ struct WidgetBody: View {
     var body: some View {
         Group {
             if let m = entry.model {
-                if family == .systemSmall { SmallCount(m: m) } else { LongCount(m: m) }
+                switch family {
+                case .systemSmall: SmallCount(m: m)
+                case .accessoryCircular: LockCircle(m: m)
+                case .accessoryRectangular: LockLong(m: m)
+                case .accessoryInline: Text(formatCount(m.channel.subs, m.fmt) + " subscribers")
+                default: LongCount(m: m)
+                }
             } else {
                 Text(entry.message).font(.system(size: 14, weight: .medium)).minimumScaleFactor(0.7).foregroundStyle(.white)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             }
         }
-        .containerBackground(for: .widget) { Backdrop(image: entry.model?.background) }
+        .containerBackground(for: .widget) {
+            switch family {
+            case .systemSmall, .systemMedium: Backdrop(image: entry.model?.background)
+            case .accessoryCircular: AccessoryWidgetBackground()
+            default: Color.clear
+            }
+        }
         .widgetURL(entry.model.flatMap { URL(string: "subcount://channel/\($0.channel.id)") })
     }
 }
@@ -104,6 +118,6 @@ struct SubCountWidget: Widget {
         AppIntentConfiguration(kind: "SubCountWidget", intent: PickChannel.self, provider: Provider()) { WidgetBody(entry: $0) }
             .configurationDisplayName("Subscribers")
             .description("Subscriber count for one of your channels.")
-            .supportedFamilies([.systemSmall, .systemMedium])
+            .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline])
     }
 }

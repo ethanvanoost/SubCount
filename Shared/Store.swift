@@ -23,18 +23,32 @@ struct AppState: Codable {
 /// - Sideloadly with a free Apple ID provides none. It signs the app and widget with one keychain group,
 ///   literally named "TEAMID.*", which both can use.
 enum Store {
-    private static let file = "state.json"
-
     /// Returns whether the data went somewhere the widget can read.
-    @discardableResult static func write(_ data: Data) -> Bool {
+    @discardableResult static func write(_ data: Data, _ name: String = "state") -> Bool {
         var ok = false
-        if let u = groupURL { ok = (try? data.write(to: u.appendingPathComponent(file), options: .atomic)) != nil }
-        return Keychain.write(data) || ok
+        if let u = groupURL { ok = (try? data.write(to: u.appendingPathComponent(name + ".json"), options: .atomic)) != nil }
+        return Keychain.write(data, name) || ok
     }
 
     static func read() -> AppState? {
-        if let u = groupURL, let d = try? Data(contentsOf: u.appendingPathComponent(file)), let s = AppState.parse(d) { return s }
-        return Keychain.read().flatMap(AppState.parse)
+        data("state").flatMap(AppState.parse)
+    }
+
+    static func data(_ name: String) -> Data? {
+        if let u = groupURL, let d = try? Data(contentsOf: u.appendingPathComponent(name + ".json")) { return d }
+        return Keychain.read(name)
+    }
+
+    /// Notes the widget's reading for today, so growth has no gaps on days the app stays closed.
+    /// Format: {channel id: [[local day, subs, views, seconds], ...]}, the same as the app's history.
+    static func log(_ c: Channel) {
+        var all = data("log").flatMap { try? JSONDecoder().decode([String: [[Double?]]].self, from: $0) } ?? [:]
+        let now = Date()
+        let day = ((now.timeIntervalSince1970 + Double(TimeZone.current.secondsFromGMT(for: now))) / 86400).rounded(.down)
+        var days = (all[c.id] ?? []).filter { $0.first != .some(day) }
+        days.append([day, c.subs, c.views, now.timeIntervalSince1970.rounded(.down)])
+        all[c.id] = Array(days.suffix(60))
+        if let d = try? JSONEncoder().encode(all) { write(d, "log") }
     }
 
     static let groupURL: URL? = {
@@ -90,34 +104,34 @@ enum Signature {
 }
 
 enum Keychain {
-    private static let item: [CFString: Any] = [kSecClass: kSecClassGenericPassword,
-                                                kSecAttrService: "subcount.state",
-                                                kSecAttrAccount: "state"]
+    private static func item(_ name: String) -> [CFString: Any] {
+        [kSecClass: kSecClassGenericPassword, kSecAttrService: "subcount.state", kSecAttrAccount: name]
+    }
 
     /// Stores the data in every keychain group this app may use.
     /// Returns true when one of them is more than the app's private group.
-    static func write(_ data: Data) -> Bool {
+    static func write(_ data: Data, _ name: String) -> Bool {
         // Without a group, an update reaches every copy.
-        SecItemUpdate(item as CFDictionary, [kSecValueData: data] as CFDictionary)
+        SecItemUpdate(item(name) as CFDictionary, [kSecValueData: data] as CFDictionary)
         let groups: [String?] = [nil] + Signature.list("keychain-access-groups")
         for g in groups {
-            var q = item
+            var q = item(name)
             q[kSecValueData] = data
             q[kSecAttrAccessible] = kSecAttrAccessibleAfterFirstUnlock
             if let g { q[kSecAttrAccessGroup] = g }
             SecItemAdd(q as CFDictionary, nil)   // fails harmlessly when it exists or the group is not allowed
         }
         let own = Bundle.main.bundleIdentifier ?? ""
-        return copies().contains { ($0[kSecAttrAccessGroup as String] as? String).map { !$0.hasSuffix(own) } ?? false }
+        return copies(name).contains { ($0[kSecAttrAccessGroup as String] as? String).map { !$0.hasSuffix(own) } ?? false }
     }
 
-    static func read() -> Data? {
+    static func read(_ name: String) -> Data? {
         func date(_ i: [String: Any]) -> Date { i[kSecAttrModificationDate as String] as? Date ?? .distantPast }
-        return copies().max { date($0) < date($1) }?[kSecValueData as String] as? Data
+        return copies(name).max { date($0) < date($1) }?[kSecValueData as String] as? Data
     }
 
-    private static func copies() -> [[String: Any]] {
-        var q = item
+    private static func copies(_ name: String) -> [[String: Any]] {
+        var q = item(name)
         q[kSecMatchLimit] = kSecMatchLimitAll
         q[kSecReturnAttributes] = true
         q[kSecReturnData] = true

@@ -99,21 +99,55 @@ h1{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1;margin-
 #live .who{display:flex;flex-direction:column;align-items:center;gap:14px;font-weight:600;font-size:21px;max-width:100%;text-align:center}
 #live .who .av{width:92px;height:92px;box-shadow:0 14px 44px rgba(0,0,0,.4)}
 #count{display:block;padding:20px 6px 12px;margin-top:8px;max-width:100%}
-#num{display:flex;justify-content:center;font-family:ui-rounded,-apple-system,system-ui,sans-serif;font-weight:700;line-height:1.12;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-#num .d{height:1.12em;overflow:hidden;display:block}
-#num .d>i{display:block;font-style:normal;transition:transform 1s cubic-bezier(.2,.9,.2,1)}
-#num .d>i>em{display:block;height:1.12em;font-style:normal;text-align:center}
+.num,#num{display:flex;justify-content:center;font-family:ui-rounded,-apple-system,system-ui,sans-serif;font-weight:700;line-height:1.12;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#num .d,.num .d{height:1.12em;overflow:hidden;display:block}
+#num .d>i,.num .d>i{display:block;font-style:normal;transition:transform 1s cubic-bezier(.2,.9,.2,1)}
+#num .d>i>em,.num .d>i>em{display:block;height:1.12em;font-style:normal;text-align:center}
 #lab{display:block;color:rgba(255,255,255,.8);font-size:19px;margin-top:4px}
 #goal{width:min(460px,86%);margin-top:20px}
 #goal .bar{height:12px;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.24)}
 #goal .bar i{display:block;height:100%;width:0;border-radius:7px;background:#fff;transition:width 1s cubic-bezier(.2,.9,.2,1)}
 #goal p{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:15px;color:rgba(255,255,255,.8);font-variant-numeric:tabular-nums}
+#gEta{justify-content:center!important;margin-top:4px!important;color:rgba(255,255,255,.7)!important}
 #lerr{position:absolute;left:var(--l);right:var(--r);bottom:calc(var(--b) + 84px);text-align:center;font-size:15px;color:#ffd0cf}
 .chrome{position:absolute;left:var(--l);right:var(--r);display:flex;justify-content:space-between;align-items:center;transition:opacity .3s,transform .45s cubic-bezier(.2,1.2,.4,1),visibility 0s}
 .chrome.t{top:calc(var(--t) + 8px)}.chrome.b{bottom:var(--b);justify-content:center}
 .clean .chrome{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .3s,visibility 0s .3s}
 .clean .chrome.t{transform:translateY(-16px)}.clean .chrome.b{transform:translateY(16px)}
 @media (max-height:480px){#live .who{flex-direction:row;font-size:18px}#live .who .av{width:44px;height:44px}#count{padding:4px 6px;margin:0}#goal{margin-top:6px}.chrome.b{justify-content:flex-end;left:auto}#lerr{bottom:var(--b)}}
+
+/* versus */
+#vs{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.side{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 18px}
+#vA{padding-top:var(--t)}#vB{padding-bottom:var(--b)}
+.side .bk{position:absolute;inset:-70px;z-index:-1;background:#1b1b1f center/cover;filter:blur(48px) saturate(1.7) brightness(.58)}
+.side .av{width:76px;height:76px;box-shadow:0 12px 36px rgba(0,0,0,.35)}
+.side .nm{font-weight:600;font-size:19px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vn{padding:4px 10px;max-width:100%}
+#gap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;min-height:50px;width:max-content;max-width:calc(100% - 36px);border-radius:25px;padding:8px 22px;text-align:center;font-weight:600;display:grid;place-content:center;background:rgba(20,20,24,.5)}
+#gap small{display:block;font-weight:400;font-size:13px;color:rgba(255,255,255,.75)}
+#vs .chrome{z-index:3}
+@media (orientation:landscape){#vs{flex-direction:row}#vA,#vB{padding:0 18px}.side .av{width:58px;height:58px}#gap{top:auto;bottom:var(--b);transform:translateX(-50%)}}
+
+/* growth */
+.box .seg{margin-top:0}
+.seg.three{grid-template-columns:repeat(3,1fr)}
+.seg.three::before{width:calc((100% - 8px)/3);transform:translateX(calc(var(--i,0)*100%))}
+.seg.slim button{padding:7px 4px;font-size:15px}
+#grow .box{background:rgba(0,0,0,.26)}
+#grow .box p{color:rgba(255,255,255,.75)}
+#gVal{font:700 34px/1.15 var(--round);font-variant-numeric:tabular-nums;margin-top:16px}
+#plot{position:relative;height:190px;margin:12px 0 16px;touch-action:pan-y}
+#plot svg{display:block;width:100%;height:100%;overflow:visible;stroke:none}
+#plot text{fill:rgba(255,255,255,.7);font:12px -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.tiles div{background:rgba(0,0,0,.26);border-radius:22px;padding:14px;min-width:0}
+.tiles span{display:block;font-size:14px;color:rgba(255,255,255,.75)}
+.tiles b{display:block;font:700 21px var(--round);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#log{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+#log th{font-weight:400;color:rgba(255,255,255,.75);text-align:right;padding-bottom:6px}
+#log td{padding:9px 0;text-align:right;border-top:.5px solid rgba(255,255,255,.18)}
+#log th:first-child,#log td:first-child{text-align:left}
 
 /* goal sheet */
 #sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:calc(var(--t) + 70px) 16px 16px;background:rgba(0,0,0,.35);transition:opacity .25s;overflow:auto}
@@ -132,7 +166,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:no
 <div id="bg"><i></i><i></i></div>
 
 <main id="home" class="screen"><div class="wrap">
-  <div class="top"><button class="glass pill small" id="edit">Edit</button><span class="sp"></span><button class="glass round" id="openSet" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button><button class="glass round" id="openAdd" aria-label="Add channel"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  <div class="top"><button class="glass pill small" id="edit">Edit</button><button class="glass pill small" id="openPick">Versus</button><span class="sp"></span><button class="glass round" id="openSet" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button><button class="glass round" id="openAdd" aria-label="Add channel"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
   <h1>My Channels</h1>
   <form class="search" id="hForm" action="#">
     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
@@ -160,17 +194,43 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:no
   <div class="top"><button class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
   <div class="hero"><img class="av" id="cAv" alt=""><h1 id="cName"></h1><p id="cHan"></p></div>
   <div class="card stats"><div><span>Subscribers</span><b id="cSub"></b></div><div><span>Total views</span><b id="cView"></b></div><div><span>Videos</span><b id="cVid"></b></div></div>
-  <div class="stack"><button class="pill wide main" id="goLive">View live subscriber count</button><button class="pill wide glass" id="togMine"></button></div>
+  <div class="stack"><button class="pill wide main" id="goLive">View live subscriber count</button><button class="pill wide glass" id="openGrow"><svg viewBox="0 0 24 24"><path d="M4 18 10 11l4 4 6-8M15 7h5v5"/></svg>Growth</button><button class="pill wide glass" id="togMine"></button></div>
 </div></section>
 
 <section id="live" class="screen off">
   <div class="who"><img class="av" id="lAv" alt=""><span id="lName"></span></div>
   <button id="count"><span id="num"></span><span id="lab"></span></button>
-  <div id="goal" hidden><div class="bar"><i></i></div><p><span id="gLeft"></span><span id="gOf"></span></p></div>
+  <div id="goal" hidden><div class="bar"><i></i></div><p><span id="gLeft"></span><span id="gOf"></span></p><p id="gEta"></p></div>
   <div id="lerr"></div>
   <div class="chrome t"><button class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
   <div class="chrome b"><button class="glass pill" id="setGoal"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/></svg><span id="setGoalT">Set a goal</span></button></div>
 </section>
+
+<section id="pick" class="screen off"><div class="wrap">
+  <div class="top"><button class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span class="sp"></span><button class="pill small main" id="startVs">Start</button></div>
+  <h1>Pick two channels</h1>
+  <div id="pickOut"></div>
+</div></section>
+
+<section id="vs" class="screen off">
+  <div class="side" id="vA"><i class="bk"></i><img class="av" alt=""><span class="nm"></span><button class="vn" aria-label="Switch between subscribers and views"><span class="num"></span></button></div><div class="side" id="vB"><i class="bk"></i><img class="av" alt=""><span class="nm"></span><button class="vn" aria-label="Switch between subscribers and views"><span class="num"></span></button></div>
+  <div id="gap" class="glass"></div>
+  <div class="chrome t"><button class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
+</section>
+
+<section id="grow" class="screen off"><div class="wrap">
+  <div class="top"><button class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
+  <h1>Growth</h1>
+  <div class="card box">
+    <div class="seg slim" id="gMet"><button data-v="subs">Subscribers</button><button data-v="views">Views</button></div>
+    <div id="gVal"></div><p id="gDay"></p>
+    <div id="plot"></div>
+    <div class="seg three slim" id="gRan"><button data-v="7">7 days</button><button data-v="30">30 days</button><button data-v="400">All</button></div>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <p class="note" id="gNote" style="margin:0 2px 16px"></p>
+  <div class="card box" id="logBox"><h3>Daily numbers</h3><table id="log"></table></div>
+</div></section>
 
 <section id="settings" class="screen off"><div class="wrap">
   <div class="top"><button class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
@@ -201,6 +261,19 @@ if(!S.mine)S.mine=S.recent||[];
 delete S.recent;
 function save(){const j=JSON.stringify(S);native('save',j);try{localStorage.setItem('s',j)}catch(e){}}
 
+/* daily history: {channel id: [[day, subs, views, seconds], ...]}, last reading of each day */
+let HI={};
+try{HI=JSON.parse(window.__hist||localStorage.getItem('h')||'{}')}catch(e){}
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+function saveHist(){const j=JSON.stringify(HI);native('hist',j);try{localStorage.setItem('h',j)}catch(e){}}
+function put(id,e){const l=HI[id]||(HI[id]=[]),i=l.findIndex(x=>x[0]===e[0]);
+  if(i<0){l.push(e);l.sort((a,b)=>a[0]-b[0]);if(l.length>400)l.shift();return true}
+  if(e[3]<=l[i][3]||(e[1]===l[i][1]&&e[2]===l[i][2]))return false;
+  l[i]=e;return true}
+function record(l){let ch=false;for(const c of l)if(isMine(c.id))ch=put(c.id,[today(),c.subs,c.views,Math.floor(Date.now()/1000)])||ch;if(ch)saveHist()}
+/* the widget keeps its own readings, for days the app was not opened */
+window.mergeLog=o=>{let ch=false;for(const id in o)for(const e of o[id])ch=put(id,e)||ch;if(ch)saveHist()};
+
 /* numbers */
 const dots=n=>String(Math.trunc(n)).replace(/\B(?=(\d{3})+$)/g,'.');
 function short(n){for(const [u,s] of [[1e9,'B'],[1e6,'M'],[1e3,'K']])if(n>=u){const h=Math.floor(n*100/u);return String(h/100)+s}return String(n)}
@@ -224,7 +297,7 @@ async function yt(path,p,key=S.key){
     throw new ApiError('YouTube returned an error ('+r.status+'). Try again.','http')}
   return j}
 const map=c=>({id:c.id,name:c.snippet.title,handle:c.snippet.customUrl||'',pic:(c.snippet.thumbnails.medium||c.snippet.thumbnails.default||{}).url||'',subs:c.statistics.hiddenSubscriberCount?null:+(c.statistics.subscriberCount||0),views:+(c.statistics.viewCount||0),videos:+(c.statistics.videoCount||0)});
-const chans=async p=>((await yt('channels',{part:'snippet,statistics',...p})).items||[]).map(map);
+const chans=async p=>{const l=((await yt('channels',{part:'snippet,statistics',...p})).items||[]).map(map);record(l);return l};
 async function byName(q){
   const ids=((await yt('search',{part:'snippet',type:'channel',maxResults:12,q})).items||[]).map(i=>i.id.channelId).filter(Boolean);
   if(!ids.length)return[];
@@ -256,27 +329,28 @@ async function lookup(raw){
 /* navigation */
 let stack=['home'],cur=null,homeT=0;
 function show(){const top=stack[stack.length-1];
-  for(const s of ['home','add','chan','live','settings'])$(s).classList.toggle('off',s!==top);
-  native('awake',top==='live'?'1':'0');
-  if(top==='live')startLive();else{stopLive();native('clean','0')}
-  backdrop(top==='chan'||top==='live'?cur.pic:'');
+  for(const s of ['home','add','chan','live','settings','pick','vs','grow'])$(s).classList.toggle('off',s!==top);
+  native('awake',top==='live'||top==='vs'?'1':'0');
+  stopLive();stopVs();
+  if(top==='live')startLive();else if(top==='vs')startVs();else native('clean','0');
+  backdrop(['chan','live','grow'].includes(top)?cur.pic:'');
   clearInterval(homeT);if(top==='home'){refresh();homeT=setInterval(refresh,60000)}}
 function go(s){document.activeElement&&document.activeElement.blur();stack.push(s);$(s).scrollTop=0;show()}
-function back(){if(stack.length>1){stack.pop();const t=stack[stack.length-1];if(t==='chan')fillChan();if(t==='home'){A.reset();H.draw();home()}if(t==='add')A.draw();show()}}
+function back(){if(stack.length>1){stack.pop();const t=stack[stack.length-1];if(t==='chan')fillChan();if(t==='home'){A.reset();H.draw();home()}if(t==='add')A.draw();if(t==='pick')drawPick();show()}}
 document.querySelectorAll('.back').forEach(b=>b.onclick=e=>{e.stopPropagation();native('tap');back()});
 let bgUrl='',bgI=0;
 function backdrop(u){u=u||'';if(u===bgUrl)return;bgUrl=u;const l=document.querySelectorAll('#bg i');l[bgI].classList.remove('on');if(!u)return;bgI^=1;l[bgI].style.backgroundImage='url('+JSON.stringify(u)+')';l[bgI].classList.add('on')}
 
 /* my channels */
 const isMine=id=>S.mine.some(x=>x.id===id);
-function toggleMine(c){S.mine=isMine(c.id)?S.mine.filter(x=>x.id!==c.id):[...S.mine,c];save()}
+function toggleMine(c){S.mine=isMine(c.id)?S.mine.filter(x=>x.id!==c.id):[...S.mine,c];save();record([c])}
 const icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>',PLUS='M12 5v14M5 12h14',CHECK='m5 12.5 4.5 4.5L19 7.5',CHEV='m9 5 7 7-7 7';
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const avatar=c=>{const i=new Image();i.className='av';i.alt='';i.src=c.pic;return i};
 let editing=false;
 function home(){const o=$('mine');o.replaceChildren();o.hidden=H.active();
   if(!S.mine.length)editing=false;
-  $('edit').hidden=!S.mine.length||H.active();$('edit').textContent=editing?'Done':'Edit';
+  $('edit').hidden=!S.mine.length||H.active();$('edit').textContent=editing?'Done':'Edit';$('openPick').hidden=S.mine.length<2||H.active()||editing;
   if(!S.mine.length){
     o.append(el('p','note',S.key?'Channels you add show up here with their subscriber count.':'Add your free YouTube API key, then add your first channel.'));
     const b=el('button','pill main wide',S.key?'Add a channel':'Add API key');b.style.marginTop='18px';b.onclick=()=>S.key?openAdd():openSet();o.append(b);return}
@@ -351,11 +425,28 @@ function draw(){const v=value(),t=fmt(v);roll(t);
   const g=S.goals[cur.id+metric];$('goal').hidden=!g||v==null;
   $('setGoalT').textContent=g?'Edit goal':'Set a goal';$('setGoal').hidden=v==null;
   if(g&&v!=null){const p=Math.min(100,v/g.n*100);$('goal').querySelector('.bar i').style.width=p+'%';
+    $('gEta').textContent=eta(g.n,v);
     $('gLeft').textContent=v>=g.n?'Goal reached!':fmt(g.n-v)+' to go';$('gOf').textContent='Goal '+fmt(g.n);
     if(v>=g.n&&!g.done){g.done=true;save();confetti();native('win')}}}
-function size(t){const el=$('num');let w=0;for(const ch of t)w+=ch==='.'?.3:/[MKB]/.test(ch)?.85:.64;
-  const W=Math.min(innerWidth-36,1100);el.style.fontSize=Math.min(W/w,innerHeight*.34,190)+'px'}
-function roll(t){const el=$('num'),old=[...el.children];size(t);el.setAttribute('aria-label',t);
+/* when a goal would be reached at the pace of the last 28 days */
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const dayOf=d=>new Date(d*864e5);
+const dateText=(d,sh)=>{const x=dayOf(d),m=MON[x.getUTCMonth()];return x.getUTCDate()+' '+(sh?m.slice(0,3):m)+(!sh&&x.getUTCFullYear()!==new Date().getFullYear()?' '+x.getUTCFullYear():'')};
+const step=n=>n<1000?1:10**(String(Math.trunc(n)).length-3);
+function eta(n,v){if(v>=n)return'';
+  if(!isMine(cur.id))return'Add this channel to My Channels to get a goal date';
+  const k=metric==='subs'?1:2,l=(HI[cur.id]||[]).filter(e=>e[k]!=null&&e[0]>=today()-28);
+  const a=l[0],days=a?today()-a[0]:0;
+  if(days<3)return'A goal date appears after 3 days of data';
+  const grown=v-a[k];
+  /* subscribers move in rounded steps, so one step says too little */
+  if(grown<=0||(metric==='subs'&&v>=1000&&grown<2*step(v)))return'Not enough growth yet for a goal date';
+  const left=Math.ceil((n-v)/(grown/days));
+  return left>3650?'More than 10 years away at this pace':'Around '+dateText(today()+left)+' at this pace'}
+function width(t){let w=0;for(const ch of t)w+=ch==='.'?.3:/[MKB]/.test(ch)?.85:.64;return w}
+function size(t){$('num').style.fontSize=Math.min(Math.min(innerWidth-36,1100)/width(t),innerHeight*.34,190)+'px'}
+function roll(t,el){if(!el){el=$('num');size(t)}
+  const old=[...el.children];el.setAttribute('aria-label',t);
   /* keep columns aligned from the right so a new digit appears on the left */
   const cols=[...t].map((ch,i)=>{const o=old[old.length-t.length+i],dg=/\d/.test(ch);
     if(o&&(o.dataset.k==='d')===dg){if(!dg)o.textContent=ch;return o}
@@ -367,6 +458,79 @@ function roll(t){const el=$('num'),old=[...el.children];size(t);el.setAttribute(
 addEventListener('resize',()=>{if(cur&&stack[stack.length-1]==='live')size(fmt(value()))});
 $('live').onclick=()=>clean(!$('live').classList.contains('clean'));
 $('count').onclick=e=>{e.stopPropagation();native('tap');metric=metric==='subs'?'views':'subs';draw()};
+
+/* versus */
+let pair=[],vsT=0,vsRun=0,lead=null;
+function drawPick(){const o=$('pickOut');o.replaceChildren();pair=pair.filter(isMine);
+  for(const c of S.mine){const b=el('button','row'),t=el('div'),i=pair.indexOf(c.id);
+    t.append(el('b','',c.name),el('span','',c.subs==null?'Subscriber count hidden':fmt(c.subs)+' subscribers'));b.append(avatar(c),t);
+    b.insertAdjacentHTML('beforeend','<i class="ic'+(i>=0?' on':'')+'">'+(i>=0?icon(CHECK):'')+'</i>');b.setAttribute('aria-pressed',i>=0);
+    b.onclick=()=>{native('tap');if(i>=0)pair.splice(i,1);else{pair.push(c.id);if(pair.length>2)pair.shift()}drawPick()};o.append(b)}
+  $('startVs').hidden=pair.length!==2}
+$('openPick').onclick=()=>{native('tap');drawPick();go('pick')};
+$('startVs').onclick=()=>{native('tap');metric='subs';lead=null;$('vs').classList.remove('clean');for(const n of document.querySelectorAll('#vs .num'))n.replaceChildren();go('vs')};
+const sides=()=>pair.map(id=>S.mine.find(c=>c.id===id));
+function startVs(){drawVs();tickVs()}
+function stopVs(){clearTimeout(vsT);vsRun++}
+async function tickVs(){const me=vsRun;let stop=false,msg='';
+  try{const l=await chans({id:pair.join(',')});if(me!==vsRun)return;for(const c of l)remember(c)}
+  catch(e){if(me!==vsRun)return;msg=e instanceof ApiError?e.message:'Update failed. Trying again.';stop=['quota','key','nokey'].includes(e.reason)}
+  drawVs(msg);if(!stop)vsT=setTimeout(tickVs,POLL)}
+function drawVs(msg){const c=sides();if(!c[0]||!c[1])return;
+  const k=metric,v=c.map(x=>x[k]),t=v.map(fmt),land=innerWidth>innerHeight,W=(land?innerWidth/2:Math.min(innerWidth,1100))-56;
+  const f=Math.min(W/Math.max(...t.map(width)),innerHeight*(land?.26:.13),150)+'px';
+  ['vA','vB'].forEach((s,i)=>{const e=$(s),a=e.querySelector('.av');if(a.getAttribute('src')!==c[i].pic){a.src=c[i].pic;e.querySelector('.bk').style.backgroundImage='url('+JSON.stringify(c[i].pic)+')'}
+    e.querySelector('.nm').textContent=c[i].name;const n=e.querySelector('.num');n.style.fontSize=f;roll(t[i],n)});
+  const g=$('gap'),unit=k==='subs'?'subscribers':'views';g.replaceChildren();
+  if(msg){g.append(msg);return}
+  if(v[0]==null||v[1]==null){g.append('One channel hides its count');return}
+  const d=v[0]-v[1],w=d>0?0:1,about=k==='subs'&&Math.max(...v)>=1000;
+  g.append(d?(about?'About ':'')+fmt(Math.abs(d))+' '+unit+' apart':'Tied on '+unit);
+  if(d)g.append(el('small','',c[w].name+' is ahead'));
+  if(d){const now=k+w;if(lead&&lead!==now&&lead.startsWith(k)){confetti();native('win')}lead=now}}
+$('vs').onclick=()=>{const on=$('vs').classList.toggle('clean');native('clean',on?'1':'0')};
+document.querySelectorAll('.vn').forEach(b=>b.onclick=e=>{e.stopPropagation();native('tap');metric=metric==='subs'?'views':'subs';drawVs()});
+document.addEventListener('visibilitychange',()=>{if(stack[stack.length-1]!=='vs')return;stopVs();if(!document.hidden)startVs()});
+addEventListener('resize',()=>{const s=stack[stack.length-1];if(s==='vs')drawVs();if(s==='grow')drawGrow()});
+
+/* growth */
+let gM='subs',gR=30;
+$('openGrow').onclick=()=>{native('tap');gM=cur.subs==null?'views':'subs';go('grow');drawGrow()};
+$('gMet').onclick=e=>{const b=e.target.closest('button');if(b){native('tap');gM=b.dataset.v;drawGrow()}};
+$('gRan').onclick=e=>{const b=e.target.closest('button');if(b){native('tap');gR=+b.dataset.v;drawGrow()}};
+const signed=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
+function drawGrow(){
+  $('gMet').classList.toggle('short',gM==='views');$('gRan').style.setProperty('--i',[7,30,400].indexOf(gR));
+  const k=gM==='subs'?1:2,all=(HI[cur.id]||[]).filter(e=>e[k]!=null),T=today(),l=all.filter(e=>e[0]>T-gR),last=all[all.length-1];
+  const rest=()=>{$('gVal').textContent=fmt(cur[gM]);$('gDay').textContent=last?(last[0]===T?'Today':dateText(last[0])):''};rest();
+  /* gain since the last reading on or before that day */
+  const gain=n=>{const a=all.filter(e=>e[0]<=T-n).pop();return a&&last?signed(last[k]-a[k]):'–'};
+  $('tiles').replaceChildren(...[['Today',1],['7 days',7],['30 days',30]].map(([t,n])=>{const d=el('div');const g=gain(n),b=el('b','',g);b.style.fontSize=(g.length<7?21:g.length<9?17:14)+'px';d.append(el('span','',t),b);return d}));
+  $('gNote').textContent=!isMine(cur.id)?'Add this channel to My Channels to start saving its numbers.':gM==='subs'&&cur.subs>=1000?'YouTube rounds subscribers, so gains show up in steps of '+dots(step(cur.subs))+'.':'';
+  $('gNote').hidden=!$('gNote').textContent;
+  $('logBox').hidden=!all.length;
+  const tb=$('log');tb.innerHTML='<tr><th>Day</th><th>Total</th><th>Change</th></tr>';
+  all.slice(-60).reverse().forEach(e=>{const p=all[all.indexOf(e)-1],r=el('tr');r.append(el('td','',e[0]===T?'Today':dateText(e[0],true)),el('td','',fmt(e[k])),el('td','',p?signed(e[k]-p[k]):'–'));tb.append(r)});
+  plot(l,k,rest)}
+function plot(l,k,rest){const box=$('plot');box.replaceChildren();box.onpointerdown=box.onpointermove=box.onpointerup=box.onpointerleave=box.onpointercancel=null;
+  if(l.length<2){const p=el('p','','The chart starts once there are two days of numbers. SubCount saves one each day you open it, and the widget helps on other days.');p.style.paddingTop='44px';p.style.textAlign='center';box.append(p);return}
+  const W=box.clientWidth,Hh=box.clientHeight,vs=l.map(e=>e[k]);let lo=Math.min(...vs),hi=Math.max(...vs);
+  if(lo===hi){const s=k===1?step(lo):Math.max(1,Math.round(lo*.001));lo=Math.max(0,lo-s);hi+=s}
+  const top=18,bot=Hh-22,x=d=>4+(d-l[0][0])/(l[l.length-1][0]-l[0][0])*(W-10),y=v=>bot-(v-lo)/(hi-lo)*(bot-top);
+  const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('role','img');svg.setAttribute('aria-label','Line chart. The daily numbers are in the table below.');
+  const add=(t,a,tx)=>{const e=document.createElementNS(NS,t);for(const q in a)e.setAttribute(q,a[q]);if(tx!=null)e.textContent=tx;svg.append(e);return e};
+  for(const v of [hi,lo]){add('line',{x1:0,x2:W,y1:y(v),y2:y(v),stroke:'rgba(255,255,255,.2)','stroke-width':1});const left=(v===hi)===(vs[vs.length-1]>=vs[0]);add('text',{x:left?0:W,y:y(v)-5,'text-anchor':left?'start':'end'},fmt(v))}
+  const pts=l.map(e=>x(e[0]).toFixed(1)+','+y(e[k]).toFixed(1));
+  add('path',{d:'M'+pts.join('L'),fill:'none',stroke:'#fff','stroke-width':2.5,'stroke-linejoin':'round','stroke-linecap':'round'});
+  add('text',{x:0,y:Hh-4},dateText(l[0][0],true));add('text',{x:W,y:Hh-4,'text-anchor':'end'},l[l.length-1][0]===today()?'Today':dateText(l[l.length-1][0],true));
+  const cr=add('line',{y1:top,y2:bot,stroke:'rgba(255,255,255,.55)','stroke-width':1,visibility:'hidden'}),e=l[l.length-1];
+  const dot=add('circle',{r:5,fill:'#fff',stroke:'rgba(0,0,0,.45)','stroke-width':2,cx:x(e[0]),cy:y(e[k])});
+  box.append(svg);
+  const end=()=>{cr.setAttribute('visibility','hidden');dot.setAttribute('cx',x(e[0]));dot.setAttribute('cy',y(e[k]));rest()};
+  box.onpointerdown=box.onpointermove=ev=>{const px=ev.clientX-box.getBoundingClientRect().left,n=l.reduce((a,b)=>Math.abs(x(b[0])-px)<Math.abs(x(a[0])-px)?b:a);
+    cr.setAttribute('x1',x(n[0]));cr.setAttribute('x2',x(n[0]));cr.setAttribute('visibility','visible');dot.setAttribute('cx',x(n[0]));dot.setAttribute('cy',y(n[k]));
+    $('gVal').textContent=fmt(n[k]);$('gDay').textContent=n[0]===today()?'Today':dateText(n[0])};
+  box.onpointerup=box.onpointerleave=box.onpointercancel=end}
 
 /* goal */
 $('setGoal').onclick=e=>{e.stopPropagation();native('tap');const g=S.goals[cur.id+metric];
@@ -399,6 +563,7 @@ $('openGC').onclick=()=>native('open');
 /* tapping a widget opens that channel's live view */
 window.openFromWidget=id=>{const c=S.mine.find(x=>x.id===id);if(!c)return;closeSheet();cur=c;stack=['home','chan'];fillChan();$('goLive').click()};
 
+try{if(window.__log)mergeLog(JSON.parse(window.__log))}catch(e){}
 fillSet();A.draw();H.draw();show();
 </script>
 </body>

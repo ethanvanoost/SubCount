@@ -28,6 +28,8 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         (window?.rootViewController as? WebController)?.open(c.first?.url)
     }
 
+    func sceneWillEnterForeground(_ scene: UIScene) { (window?.rootViewController as? WebController)?.mergeLog() }
+
     func sceneDidEnterBackground(_ scene: UIScene) { WidgetCenter.shared.reloadAllTimelines() }
 }
 
@@ -44,12 +46,15 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         let ink = UIColor(red: 0.031, green: 0.031, blue: 0.039, alpha: 1)
         view.backgroundColor = ink
         let c = WKWebViewConfiguration()
-        if let saved = UserDefaults.standard.string(forKey: "state") {
-            if let d = try? JSONEncoder().encode([saved]), let js = String(data: d, encoding: .utf8) {
-                c.userContentController.addUserScript(WKUserScript(source: "window.__saved=\(js)[0];", injectionTime: .atDocumentStart, forMainFrameOnly: true))
-            }
-            share(saved)
+        let saved = UserDefaults.standard.string(forKey: "state")
+        let start = ["__saved": saved,
+                     "__hist": UserDefaults.standard.string(forKey: "hist"),
+                     "__log": Store.data("log").flatMap { String(data: $0, encoding: .utf8) }]
+        for (name, value) in start {
+            guard let value, let js = quoted(value) else { continue }
+            c.userContentController.addUserScript(WKUserScript(source: "window.\(name)=\(js);", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         }
+        if let saved { share(saved) }
         c.userContentController.add(self, name: "app")
         web = WKWebView(frame: view.bounds, configuration: c)
         web.autoresizingMask = [.flexibleWidth, .flexibleHeight]
@@ -61,6 +66,17 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         web.navigationDelegate = self
         view.addSubview(web)
         load()
+    }
+
+    /// A safe JavaScript string literal.
+    private func quoted(_ s: String) -> String? {
+        (try? JSONEncoder().encode([s])).flatMap { String(data: $0, encoding: .utf8) }.map { "(\($0)[0])" }
+    }
+
+    /// Picks up what the widget recorded while the app was in the background.
+    func mergeLog() {
+        guard loaded, let s = Store.data("log").flatMap({ String(data: $0, encoding: .utf8) }), let js = quoted(s) else { return }
+        web.evaluateJavaScript("mergeLog(JSON.parse(\(js)))")
     }
 
     private func load() {
@@ -109,6 +125,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         case "save":
             UserDefaults.standard.set(v, forKey: "state")
             share(v)
+        case "hist": UserDefaults.standard.set(v, forKey: "hist")
         case "awake": UIApplication.shared.isIdleTimerDisabled = v == "1"
         case "clean":
             clean = v == "1"

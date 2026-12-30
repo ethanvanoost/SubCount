@@ -55,6 +55,33 @@ struct LongCount: View {
     }
 }
 
+/// Lock Screen, round. Too small for a full number, so it is always compact.
+struct LockCircle: View {
+    let m: CountModel
+    var body: some View {
+        VStack(spacing: 0) {
+            Text(formatCount(m.channel.subs, "short"))
+                .font(.system(size: 18, weight: .bold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.5)
+            Text("subs").font(.system(size: 11, weight: .medium))
+        }
+        .padding(5)
+    }
+}
+
+/// Lock Screen, wide.
+struct LockLong: View {
+    let m: CountModel
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(m.channel.name).font(.system(size: 14, weight: .semibold)).lineLimit(1)
+            Text(formatCount(m.channel.subs, m.fmt))
+                .font(.system(size: 26, weight: .bold, design: .rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
+            Text("subscribers").font(.system(size: 12, weight: .medium)).opacity(0.8)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
 struct Avatar: View {
     let image: UIImage?
     let size: CGFloat
