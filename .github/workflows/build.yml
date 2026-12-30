@@ -7,7 +7,7 @@ permissions:
 concurrency: { group: "build-${{ github.sha }}", cancel-in-progress: true }
 jobs:
   ipa:
-    runs-on: macos-15
+    runs-on: macos-26-intel
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +26,10 @@ jobs:
           codesign -f -s - --entitlements App/SubCount.entitlements "$APP"
           mkdir Payload && cp -R "$APP" Payload/ && zip -qry out/SubCount.ipa Payload
           { find Payload -type f; codesign -d --entitlements - "$APP/PlugIns/SubCountWidget.appex" 2>&1; } > out/contents.txt
+      - name: Publish IPA
+        if: always()
+        run: bash .github/publish.sh "${{ job.status }}"
+        env: { TOKEN: "${{ github.token }}" }
       - name: Simulator check
         continue-on-error: true
         timeout-minutes: 15
@@ -40,11 +44,7 @@ jobs:
           xcrun simctl terminate "$ID" com.subcount.viewer
           xcrun simctl launch "$ID" com.subcount.viewer -widgets; sleep 8
           xcrun simctl io "$ID" screenshot out/widgets.png
-      - name: Publish to the build branch
+      - name: Publish screenshots
         if: always()
-        run: |
-          grep -E 'error:|warning: unre|BUILD' out/*.log | sort -u | head -60 > out/summary.txt || true
-          echo "${{ github.sha }} ${{ job.status }}" >> out/summary.txt
-          cd out && git init -q -b build && git add -A
-          git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Build ${{ github.sha }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" build
+        run: bash .github/publish.sh "${{ job.status }}"
+        env: { TOKEN: "${{ github.token }}" }
