@@ -223,7 +223,13 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         if let link { web.evaluateJavaScript("setLinked(\(link))") }
         openPending()
         #if DEBUG
-        if CommandLine.arguments.contains("-island"), let s = Store.read(), let c = s.mine.first { Task { await island(c.id) } }
+        if CommandLine.arguments.contains("-island"), let c = UserDefaults.standard.string(forKey: "state").flatMap({ AppState.parse(Data($0.utf8)) })?.mine.first {
+            Task {
+                await island(c.id)
+                NSLog("SUBTEST island=%@ allowed=%d", Island.current?.id ?? "none", ActivityAuthorizationInfo().areActivitiesEnabled ? 1 : 0)
+            }
+        }
+        if CommandLine.arguments.contains("-live") { web.evaluateJavaScript("openFromWidget('')") }
         #endif
     }
 

@@ -63,8 +63,13 @@ struct RefreshIsland: LiveActivityIntent {
     static let title: LocalizedStringResource = "Refresh count"
     static let isDiscoverable = false
 
+    /// Inside the app its own copy is always there. The shared one depends on how the app was signed.
+    private var saved: AppState? {
+        UserDefaults.standard.string(forKey: "state").flatMap { AppState.parse(Data($0.utf8)) } ?? Store.read()
+    }
+
     func perform() async throws -> some IntentResult {
-        if let id = Island.current?.attributes.id, let s = Store.read(), let c = await YouTube.channel(id, key: s.key) {
+        if let id = Island.current?.attributes.id, let s = saved, let c = await YouTube.channel(id, key: s.key) {
             Store.log(c)
             await Island.update([c], s, force: true)
         }

@@ -37,8 +37,10 @@ workflows:
           xcrun simctl spawn "$D" defaults write $B state -string "$S"
           shot() { sleep "$2"; xcrun simctl io "$D" screenshot "out/$1.png"; }
           xcrun simctl launch "$D" $B -island; shot home 12
-          xcrun simctl openurl "$D" "subcount://channel/UC$(printf 'b%.0s' $(seq 22))"; shot live 6
-          xcrun simctl launch "$D" com.apple.Preferences; shot island 6
+          xcrun simctl terminate "$D" $B; xcrun simctl launch "$D" $B -live; shot live 8
+          xcrun simctl terminate "$D" $B; xcrun simctl launch "$D" $B -island; sleep 8
+          xcrun simctl launch "$D" com.apple.Preferences; shot island 5
+          xcrun simctl spawn "$D" log show --last 2m --predicate 'eventMessage CONTAINS "SUBTEST"' --style compact | tail -3
           for n in home live island; do
             sips -Z 1000 -s format jpeg -s formatOptions 60 "out/$n.png" --out "/tmp/$n.jpg" > /dev/null
             echo "IMG:$n:$(base64 -i "/tmp/$n.jpg" | tr -d '\n'):END"
