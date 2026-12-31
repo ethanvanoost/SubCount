@@ -24,6 +24,17 @@ struct ChannelSubscribers: AppIntent {
     }
 }
 
+/// For automations in the Shortcuts app, such as "when I open YouTube".
+struct RefreshCounts: AppIntent {
+    static let title: LocalizedStringResource = "Refresh counts"
+    static let description = IntentDescription("Updates the widgets and the Dynamic Island without opening SubCount.")
+
+    func perform() async throws -> some IntentResult {
+        await Background.run()
+        return .result()
+    }
+}
+
 enum Answer {
     /// Siri speaks the iPhone's language, so this follows that and not the switch in the app.
     static func subscribers(_ id: String?) async -> String {

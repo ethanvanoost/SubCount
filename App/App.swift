@@ -29,7 +29,7 @@ enum Background {
 
     static func schedule() {
         let r = BGAppRefreshTaskRequest(identifier: id)
-        r.earliestBeginDate = Date(timeIntervalSinceNow: 30 * 60)
+        r.earliestBeginDate = Date(timeIntervalSinceNow: 15 * 60)
         try? BGTaskScheduler.shared.submit(r)
     }
 
@@ -38,6 +38,7 @@ enum Background {
         let now = await YouTube.channels(s.mine.map(\.id), key: s.key)
         now.forEach(Store.log)
         await Island.update(now, s)
+        WidgetCenter.shared.reloadAllTimelines()
     }
 }
 
@@ -78,6 +79,24 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func sceneDidEnterBackground(_ scene: UIScene) {
         WidgetCenter.shared.reloadAllTimelines()
         Background.schedule()
+        lastRounds()
+    }
+
+    /// iOS lets the app go on for a short moment after you leave it, so the Dynamic Island stays fresh a bit longer.
+    private func lastRounds() {
+        guard Island.current != nil else { return }
+        let app = UIApplication.shared
+        var id = UIBackgroundTaskIdentifier.invalid
+        let work = Task { @MainActor in
+            for _ in 0..<2 {
+                try? await Task.sleep(for: .seconds(10))
+                guard !Task.isCancelled, app.applicationState == .background else { break }
+                await Refresh.island(force: false)
+            }
+            app.endBackgroundTask(id)
+            id = .invalid
+        }
+        id = app.beginBackgroundTask { work.cancel() }
     }
 }
 
@@ -300,7 +319,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         guard let s = AppState.parse(data) else { return }
         let looks = s.mine.map { c in
             let l = s.look(c.id)
-            return [l.tint, l.col, l.font].map { $0 ?? "" }.joined(separator: ",")
+            return [l.tint, l.col, l.font, l.glow == true ? "glow" : nil].map { $0 ?? "" }.joined(separator: ",")
         }
         let sign = "\(s.key)|\(s.fmt)|\(s.mine)|\(s.lang ?? "en")|\(looks)"
         guard sign != shown else { return }

@@ -23,3 +23,8 @@
 "Asks for one of your saved channels and tells you its subscribers." = "Vraagt om een van je bewaarde kanalen en vertelt het aantal abonnees.";
 "Which channel?" = "Welk kanaal?";
 "Subscribers of a channel" = "Abonnees van een kanaal";
+"Count" = "Aantal";
+"Show" = "Toon";
+"Total views" = "Totaal weergaven";
+"Refresh counts" = "Vernieuw aantallen";
+"Updates the widgets and the Dynamic Island without opening SubCount." = "Werkt de widgets en het Dynamic Island bij zonder SubCount te openen.";

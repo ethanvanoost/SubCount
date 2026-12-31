@@ -23,11 +23,15 @@ struct AppState: Codable {
         var tint: String?
         var col: String?
         var font: String?
+        var glow: Bool?
     }
+
+    struct Goal: Codable { var n: Double }
+    var goals: [String: Goal]?   // by channel id followed by "subs" or "views"
 
     func look(_ id: String) -> Look {
         let own = looks?[id]
-        return Look(tint: own?.tint, col: own?.col ?? theme?.col, font: own?.font ?? theme?.font)
+        return Look(tint: own?.tint, col: own?.col ?? theme?.col, font: own?.font ?? theme?.font, glow: own?.glow)
     }
 
     static func parse(_ data: Data) -> AppState? {
@@ -42,7 +46,7 @@ enum Lang {
     static var dutch = false
     private static let words = [
         "subscribers": "abonnees", "views": "weergaven", "subs": "abo’s", "Hidden": "Verborgen",
-        "Tied": "Gelijk", "About ": "Ongeveer ", " apart": " verschil",
+        "Tied": "Gelijk", "Goal ": "Doel ", " to go": " te gaan", "Goal reached!": "Doel bereikt!", "About ": "Ongeveer ", " apart": " verschil",
         "One channel hides its count": "Eén kanaal verbergt het aantal",
         "Open SubCount once to connect this widget": "Open SubCount één keer om deze widget te verbinden",
         "Add a channel in SubCount": "Voeg een kanaal toe in SubCount",

@@ -29,10 +29,18 @@ struct ChannelQuery: EntityStringQuery {
     }
 }
 
+/// What a widget counts.
+enum WhatCount: String, AppEnum {
+    case subs, views
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Count"
+    static let caseDisplayRepresentations: [WhatCount: DisplayRepresentation] = [.subs: "Subscribers", .views: "Total views"]
+}
+
 struct PickChannel: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "Choose a channel"
     static let description = IntentDescription("Pick one of your saved channels.")
     @Parameter(title: "Channel") var channel: ChannelEntity?
+    @Parameter(title: "Show", default: .subs) var show: WhatCount
 }
 
 struct PickTwo: WidgetConfigurationIntent {
@@ -40,6 +48,7 @@ struct PickTwo: WidgetConfigurationIntent {
     static let description = IntentDescription("Pick two of your saved channels.")
     @Parameter(title: "First channel") var first: ChannelEntity?
     @Parameter(title: "Second channel") var second: ChannelEntity?
+    @Parameter(title: "Show", default: .subs) var show: WhatCount
 }
 
 struct PickFour: WidgetConfigurationIntent {
@@ -49,6 +58,7 @@ struct PickFour: WidgetConfigurationIntent {
     @Parameter(title: "Second channel") var second: ChannelEntity?
     @Parameter(title: "Third channel") var third: ChannelEntity?
     @Parameter(title: "Fourth channel") var fourth: ChannelEntity?
+    @Parameter(title: "Show", default: .subs) var show: WhatCount
 }
 
 @available(iOS 18.0, *)

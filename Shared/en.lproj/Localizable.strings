@@ -23,3 +23,8 @@
 "Asks for one of your saved channels and tells you its subscribers." = "Asks for one of your saved channels and tells you its subscribers.";
 "Which channel?" = "Which channel?";
 "Subscribers of a channel" = "Subscribers of a channel";
+"Count" = "Count";
+"Show" = "Show";
+"Total views" = "Total views";
+"Refresh counts" = "Refresh counts";
+"Updates the widgets and the Dynamic Island without opening SubCount." = "Updates the widgets and the Dynamic Island without opening SubCount.";

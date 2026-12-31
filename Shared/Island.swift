@@ -10,6 +10,7 @@ struct CountActivity: ActivityAttributes {
         var label: String
         var color: String?
         var time: Date
+        var goal: Double?
     }
     var id: String
     var name: String
@@ -27,7 +28,7 @@ enum Island {
     static func image() -> UIImage? { Store.data(picture).flatMap(UIImage.init(data:)) }
 
     static func content(_ c: Channel, _ s: AppState) -> ActivityContent<CountActivity.ContentState> {
-        ActivityContent(state: .init(subs: c.subs, fmt: s.fmt, label: Lang.t("subscribers"), color: s.look(c.id).col, time: Date()), staleDate: nil)
+        ActivityContent(state: .init(subs: c.subs, fmt: s.fmt, label: Lang.t("subscribers"), color: s.look(c.id).col, time: Date(), goal: s.goals?[c.id + "subs"]?.n), staleDate: nil)
     }
 
     /// Returns false when iOS doesn't allow it.
@@ -62,9 +63,23 @@ enum Island {
     static func update(_ channels: [Channel], _ s: AppState, force: Bool = false) async {
         guard let a = current, let c = channels.first(where: { $0.id == a.attributes.id }) else { return }
         let new = content(c, s), old = a.content.state
-        let same = old.subs == new.state.subs && old.fmt == new.state.fmt && old.color == new.state.color && old.label == new.state.label
+        let same = old.subs == new.state.subs && old.fmt == new.state.fmt && old.color == new.state.color && old.label == new.state.label && old.goal == new.state.goal
         if same && !force && Date().timeIntervalSince(old.time) < 60 { return }
         await a.update(new)
+    }
+}
+
+/// Fetches everything the closed app can show: the Dynamic Island and the widgets.
+enum Refresh {
+    /// Inside the app its own copy is always there. The shared one depends on how the app was signed.
+    static var saved: AppState? {
+        UserDefaults.standard.string(forKey: "state").flatMap { AppState.parse(Data($0.utf8)) } ?? Store.read()
+    }
+
+    static func island(force: Bool = true) async {
+        guard let id = Island.current?.attributes.id, let s = saved, let c = await YouTube.channel(id, key: s.key) else { return }
+        Store.log(c)
+        await Island.update([c], s, force: force)
     }
 }
 
@@ -73,16 +88,8 @@ struct RefreshIsland: LiveActivityIntent {
     static let title: LocalizedStringResource = "Refresh count"
     static let isDiscoverable = false
 
-    /// Inside the app its own copy is always there. The shared one depends on how the app was signed.
-    private var saved: AppState? {
-        UserDefaults.standard.string(forKey: "state").flatMap { AppState.parse(Data($0.utf8)) } ?? Store.read()
-    }
-
     func perform() async throws -> some IntentResult {
-        if let id = Island.current?.attributes.id, let s = saved, let c = await YouTube.channel(id, key: s.key) {
-            Store.log(c)
-            await Island.update([c], s, force: true)
-        }
+        await Refresh.island()
         return .result()
     }
 }

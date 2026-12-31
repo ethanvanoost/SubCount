@@ -25,6 +25,9 @@ struct IslandPicture: View {
 }
 
 struct IslandWidget: Widget {
+    /// Reading the state once sets the language.
+    init() { _ = Store.read() }
+
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: CountActivity.self) { a in
             HStack(spacing: 14) {
@@ -33,6 +36,7 @@ struct IslandWidget: Widget {
                     Text(a.attributes.name).font(.system(size: 15, weight: .semibold)).lineLimit(1)
                     count(a.state, 32)
                     note(a.state)
+                    goal(a.state).padding(.top, 6)
                 }
                 Spacer(minLength: 0)
                 refresh
@@ -53,6 +57,7 @@ struct IslandWidget: Widget {
                     VStack(spacing: 0) {
                         count(a.state, 40)
                         note(a.state)
+                        goal(a.state).padding(.top, 8)
                     }
                 }
             } compactLeading: {
@@ -76,6 +81,20 @@ struct IslandWidget: Widget {
 
     private func note(_ s: CountActivity.ContentState) -> some View {
         (Text(s.label + " · ") + Text(s.time, style: .time)).font(.system(size: 13, weight: .medium)).opacity(0.75)
+    }
+
+    @ViewBuilder private func goal(_ s: CountActivity.ContentState) -> some View {
+        if let goal = s.goal, goal > 0, let subs = s.subs {
+            VStack(spacing: 4) {
+                ProgressView(value: min(1, max(0, subs / goal))).tint(color(s))
+                HStack {
+                    Text(subs >= goal ? Lang.t("Goal reached!") : formatCount(goal - subs, s.fmt) + Lang.t(" to go"))
+                    Spacer()
+                    Text(Lang.t("Goal ") + formatCount(goal, s.fmt))
+                }
+                .font(.system(size: 12, weight: .medium)).monospacedDigit().opacity(0.8)
+            }
+        }
     }
 
     private var refresh: some View {

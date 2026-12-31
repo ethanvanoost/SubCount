@@ -32,9 +32,12 @@ struct Provider: AppIntentTimelineProvider {
             return note(Lang.t("Add a channel in SubCount"))
         }
         let live = await YouTube.channel(saved.id, key: state.key)
-        if let live { Store.log(live) }
+        if let live {
+            Store.log(live)
+            await Island.update([live], state)
+        }
         let c = live ?? saved
-        return CountEntry(date: Date(), model: await CountModel.load(c, state))
+        return CountEntry(date: Date(), model: await CountModel.load(c, state, config.show))
     }
 
     private func note(_ s: String) -> CountEntry { CountEntry(date: Date(), message: s) }
@@ -52,7 +55,7 @@ struct WidgetBody: View {
                 case .systemSmall: SmallCount(m: m)
                 case .accessoryCircular: LockCircle(m: m)
                 case .accessoryRectangular: LockLong(m: m)
-                case .accessoryInline: Text(formatCount(m.channel.subs, m.fmt) + " " + Lang.t("subscribers"))
+                case .accessoryInline: Text(formatCount(m.count, m.fmt) + " " + m.label)
                 default: LongCount(m: m)
                 }
             } else {
@@ -113,9 +116,10 @@ struct VersusProvider: AppIntentTimelineProvider {
         guard let first, let second else { return VersusEntry(date: Date(), message: Lang.t("Add two channels in SubCount")) }
         let live = await YouTube.channels([first.id, second.id], key: state.key)
         live.forEach(Store.log)
+        await Island.update(live, state)
         return VersusEntry(date: Date(),
-                           a: await CountModel.load(live.first { $0.id == first.id } ?? first, state),
-                           b: await CountModel.load(live.first { $0.id == second.id } ?? second, state))
+                           a: await CountModel.load(live.first { $0.id == first.id } ?? first, state, config.show),
+                           b: await CountModel.load(live.first { $0.id == second.id } ?? second, state, config.show))
     }
 }
 
@@ -181,9 +185,10 @@ struct GridProvider: AppIntentTimelineProvider {
         guard !picked.isEmpty else { return GridEntry(date: Date(), message: Lang.t("Add a channel in SubCount")) }
         let live = await YouTube.channels(picked.map(\.id), key: state.key)
         live.forEach(Store.log)
+        await Island.update(live, state)
         var models: [CountModel] = []
         for old in picked {
-            models.append(await CountModel.load(live.first(where: { $0.id == old.id }) ?? old, state))
+            models.append(await CountModel.load(live.first(where: { $0.id == old.id }) ?? old, state, config.show))
         }
         return GridEntry(date: Date(), models: models)
     }

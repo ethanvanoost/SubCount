@@ -17,7 +17,7 @@ struct ShareCard: View {
             Avatar(image: model.avatar, size: 116)
             Text(ask.c.name).font(.system(size: 24, weight: .semibold)).lineLimit(2).multilineTextAlignment(.center).padding(.top, 16)
             Text(formatCount(ask.m == "subs" ? ask.c.subs : ask.c.views, ask.f))
-                .font(model.numberFont(84)).foregroundStyle(model.numberColor).monospacedDigit()
+                .font(model.numberFont(84)).foregroundStyle(model.numberColor).shadow(color: model.glow, radius: 12).monospacedDigit()
                 .lineLimit(1).minimumScaleFactor(0.3).padding(.top, 18)
             Text(Lang.t(ask.m == "subs" ? "subscribers" : "views")).font(.system(size: 22, weight: .medium)).opacity(0.85)
             Spacer()

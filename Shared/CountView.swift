@@ -11,14 +11,22 @@ struct CountModel {
     var avatar: UIImage?
     var background: UIImage?
     var look = AppState.Look()
+    var what = WhatCount.subs
+
+    var count: Double? { what == .views ? channel.views : channel.subs }
+    var label: String { Lang.t(what == .views ? "views" : "subscribers") }
+    var glow: Color {
+        guard look.glow == true else { return .clear }
+        return UIColor(hex: look.col.map { String($0.prefix(7)) }).map(Color.init(uiColor:)) ?? .white
+    }
 
     /// Everything a widget needs to draw one channel, in the look chosen for it in the app.
-    static func load(_ c: Channel, _ s: AppState) async -> CountModel {
+    static func load(_ c: Channel, _ s: AppState, _ what: WhatCount = .subs) async -> CountModel {
         let look = s.look(c.id)
         let avatar = await YouTube.picture(c.pic)
         let photo = Store.data("photo-" + c.id).flatMap(UIImage.init(data:))
         let plain = photo.flatMap(Blur.darkened) ?? avatar.flatMap(Blur.backdrop)
-        return CountModel(channel: c, fmt: s.fmt, avatar: avatar, background: Blur.tinted(plain, look.tint), look: look)
+        return CountModel(channel: c, fmt: s.fmt, avatar: avatar, background: Blur.tinted(plain, look.tint), look: look, what: what)
     }
 
     var numberColor: AnyShapeStyle { countStyle(look.col) }
@@ -56,10 +64,10 @@ struct SmallCount: View {
         VStack(alignment: .leading, spacing: 0) {
             Avatar(image: m.avatar, size: 56)
             Spacer(minLength: 6)
-            Text(formatCount(m.channel.subs, m.fmt))
-                .font(m.numberFont(34)).foregroundStyle(m.numberColor).monospacedDigit()
+            Text(formatCount(m.count, m.fmt))
+                .font(m.numberFont(34)).foregroundStyle(m.numberColor).shadow(color: m.glow, radius: 5).monospacedDigit()
                 .lineLimit(1).minimumScaleFactor(0.45)
-            Text(Lang.t("subscribers")).font(.system(size: 13, weight: .medium)).opacity(0.8)
+            Text(m.label).font(.system(size: 13, weight: .medium)).opacity(0.8)
         }
         .foregroundStyle(.white)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
@@ -76,8 +84,9 @@ struct LongCount: View {
             }
             Spacer(minLength: 8)
             HStack(alignment: .bottom, spacing: 16) {
-                stat(formatCount(m.channel.subs, m.fmt), Lang.t("subscribers"))
-                stat(formatCount(m.channel.views, m.fmt), Lang.t("views"))
+                stat(formatCount(m.count, m.fmt), m.label)
+                // The other one comes second.
+                stat(formatCount(m.what == .views ? m.channel.subs : m.channel.views, m.fmt), Lang.t(m.what == .views ? "subscribers" : "views"))
             }
         }
         .foregroundStyle(.white)
@@ -85,7 +94,7 @@ struct LongCount: View {
     }
     private func stat(_ n: String, _ label: String) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(n).font(m.numberFont(30)).foregroundStyle(m.numberColor).monospacedDigit()
+            Text(n).font(m.numberFont(30)).foregroundStyle(m.numberColor).shadow(color: m.glow, radius: 5).monospacedDigit()
                 .lineLimit(1).minimumScaleFactor(0.5)
             Text(label).font(.system(size: 13, weight: .medium)).opacity(0.8)
         }
@@ -111,17 +120,17 @@ struct VersusCount: View {
         VStack(spacing: 2) {
             Avatar(image: m.avatar, size: 40)
             Text(m.channel.name).font(.system(size: 13, weight: .medium)).lineLimit(1)
-            Text(formatCount(m.channel.subs, m.fmt))
-                .font(m.numberFont(26)).foregroundStyle(m.numberColor).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
+            Text(formatCount(m.count, m.fmt))
+                .font(m.numberFont(26)).foregroundStyle(m.numberColor).shadow(color: m.glow, radius: 5).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
         }
         .padding(.horizontal, 10)
         .frame(maxWidth: .infinity)
     }
     private var gap: String {
-        guard let x = a.channel.subs, let y = b.channel.subs else { return Lang.t("One channel hides its count") }
+        guard let x = a.count, let y = b.count else { return Lang.t("One channel hides its count") }
         if x == y { return Lang.t("Tied") }
         // YouTube rounds counts from 1000 up, so the gap is rounded too.
-        return (max(x, y) >= 1000 ? Lang.t("About ") : "") + formatCount(abs(x - y), a.fmt) + Lang.t(" apart")
+        return (a.what == .subs && max(x, y) >= 1000 ? Lang.t("About ") : "") + formatCount(abs(x - y), a.fmt) + Lang.t(" apart")
     }
 }
 
@@ -171,7 +180,7 @@ struct GridCount: View {
         Text(m.channel.name).font(.system(size: size, weight: .medium)).lineLimit(1)
     }
     private func count(_ m: CountModel, _ size: CGFloat) -> some View {
-        Text(formatCount(m.channel.subs, m.fmt)).font(m.numberFont(size)).foregroundStyle(m.numberColor)
+        Text(formatCount(m.count, m.fmt)).font(m.numberFont(size)).foregroundStyle(m.numberColor).shadow(color: m.glow, radius: 5)
             .monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
     }
 }
@@ -181,9 +190,9 @@ struct LockCircle: View {
     let m: CountModel
     var body: some View {
         VStack(spacing: 0) {
-            Text(formatCount(m.channel.subs, "short"))
+            Text(formatCount(m.count, "short"))
                 .font(.system(size: 18, weight: .bold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.5)
-            Text(Lang.t("subs")).font(.system(size: 11, weight: .medium))
+            Text(Lang.t(m.what == .views ? "views" : "subs")).lineLimit(1).minimumScaleFactor(0.6).font(.system(size: 11, weight: .medium))
         }
         .padding(5)
     }
@@ -195,9 +204,9 @@ struct LockLong: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(m.channel.name).font(.system(size: 14, weight: .semibold)).lineLimit(1)
-            Text(formatCount(m.channel.subs, m.fmt))
+            Text(formatCount(m.count, m.fmt))
                 .font(.system(size: 26, weight: .bold, design: .rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
-            Text(Lang.t("subscribers")).font(.system(size: 12, weight: .medium)).opacity(0.8)
+            Text(m.label).font(.system(size: 12, weight: .medium)).opacity(0.8)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
