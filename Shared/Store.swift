@@ -14,15 +14,27 @@ struct AppState: Codable {
     var key: String
     var fmt: String
     var mine: [Channel]
-    var goals: [String: Goal]?   // by channel id + "subs" or "views"
-    var alerts: Bool?
+    var lang: String?
 
-    struct Goal: Codable {
-        var n: Double
-        var done: Bool?
+    static func parse(_ data: Data) -> AppState? {
+        let s = try? JSONDecoder().decode(AppState.self, from: data)
+        if let s { Lang.dutch = s.lang == "nl" }
+        return s
     }
+}
 
-    static func parse(_ data: Data) -> AppState? { try? JSONDecoder().decode(AppState.self, from: data) }
+/// The language chosen in the app, for text in widgets and share cards.
+enum Lang {
+    static var dutch = false
+    private static let words = [
+        "subscribers": "abonnees", "views": "weergaven", "subs": "abo’s", "Hidden": "Verborgen",
+        "Tied": "Gelijk", "About ": "Ongeveer ", " apart": " verschil",
+        "One channel hides its count": "Eén kanaal verbergt het aantal",
+        "Open SubCount once to connect this widget": "Open SubCount één keer om deze widget te verbinden",
+        "Add a channel in SubCount": "Voeg een kanaal toe in SubCount",
+        "Add two channels in SubCount": "Voeg twee kanalen toe in SubCount",
+    ]
+    static func t(_ english: String) -> String { dutch ? words[english] ?? english : english }
 }
 
 /// Moves the app's state to the widget, by whichever route the install allows.
@@ -150,7 +162,7 @@ enum Keychain {
 
 /// Same number styles as the app: 1.560 or 1.56K.
 func formatCount(_ value: Double?, _ fmt: String) -> String {
-    guard let value else { return "Hidden" }
+    guard let value else { return Lang.t("Hidden") }
     let n = Int(value)
     if fmt == "short" {
         for (unit, suffix) in [(1_000_000_000, "B"), (1_000_000, "M"), (1_000, "K")] where n >= unit {

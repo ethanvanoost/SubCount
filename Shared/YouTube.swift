@@ -1,7 +1,6 @@
 import CryptoKit
 import Foundation
 import UIKit
-import UserNotifications
 
 enum YouTube {
     private struct Reply: Decodable {
@@ -45,25 +44,5 @@ enum YouTube {
         guard let (d, _) = try? await session.data(from: url), let i = UIImage(data: d) else { return nil }
         try? d.write(to: file)
         return i
-    }
-}
-
-/// Tells the user once when a saved channel reaches its goal.
-enum Alerts {
-    static func check(_ c: Channel, _ s: AppState) async {
-        guard s.alerts == true else { return }
-        for (metric, value, unit) in [("subs", c.subs, "subscribers"), ("views", Optional(c.views), "views")] {
-            guard let value, let goal = s.goals?[c.id + metric], goal.done != true, value >= goal.n else { continue }
-            let mark = "\(c.id)\(metric):\(Int(goal.n))"
-            var told = Store.data("told").flatMap { try? JSONDecoder().decode([String].self, from: $0) } ?? []
-            guard !told.contains(mark) else { continue }
-            let n = UNMutableNotificationContent()
-            n.title = "Goal reached!"
-            n.body = "\(c.name) has \(formatCount(value, s.fmt)) \(unit)."
-            n.sound = .default
-            guard (try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: mark, content: n, trigger: nil))) != nil else { continue }
-            told.append(mark)
-            if let d = try? JSONEncoder().encode(Array(told.suffix(100))) { Store.write(d, "told") }
-        }
     }
 }

@@ -32,3 +32,41 @@ struct PickTwo: WidgetConfigurationIntent {
     @Parameter(title: "First channel") var first: ChannelEntity?
     @Parameter(title: "Second channel") var second: ChannelEntity?
 }
+
+struct PickFour: WidgetConfigurationIntent {
+    static let title: LocalizedStringResource = "Choose your channels"
+    static let description = IntentDescription("Pick up to four of your saved channels.")
+    @Parameter(title: "First channel") var first: ChannelEntity?
+    @Parameter(title: "Second channel") var second: ChannelEntity?
+    @Parameter(title: "Third channel") var third: ChannelEntity?
+    @Parameter(title: "Fourth channel") var fourth: ChannelEntity?
+}
+
+@available(iOS 18.0, *)
+struct PickForControl: ControlConfigurationIntent {
+    static let title: LocalizedStringResource = "Choose a channel"
+    static let description = IntentDescription("Pick one of your saved channels.")
+    @Parameter(title: "Channel") var channel: ChannelEntity?
+}
+
+/// What the Control Center button does. It runs inside the app, which picks the request up.
+struct OpenLive: AppIntent {
+    static let title: LocalizedStringResource = "Open live count"
+    static let openAppWhenRun = true
+    static let isDiscoverable = false
+    @Parameter(title: "Channel") var id: String
+
+    init() {}
+    init(id: String) { self.id = id }
+
+    @MainActor func perform() async throws -> some IntentResult {
+        LiveRequest.id = id
+        NotificationCenter.default.post(name: LiveRequest.name, object: nil)
+        return .result()
+    }
+}
+
+enum LiveRequest {
+    static var id: String?
+    static let name = Notification.Name("SubCountOpenLive")
+}

@@ -4,7 +4,6 @@ import WidgetKit
 import SwiftUI
 import AVFoundation
 import BackgroundTasks
-import UserNotifications
 
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -21,7 +20,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 }
 
-/// Now and then iOS lets the app check its channels while it is closed: for goal alerts and the daily numbers.
+/// Now and then iOS lets the app check its channels while it is closed, to keep the daily numbers complete.
 enum Background {
     static let id = "com.subcount.refresh"
 
@@ -35,7 +34,6 @@ enum Background {
         guard let d = UserDefaults.standard.string(forKey: "state")?.data(using: .utf8), let s = AppState.parse(d) else { return }
         for c in await YouTube.channels(s.mine.map(\.id), key: s.key) {
             Store.log(c)
-            await Alerts.check(c, s)
         }
     }
 }
@@ -72,6 +70,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
     private var web: WKWebView!
     private var clean = false
     private var loaded = false
+    private var sideways = false
     private var pending: String?
     private var shown: String?
     private var link: Bool?
@@ -107,6 +106,17 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         view.addSubview(web)
         glass = GlassButtons(host: view) { [weak self] id in self?.web.evaluateJavaScript("gtap(\(id))") }
         load()
+        NotificationCenter.default.addObserver(self, selector: #selector(openRequested), name: LiveRequest.name, object: nil)
+        openRequested()
+    }
+
+    /// The Control Center button asked for a channel.
+    @objc private func openRequested() {
+        guard let id = LiveRequest.id else { return }
+        LiveRequest.id = nil
+        let known = id.range(of: "^UC[A-Za-z0-9_-]{22}$", options: .regularExpression) != nil
+        pending = "openFromWidget('\(known ? id : "")')"
+        openPending()
     }
 
     /// A safe JavaScript string literal.
@@ -142,6 +152,8 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
             pending = "openFromWidget('\(ids[0])')"
         } else if url.host == "versus", ids.count == 2 {
             pending = "openVersus('\(ids[0])','\(ids[1])')"
+        } else if url.host == "grid", ids.count >= 2 {
+            pending = "openGrid(['" + ids.prefix(4).joined(separator: "','") + "'])"
         } else { return }
         openPending()
     }
@@ -155,8 +167,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
     private func share(_ json: String) {
         let data = Data(json.utf8)
         guard let s = AppState.parse(data) else { return }
-        let goals = (s.goals ?? [:]).map { "\($0.key)\($0.value.n)\($0.value.done ?? false)" }.sorted()
-        let sign = "\(s.key)|\(s.fmt)|\(s.mine)|\(goals)|\(s.alerts ?? false)"
+        let sign = "\(s.key)|\(s.fmt)|\(s.mine)|\(s.lang ?? "en")"
         guard sign != shown else { return }
         shown = sign
         let linked = Store.write(data)
@@ -179,7 +190,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         case "glass": glass?.show(v)
         case "ding": playDing()
         case "icon": UIApplication.shared.setAlternateIconName(["Midnight", "Ocean", "Gold"].contains(v) ? v : nil)
-        case "alerts": askForAlerts()
+        case "land": turn(v == "1")
         case "share": Task { await shareCard(v) }
         case "tap": UIImpactFeedbackGenerator(style: .light).impactOccurred()
         case "win": UINotificationFeedbackGenerator().notificationOccurred(.success)
@@ -199,11 +210,12 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         ding?.play()
     }
 
-    private func askForAlerts() {
-        Task {
-            let ok = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
-            _ = try? await web.evaluateJavaScript("setAlerts(\(ok));0")
-        }
+    /// The desk clock lies on its side, even when the iPhone's rotation is locked.
+    private func turn(_ on: Bool) {
+        guard on != sideways else { return }
+        sideways = on
+        setNeedsUpdateOfSupportedInterfaceOrientations()
+        view.window?.windowScene?.requestGeometryUpdate(.iOS(interfaceOrientations: on ? .landscape : .portrait)) { _ in }
     }
 
     private func shareCard(_ json: String) async {
@@ -217,7 +229,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
     override var prefersStatusBarHidden: Bool { clean }
     override var prefersHomeIndicatorAutoHidden: Bool { clean }
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
-    override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .allButUpsideDown }
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask { sideways ? .landscape : .allButUpsideDown }
 }
 
 #if DEBUG

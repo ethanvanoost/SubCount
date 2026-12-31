@@ -108,13 +108,41 @@ h1{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1;margin-
 .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .chips button{height:58px;border-radius:18px;background:rgba(255,255,255,.1);font-size:24px;font-weight:700}
 .chips button[aria-pressed=true]{background:#fff;color:#0a0a0c}
-.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
-.icons button{font-size:13px;color:var(--dim);display:grid;gap:7px;justify-items:center}
+.icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+.icons button{font-size:12px;padding:0;min-width:0;color:var(--dim);display:grid;gap:7px;justify-items:center}
 .icons i{width:60px;height:60px;border-radius:14px;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding:14px 0}
 .icons i::before,.icons i::after{content:"";width:10px;border-radius:4px;background:currentColor;height:14px;opacity:.6}
 .icons i::after{height:32px;opacity:1}
 .icons u{width:10px;height:22px;border-radius:4px;background:currentColor;opacity:.8}
 .icons button[aria-pressed=true]{color:#fff}.icons button[aria-pressed=true] i{outline:3px solid #fff;outline-offset:3px}
+
+.row .th{width:88px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;flex:none;background:rgba(255,255,255,.12)}
+.row b.two-l{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.25}
+.grp{display:flex;gap:10px}
+
+/* grid */
+#grid{overflow:hidden}
+#cells{height:100%;display:grid;grid-auto-rows:minmax(0,1fr);grid-auto-columns:minmax(0,1fr)}
+#cells.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+#cells .side{padding:0 12px;gap:6px}
+#cells .side .av{width:min(64px,9vh)}#cells .side .av{height:auto;aspect-ratio:1}
+#cells .nm{font-size:16px}
+#cells small{color:rgba(255,255,255,.78);font-size:14px}
+#cells .vn{position:relative;padding:0 6px}
+@media (orientation:landscape){#cells:not(.n4){grid-auto-flow:column}#cells .side .av{width:min(54px,15vh)}}
+#cells .vn{position:static}#cells .plus{font-size:24px;top:auto;bottom:12%;left:0;right:0;text-align:center}
+@media (orientation:landscape){#cells .plus{top:36%;bottom:auto;left:auto;right:7%}}
+
+/* desk clock */
+#desk{display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:0 var(--r) 0 var(--l)}
+#dTime{font:700 min(27vw,46vh)/1 var(--nf);color:var(--nc);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#dDate{font-size:min(5vw,22px);color:rgba(255,255,255,.8);margin-top:4px}
+#dRow{display:flex;align-items:center;gap:18px;margin-top:min(6vh,40px);max-width:100%}
+#dRow .av{width:min(74px,18vh);height:min(74px,18vh)}
+#dCount{position:relative}
+#dCount .num{justify-content:flex-start;font-size:min(11vw,17vh,68px)}
+#dLab{color:rgba(255,255,255,.8);font-size:16px}
+#dErr,#gErr{position:absolute;left:var(--l);right:var(--r);bottom:var(--b);text-align:center;font-size:15px;color:#ffd0cf;z-index:3}
 
 /* the count went up */
 .plus{position:absolute;right:2%;top:-4px;font:700 30px var(--nf);color:var(--nc);pointer-events:none;animation:up 1.900s cubic-bezier(.2,.8,.3,1) forwards}
@@ -215,12 +243,12 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:no
   <h1>My Channels</h1>
   <form class="search" id="hForm" action="#">
     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-    <input id="hQ" type="text" inputmode="search" enterkeyhint="search" placeholder="Search YouTube channels" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search YouTube channels">
+    <input id="hQ" type="text" inputmode="search" enterkeyhint="search" placeholder="Channel name, or any link" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Channel name, or any link">
     <button type="button" class="x" id="hX" aria-label="Clear" hidden><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
   </form>
   <div id="hErr" class="err" hidden></div>
   <div id="hOut"></div>
-  <div class="duo" id="duo"><button id="openPick">Versus</button><button id="openBoard">Leaderboard</button></div>
+  <div class="duo" id="duo"><button id="openPick">Versus</button><button id="openGrid">Grid</button></div>
   <div id="mine"></div>
 </div></main>
 
@@ -240,7 +268,6 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:no
   <div class="top"><button data-s="chevron.left" class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
   <div class="hero"><img class="av" id="cAv" alt=""><h1 id="cName"></h1><p id="cHan"></p></div>
   <div class="card stats"><div><span>Subscribers</span><b id="cSub"></b></div><div><span>Total views</span><b id="cView"></b></div><div><span>Videos</span><b id="cVid"></b></div></div>
-  <button class="vid" id="vidCard" hidden><img id="vcPic" alt=""><div><small>Latest video</small><b id="vcTitle"></b><small id="vcStat"></small></div></button>
   <div class="stack"><button class="pill wide main" id="goLive">View live subscriber count</button><button class="pill wide glass" id="openGrow"><svg viewBox="0 0 24 24"><path d="M4 18 10 11l4 4 6-8M15 7h5v5"/></svg>Growth</button><button class="pill wide glass" id="togMine"></button></div>
 </div></section>
 
@@ -249,7 +276,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:no
   <button id="count"><span id="num"></span><span id="lab"></span></button>
   <div id="goal" hidden><div class="bar"><i></i></div><p><span id="gLeft"></span><span id="gOf"></span></p><p id="gEta"></p></div>
   <div id="lerr"></div>
-  <div class="chrome t"><button data-s="chevron.left" class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="glass round" data-s="paintpalette" id="openTheme" aria-label="Change the look"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.6 0 2-1 1.6-2-.6-1.600.3-2.800 2-2.800H18a2.800 2.800 0 0 0 2.700-2.900C20.500 7.400 16.700 3.500 12 3.500Z"/><path d="M8 11h.01M11 7.800h.01M15.500 8.800h.01"/></svg></button></div>
+  <div class="chrome t"><button data-s="chevron.left" class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span class="grp"><button class="glass round" data-s="clock" id="openDesk" aria-label="Desk clock"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg></button><button class="glass round" data-s="paintpalette" id="openTheme" aria-label="Change the look"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.6 0 2-1 1.6-2-.6-1.600.3-2.800 2-2.800H18a2.800 2.800 0 0 0 2.700-2.900C20.500 7.400 16.700 3.500 12 3.500Z"/><path d="M8 11h.01M11 7.800h.01M15.500 8.800h.01"/></svg></button></span></div>
   <div class="chrome b"><button class="glass pill" data-s="flag" id="setGoal"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/></svg><span id="setGoalT">Set a goal</span></button><button class="glass round" data-s="square.and.arrow.up" id="share" aria-label="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 3.5l4 4M7 11H5.5v9h13v-9H17"/></svg></button></div>
 </section>
 
@@ -260,14 +287,6 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:no
   <div id="vErr"></div>
   <div class="chrome t"><button data-s="chevron.left" class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
 </section>
-
-<section id="board" class="screen off"><div class="wrap">
-  <div class="top"><button data-s="chevron.left" class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
-  <h1>Leaderboard</h1>
-  <div class="seg three slim" id="bSeg" style="background:rgba(255,255,255,.1);margin:0 0 14px"><button data-v="0">Subscribers</button><button data-v="1">Views</button><button data-v="2">Growth</button></div>
-  <p class="note" id="bNote" style="margin-bottom:8px" hidden>Subscribers gained in the last 7 days.</p>
-  <div id="bOut"></div>
-</div></section>
 
 <section id="theme" class="screen off"><div class="wrap">
   <div class="top"><button data-s="chevron.left" class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
@@ -280,13 +299,24 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:no
 
 <section id="pick" class="screen off"><div class="wrap">
   <div class="top"><button data-s="chevron.left" class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span class="sp"></span><button class="pill small main" id="startVs">Start</button></div>
-  <h1>Pick two channels</h1>
+  <h1 id="pickT"></h1><p class="note" id="pickN" style="margin-bottom:10px"></p>
   <div id="pickOut"></div>
 </div></section>
 
 <section id="vs" class="screen off">
   <div class="side" id="vA"><i class="bk"></i><img class="av" alt=""><span class="nm"></span><button class="vn" aria-label="Switch between subscribers and views"><span class="num"></span></button></div><div class="side" id="vB"><i class="bk"></i><img class="av" alt=""><span class="nm"></span><button class="vn" aria-label="Switch between subscribers and views"><span class="num"></span></button></div>
   <div id="gap" class="glass"></div>
+  <div class="chrome t"><button data-s="chevron.left" class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
+</section>
+
+<section id="grid" class="screen off"><div id="cells"></div><div id="gErr"></div>
+  <div class="chrome t"><button data-s="chevron.left" class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
+</section>
+
+<section id="desk" class="screen off">
+  <div id="dTime"></div><div id="dDate"></div>
+  <div id="dRow"><img class="av" id="dAv" alt=""><div><div id="dCount"><span class="num" id="dNum"></span></div><div id="dLab"></div></div></div>
+  <div id="dErr"></div>
   <div class="chrome t"><button data-s="chevron.left" class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
 </section>
 
@@ -308,13 +338,12 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:no
   <div class="top"><button data-s="chevron.left" class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
   <h1>Settings</h1>
   <div class="card box"><h3>Number style</h3><p>Used everywhere in the app.</p>
-    <div class="seg" id="seg"><button data-v="exact">Exact<small>1.894.000</small></button><button data-v="short">Compact<small>1.89M</small></button></div>
+    <div class="seg" id="seg" style="margin-top:14px"><button data-v="exact">Exact<small>1.894.000</small></button><button data-v="short">Compact<small>1.89M</small></button></div>
     <p style="margin-top:14px">YouTube only shares subscriber counts rounded to 3 digits, so 1.432.231 arrives as 1.430.000. Total views are not rounded.</p></div>
+  <div class="card box"><h3>Language</h3><div class="seg slim" id="lgSeg" style="margin-top:14px"><button data-v="en">English</button><button data-v="nl">Nederlands</button></div></div>
   <div class="card box"><h3>YouTube API key</h3><p>Saved only on this device.</p>
     <input class="field" id="key" type="password" placeholder="Paste your key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="YouTube API key">
     <button class="pill wide main" id="saveKey">Save key</button><p id="keyMsg" style="margin-top:12px" hidden></p></div>
-  <div class="card box"><h3>Milestone alerts</h3><p>Get a notification when a saved channel reaches its goal. iOS decides when to check, so it can be a few hours late.</p>
-    <div class="seg slim" id="alSeg" style="margin-top:14px"><button data-v="0">Off</button><button data-v="1">On</button></div><p id="alMsg" style="margin-top:12px" hidden></p></div>
   <div class="card box"><h3>App icon</h3><div class="icons" id="icons"></div></div>
   <div class="card box"><h3>Home screen widgets</h3><p id="linkT"></p></div>
   <div class="card box" id="how"><h3>Get a free key</h3>
@@ -332,9 +361,18 @@ const native=(a,v)=>{try{webkit.messageHandlers.app.postMessage({a,v:v??''})}cat
 const POLL=10000;
 let S={key:'',fmt:'exact',goals:{}};
 try{Object.assign(S,JSON.parse(window.__saved||localStorage.getItem('s')||'{}'))}catch(e){}
+delete S.alerts;
 S.theme={bg:'blur',col:'#ffffff',font:'round',fx:true,...S.theme};
 if(!S.mine)S.mine=S.recent||[];
 delete S.recent;
+/* languages: the English text is the key */
+const NL={"Edit": "Wijzig", "Done": "Klaar", "Settings": "Instellingen", "Add channel": "Kanaal toevoegen", "My Channels": "Mijn kanalen", "Channel name, or any link": "Kanaalnaam of een link", "Clear": "Wis", "Versus": "Versus", "Grid": "Raster", "Back": "Terug", "Add a channel": "Kanaal toevoegen", "Channel name or link": "Kanaalnaam of link", "Subscribers": "Abonnees", "Total views": "Totaal weergaven", "Videos": "Video’s", "View live subscriber count": "Bekijk live abonnees", "Growth": "Groei", "Desk clock": "Bureauklok", "Change the look": "Uiterlijk aanpassen", "Set a goal": "Stel een doel in", "Edit goal": "Doel wijzigen", "Share": "Deel", "Views": "Weergaven", "Likes": "Likes", "Comments": "Reacties", "Live screen look": "Uiterlijk van livescherm", "Background": "Achtergrond", "Number color": "Kleur van het getal", "Number font": "Lettertype van het getal", "When the count goes up": "Als het aantal stijgt", "A little jump, with a sound for new subscribers. Silent mode mutes it.": "Een sprongetje, met een geluid bij nieuwe abonnees. In stille modus hoor je niets.", "Off": "Uit", "On": "Aan", "Start": "Start", "Switch between subscribers and views": "Wissel tussen abonnees en weergaven", "7 days": "7 dagen", "30 days": "30 dagen", "All": "Alles", "Daily numbers": "Aantallen per dag", "Number style": "Getalnotatie", "Used everywhere in the app.": "Geldt in de hele app en in de widgets.", "Exact": "Precies", "Compact": "Kort", "YouTube only shares subscriber counts rounded to 3 digits, so 1.432.231 arrives as 1.430.000. Total views are not rounded.": "YouTube geeft abonnees alleen afgerond op 3 cijfers door, dus 1.432.231 wordt 1.430.000. Totaal weergaven is niet afgerond.", "Language": "Taal", "YouTube API key": "YouTube-API-sleutel", "Saved only on this device.": "Alleen op dit apparaat bewaard.", "Paste your key": "Plak je sleutel", "Save key": "Bewaar sleutel", "App icon": "App-symbool", "Home screen widgets": "Widgets op het beginscherm", "Get a free key": "Gratis sleutel krijgen", "Open Google Cloud and create a project": "Open Google Cloud en maak een project", "In the Library, enable YouTube Data API v3": "Zet in Library de YouTube Data API v3 aan", "In Credentials, create an API key": "Maak in Credentials een API-sleutel", "Copy it and paste it above": "Kopieer hem en plak hem hierboven", "Open Google Cloud": "Open Google Cloud", "Goal": "Doel", "Save goal": "Bewaar doel", "Hidden": "Verborgen", "Add your YouTube API key in Settings first.": "Voeg eerst je YouTube-API-sleutel toe in Instellingen.", "Can’t reach YouTube. Check your internet connection.": "YouTube is niet bereikbaar. Controleer je internetverbinding.", "Today’s free YouTube limit is used up. It resets at midnight Pacific time.": "De gratis YouTube-limiet van vandaag is op. Rond 9 uur ’s ochtends begint een nieuwe dag.", "That API key isn’t valid. Copy it again from Google Cloud and paste it in Settings.": "Die API-sleutel klopt niet. Kopieer hem opnieuw uit Google Cloud en plak hem in Instellingen.", "YouTube Data API v3 isn’t enabled for this key yet. Enable it in Google Cloud, then wait a few minutes.": "YouTube Data API v3 staat nog niet aan voor deze sleutel. Zet hem aan in Google Cloud en wacht een paar minuten.", "This key’s restrictions block the app. In Google Cloud set application restrictions to None and allow YouTube Data API v3.": "De beperkingen van deze sleutel blokkeren de app. Zet in Google Cloud Application restrictions op None en sta YouTube Data API v3 toe.", "YouTube returned an error (": "YouTube gaf een fout (", "). Try again.": "). Probeer het opnieuw.", "Channels you add show up here with their subscriber count.": "Kanalen die je toevoegt, staan hier met hun aantal abonnees.", "Add your free YouTube API key, then add your first channel.": "Voeg je gratis YouTube-API-sleutel toe en daarna je eerste kanaal.", "Add API key": "API-sleutel toevoegen", "Remove ": "Verwijder ", "Add ": "Voeg toe: ", "No channel found. Check the spelling, or paste the channel’s link.": "Niets gevonden. Controleer de spelling of plak de link.", "Subscriber count hidden": "Aantal abonnees verborgen", " subscribers": " abonnees", "Type a name, or paste a youtube.com link.": "Typ een naam of plak een link van youtube.com.", "Something went wrong. Try again.": "Er ging iets mis. Probeer het opnieuw.", "In My Channels": "In Mijn kanalen", "Add to My Channels": "Voeg toe aan Mijn kanalen", "Connected. Hold a widget and tap Edit Widget to choose its channel.": "Verbonden. Houd een widget vast en tik op Wijzig widget om een kanaal te kiezen.", "Not connected. The app you installed SubCount with blocks widgets from reading your channels.": "Niet verbonden. Het programma waarmee je SubCount hebt geïnstalleerd, blokkeert het lezen van je kanalen.", "This channel is no longer available.": "Dit kanaal is niet meer beschikbaar.", "Update failed. Trying again.": "Bijwerken mislukt. Nieuwe poging volgt.", "Subscribers, rounded by YouTube": "Abonnees, afgerond door YouTube", "Goal reached!": "Doel gehaald!", " to go": " te gaan", "Goal ": "Doel ", "Add this channel to My Channels to get a goal date": "Voeg dit kanaal toe aan Mijn kanalen voor een doeldatum", "A goal date appears after 3 days of data": "Na 3 dagen verschijnt hier een doeldatum", "Not enough growth yet for a goal date": "Nog niet genoeg groei voor een doeldatum", "More than 10 years away at this pace": "In dit tempo duurt het meer dan 10 jaar", "Around ": "Rond ", " at this pace": " in dit tempo", "This video is no longer available.": "Deze video is niet meer beschikbaar.", "Pick two channels": "Kies twee kanalen", "Pick your channels": "Kies je kanalen", "Choose 2, 3 or 4.": "Kies er 2, 3 of 4.", "One channel hides its count": "Eén kanaal verbergt het aantal", "About ": "Ongeveer ", " apart": " verschil", "Tied on ": "Gelijk in ", " is ahead": " ligt voor", "Today": "Vandaag", "Add this channel to My Channels to start saving its numbers.": "Voeg dit kanaal toe aan Mijn kanalen om de aantallen te bewaren.", "YouTube rounds subscribers, so gains show up in steps of ": "YouTube rondt abonnees af, dus groei zie je in stappen van ", "The chart starts once there are two days of numbers. SubCount saves one each day you open it, and the widget helps on other days.": "De grafiek begint na twee dagen. SubCount bewaart elke dag dat je de app opent een aantal, en de widget helpt op andere dagen.", "Line chart. The daily numbers are in the table below.": "Lijngrafiek. De aantallen per dag staan in de tabel eronder.", "Subscriber goal": "Doel voor abonnees", "View goal": "Doel voor weergaven", "Remove": "Verwijder", "Cancel": "Annuleer", "Key removed.": "Sleutel verwijderd.", "Checking key…": "Sleutel controleren…", "Key works and is saved.": "De sleutel werkt en is bewaard.", "Saved, but not checked. ": "Bewaard, maar niet gecontroleerd. ", "subs": "abo’s", "subscribers": "abonnees", "views": "weergaven", "Red": "Rood", "Midnight": "Middernacht", "Ocean": "Oceaan", "Gold": "Goud", "Blurred picture": "Vervaagde foto", "Black": "Zwart", "Sunset": "Zonsondergang", "Forest": "Bos", "White": "Wit", "Yellow": "Geel", "Mint": "Mint", "Pink": "Roze", "Sky": "Lucht", "Rounded": "Rond", "Standard": "Standaard", "Serif": "Klassiek", "Typewriter": "Typemachine", "Narrow": "Smal", "Chalk": "Krijt", "Day": "Dag", "Total": "Totaal", "Change": "Verschil"};
+const T=x=>S.lang==='nl'&&NL[x]||x;
+const STATIC=[];
+{const all=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())all.push(n);
+ for(const m of all){const x=m.nodeValue.trim();if(NL[x]&&m.parentNode.tagName!=='SCRIPT')STATIC.push([t=>m.nodeValue=t,x])}
+ for(const e of document.querySelectorAll('[aria-label],[placeholder]'))for(const a of['aria-label','placeholder']){const x=e.getAttribute(a);if(NL[x])STATIC.push([t=>e.setAttribute(a,t),x])}}
+function applyLang(){document.documentElement.lang=S.lang==='nl'?'nl':'en';for(const[f,x]of STATIC)f(T(x));setLinked(linked);home()}
 function save(){const j=JSON.stringify(S);native('save',j);try{localStorage.setItem('s',j)}catch(e){}}
 
 /* daily history: {channel id: [[day, subs, views, seconds], ...]}, last reading of each day */
@@ -353,24 +391,24 @@ window.mergeLog=o=>{let ch=false;for(const id in o)for(const e of o[id])ch=put(i
 /* numbers */
 const dots=n=>String(Math.trunc(n)).replace(/\B(?=(\d{3})+$)/g,'.');
 function short(n){for(const [u,s] of [[1e9,'B'],[1e6,'M'],[1e3,'K']])if(n>=u){const h=Math.floor(n*100/u);return String(h/100)+s}return String(n)}
-const fmt=n=>n==null?'Hidden':S.fmt==='exact'?dots(n):short(n);
+const fmt=n=>n==null?T('Hidden'):S.fmt==='exact'?dots(n):short(n);
 
 /* YouTube */
 class ApiError extends Error{constructor(m,r){super(m);this.reason=r}}
 async function yt(path,p,key=S.key){
-  if(!key)throw new ApiError('Add your YouTube API key in Settings first.','nokey');
+  if(!key)throw new ApiError(T('Add your YouTube API key in Settings first.'),'nokey');
   let r,j;
   const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
   try{r=await fetch('https://www.googleapis.com/youtube/v3/'+path+'?'+new URLSearchParams({...p,key}),{signal:c.signal,cache:'no-store'});j=await r.json()}
-  catch(e){throw new ApiError('Can’t reach YouTube. Check your internet connection.','net')}
+  catch(e){throw new ApiError(T('Can’t reach YouTube. Check your internet connection.'),'net')}
   finally{clearTimeout(t)}
   if(!r.ok){
     const e=j.error||{},why=(e.errors&&e.errors[0]&&e.errors[0].reason)||'',det=JSON.stringify(e);
-    if(/quota|rateLimit/i.test(why)||r.status===429)throw new ApiError('Today’s free YouTube limit is used up. It resets at midnight Pacific time.','quota');
-    if(/API_KEY_INVALID|API key not valid|API_KEY_EXPIRED/i.test(det)||why==='keyInvalid')throw new ApiError('That API key isn’t valid. Copy it again from Google Cloud and paste it in Settings.','key');
-    if(/accessNotConfigured|SERVICE_DISABLED/i.test(det))throw new ApiError('YouTube Data API v3 isn’t enabled for this key yet. Enable it in Google Cloud, then wait a few minutes.','key');
-    if(/BLOCKED/i.test(det)||r.status===403)throw new ApiError('This key’s restrictions block the app. In Google Cloud set application restrictions to None and allow YouTube Data API v3.','key');
-    throw new ApiError('YouTube returned an error ('+r.status+'). Try again.','http')}
+    if(/quota|rateLimit/i.test(why)||r.status===429)throw new ApiError(T('Today’s free YouTube limit is used up. It resets at midnight Pacific time.'),'quota');
+    if(/API_KEY_INVALID|API key not valid|API_KEY_EXPIRED/i.test(det)||why==='keyInvalid')throw new ApiError(T('That API key isn’t valid. Copy it again from Google Cloud and paste it in Settings.'),'key');
+    if(/accessNotConfigured|SERVICE_DISABLED/i.test(det))throw new ApiError(T('YouTube Data API v3 isn’t enabled for this key yet. Enable it in Google Cloud, then wait a few minutes.'),'key');
+    if(/BLOCKED/i.test(det)||r.status===403)throw new ApiError(T('This key’s restrictions block the app. In Google Cloud set application restrictions to None and allow YouTube Data API v3.'),'key');
+    throw new ApiError(T('YouTube returned an error (')+r.status+T('). Try again.'),'http')}
   return j}
 const map=c=>({id:c.id,name:c.snippet.title,handle:c.snippet.customUrl||'',pic:(c.snippet.thumbnails.medium||c.snippet.thumbnails.default||{}).url||'',subs:c.statistics.hiddenSubscriberCount?null:+(c.statistics.subscriberCount||0),views:+(c.statistics.viewCount||0),videos:+(c.statistics.videoCount||0)});
 const chans=async p=>{const l=((await yt('channels',{part:'snippet,statistics',...p})).items||[]).map(map);record(l);return l};
@@ -379,9 +417,8 @@ async function byName(q){
   if(!ids.length)return[];
   const l=await chans({id:ids.join(','),maxResults:50});
   return ids.map(i=>l.find(c=>c.id===i)).filter(Boolean)}
-async function byVideo(id){
-  const v=((await yt('videos',{part:'snippet',id})).items||[])[0];
-  return v?chans({id:v.snippet.channelId}):[]}
+/* a video link gives the video first, then its channel */
+async function byVideo(id){const v=await getVid(id);return v?[{vid:v},...await chans({id:v.ch})]:[]}
 async function lookup(raw){
   const q=raw.trim();
   if(/^UC[\w-]{22}$/.test(q))return chans({id:q});
@@ -405,12 +442,12 @@ async function lookup(raw){
 /* navigation */
 let stack=['home'],cur=null,homeT=0;
 function show(){const top=stack[stack.length-1];
-  for(const s of ['home','add','chan','live','settings','pick','vs','grow','video','board','theme'])$(s).classList.toggle('off',s!==top);
-  native('awake',top==='live'||top==='vs'||top==='video'?'1':'0');
-  stopLive();stopVs();stopVid();
-  if(top==='live')startLive();else if(top==='vs')startVs();else if(top==='video')startVid();else native('clean','0');
-  backdrop(['chan','live','grow','theme'].includes(top)?cur.pic:top==='video'?vid.pic:'');
-  $('bg').className=['live','video','theme'].includes(top)&&S.theme.bg!=='blur'?S.theme.bg:'';
+  for(const s of ['home','add','chan','live','settings','pick','vs','grow','video','theme','grid','desk'])$(s).classList.toggle('off',s!==top);
+  native('awake',['live','vs','video','grid','desk'].includes(top)?'1':'0');native('land',top==='desk'?'1':'0');
+  gridPoll.stop();stopDesk();stopLive();stopVs();stopVid();
+  if(top==='live')startLive();else if(top==='vs')startVs();else if(top==='video')startVid();else if(top==='grid')startGrid();else if(top==='desk')startDesk();else native('clean','0');
+  backdrop(['chan','live','grow','theme','desk'].includes(top)?cur.pic:top==='video'?vid.pic:'');
+  $('bg').className=['live','video','theme','desk'].includes(top)&&S.theme.bg!=='blur'?S.theme.bg:'';
   clearInterval(homeT);if(top==='home'){refresh();homeT=setInterval(refresh,60000)}}
 function go(s){document.activeElement&&document.activeElement.blur();stack.push(s);$(s).scrollTop=0;show()}
 function back(){if(stack.length>1){stack.pop();const t=stack[stack.length-1];if(t==='chan')fillChan();if(t==='home'){A.reset();H.draw();home()}if(t==='add')A.draw();if(t==='pick')drawPick();show()}}
@@ -427,16 +464,16 @@ const avatar=c=>{const i=new Image();i.className='av';i.alt='';i.src=c.pic;retur
 let editing=false;
 function home(){const o=$('mine');o.replaceChildren();o.hidden=H.active();
   if(!S.mine.length)editing=false;
-  $('edit').hidden=!S.mine.length||H.active();$('edit').textContent=editing?'Done':'Edit';$('duo').hidden=S.mine.length<2||H.active()||editing;
+  $('edit').hidden=!S.mine.length||H.active();$('edit').textContent=editing?T('Done'):T('Edit');$('duo').hidden=S.mine.length<2||H.active()||editing;
   if(!S.mine.length){
-    o.append(el('p','note',S.key?'Channels you add show up here with their subscriber count.':'Add your free YouTube API key, then add your first channel.'));
-    const b=el('button','pill main wide',S.key?'Add a channel':'Add API key');b.style.marginTop='18px';b.onclick=()=>S.key?openAdd():openSet();o.append(b);return}
+    o.append(el('p','note',S.key?T('Channels you add show up here with their subscriber count.'):T('Add your free YouTube API key, then add your first channel.')));
+    const b=el('button','pill main wide',S.key?T('Add a channel'):T('Add API key'));b.style.marginTop='18px';b.onclick=()=>S.key?openAdd():openSet();o.append(b);return}
   const g=el('div','mine');
   for(const c of S.mine){const b=el('button','ch'),k=el('i','bk'),t=el('div'),n=el('b','',fmt(c.subs));
     if(c.pic)k.style.backgroundImage='url('+JSON.stringify(c.pic)+')';
-    if(c.subs!=null)n.append(el('small','','subs'));
+    if(c.subs!=null)n.append(el('small','',T('subs')));
     t.append(el('span','',c.name),n);b.append(k,avatar(c),t);
-    if(editing){b.insertAdjacentHTML('beforeend','<i class="rm">'+icon('M6 12h12')+'</i>');b.setAttribute('aria-label','Remove '+c.name)}
+    if(editing){b.insertAdjacentHTML('beforeend','<i class="rm">'+icon('M6 12h12')+'</i>');b.setAttribute('aria-label',T('Remove ')+c.name)}
     b.onclick=()=>{native('tap');if(editing){toggleMine(c);home()}else openChan(c)};
     g.append(b)}
   o.append(g)}
@@ -452,18 +489,21 @@ function searcher(p,adding,changed){
   const fail=m=>{err.hidden=!m;err.textContent=m||''};
   function draw(){out.replaceChildren();$(p+'X').hidden=!q.value;
     if(busy)out.append(el('div','spin'));
-    else if(list&&!list.length)out.append(el('p','note','No channel found. Check the spelling, or paste the channel’s link.'));
-    else if(list)for(const c of list){const b=el('button','row'),t=el('div'),on=isMine(c.id);
-      t.append(el('b','',c.name),el('span','',c.subs==null?'Subscriber count hidden':fmt(c.subs)+' subscribers'));b.append(avatar(c),t);
+    else if(list&&!list.length)out.append(el('p','note',T('No channel found. Check the spelling, or paste the channel’s link.')));
+    else if(list)for(const c of list){const b=el('button','row'),t=el('div');
+      if(c.vid){const i=new Image();i.className='th';i.alt='';i.src=c.vid.pic;t.append(el('b','two-l',c.vid.title),el('span','',fmt(c.vid.views)+' '+T('views')));b.append(i,t);
+        b.insertAdjacentHTML('beforeend','<i>'+icon(CHEV)+'</i>');b.onclick=()=>openVid(c.vid);out.append(b);continue}
+      const on=isMine(c.id);
+      t.append(el('b','',c.name),el('span','',c.subs==null?T('Subscriber count hidden'):fmt(c.subs)+T(' subscribers')));b.append(avatar(c),t);
       b.insertAdjacentHTML('beforeend',adding?'<i class="ic'+(on?' on':'')+'">'+icon(on?CHECK:PLUS)+'</i>':'<i>'+icon(CHEV)+'</i>');
-      if(adding){b.setAttribute('aria-label',(on?'Remove ':'Add ')+c.name);b.setAttribute('aria-pressed',on)}
+      if(adding){b.setAttribute('aria-label',(on?T('Remove '):T('Add '))+c.name);b.setAttribute('aria-pressed',on)}
       b.onclick=()=>{native('tap');if(adding){toggleMine(c);draw()}else openChan(c)};out.append(b)}
-    else if(adding)out.append(el('p','note','Type a name, or paste a youtube.com link.'));
+    else if(adding)out.append(el('p','note',T('Type a name, or paste a youtube.com link.')));
     changed&&changed()}
   function reset(){seq++;busy=false;list=null;q.value='';fail();draw()}
   $(p+'Form').onsubmit=async e=>{e.preventDefault();const v=q.value.trim();if(!v)return;q.blur();fail();const me=++seq;busy=true;draw();
-    let r=null;try{r=await lookup(v)}catch(x){if(me===seq)fail(x instanceof ApiError?x.message:'Something went wrong. Try again.')}
-    if(me!==seq)return;busy=false;list=r;draw()};
+    let r=null;try{r=await lookup(v)}catch(x){if(me===seq)fail(x instanceof ApiError?x.message:T('Something went wrong. Try again.'))}
+    if(me!==seq)return;busy=false;list=adding&&r?r.filter(c=>!c.vid):r;draw()};
   q.oninput=()=>{$(p+'X').hidden=!q.value;if(!q.value)reset()};
   $(p+'X').onclick=()=>{reset();q.focus()};
   return{draw,reset,active:()=>busy||!!list}}
@@ -478,11 +518,12 @@ $('edit').onclick=()=>{native('tap');editing=!editing;home()};
 /* keep a saved channel's numbers fresh */
 function remember(c){const i=S.mine.findIndex(x=>x.id===c.id);if(i>=0){S.mine[i]=c;save()}}
 function fillChan(){$('cAv').src=cur.pic;$('cName').textContent=cur.name;$('cHan').textContent=cur.handle;$('cSub').textContent=fmt(cur.subs);$('cView').textContent=fmt(cur.views);$('cVid').textContent=fmt(cur.videos);
-  const on=isMine(cur.id);$('togMine').innerHTML=icon(on?CHECK:PLUS)+(on?'In My Channels':'Add to My Channels')}
+  const on=isMine(cur.id);$('togMine').innerHTML=icon(on?CHECK:PLUS)+(on?T('In My Channels'):T('Add to My Channels'))}
 $('togMine').onclick=()=>{native('tap');toggleMine(cur);fillChan()};
-function openChan(c){cur=c;remember(c);fillChan();showVid(null);go('chan');latest(c.id).then(v=>{if(cur.id===c.id)showVid(v)}).catch(()=>{});
+function openChan(c){cur=c;remember(c);fillChan();go('chan');
   chans({id:c.id}).then(l=>{if(l[0]&&cur.id===c.id){cur=l[0];remember(cur);fillChan()}}).catch(()=>{})}
-window.setLinked=on=>{$('linkT').textContent=on?'Connected. Hold a widget and tap Edit Widget to choose its channel.':'Not connected. The app you installed SubCount with blocks widgets from reading your channels.'};
+let linked=true;
+window.setLinked=on=>{linked=on;$('linkT').textContent=on?T('Connected. Hold a widget and tap Edit Widget to choose its channel.'):T('Not connected. The app you installed SubCount with blocks widgets from reading your channels.')};
 setLinked(true);
 $('goLive').onclick=()=>{native('tap');metric='subs';clean(false);$('lAv').src=cur.pic;$('lName').textContent=cur.name;$('num').replaceChildren();$('lerr').textContent='';go('live')};
 
@@ -494,33 +535,34 @@ function startLive(){stopLive();draw();tick()}
 function stopLive(){clearTimeout(timer);run++}
 async function tick(){const me=run,id=cur.id;let stop=false;
   try{const l=await chans({id});if(me!==run)return;$('lerr').textContent='';
-    if(l[0]){const was=cur;cur=l[0];remember(cur);draw();const d=value()-(metric==='subs'?was.subs:was.views);if(d>0&&value()!=null)bump($('count'),d,metric==='subs')}else{$('lerr').textContent='This channel is no longer available.';stop=true}}
-  catch(e){if(me!==run)return;$('lerr').textContent=e instanceof ApiError?e.message:'Update failed. Trying again.';stop=['quota','key','nokey'].includes(e.reason)}
+    if(l[0]){const was=cur;cur=l[0];remember(cur);draw();const d=value()-(metric==='subs'?was.subs:was.views);if(d>0&&value()!=null)bump($('count'),d,metric==='subs')}else{$('lerr').textContent=T('This channel is no longer available.');stop=true}}
+  catch(e){if(me!==run)return;$('lerr').textContent=e instanceof ApiError?e.message:T('Update failed. Trying again.');stop=['quota','key','nokey'].includes(e.reason)}
   if(!stop)timer=setTimeout(tick,POLL)}
 document.addEventListener('visibilitychange',()=>{if(stack[stack.length-1]!=='live')return;document.hidden?stopLive():startLive()});
 function draw(){const v=value(),t=fmt(v);roll(t);
-  $('lab').textContent=metric!=='subs'?'Total views':S.fmt==='exact'&&v>=1000?'Subscribers, rounded by YouTube':'Subscribers';
+  $('lab').textContent=metric!=='subs'?T('Total views'):S.fmt==='exact'&&v>=1000?T('Subscribers, rounded by YouTube'):T('Subscribers');
   const g=S.goals[cur.id+metric];$('goal').hidden=!g||v==null;
-  $('setGoalT').textContent=g?'Edit goal':'Set a goal';$('setGoal').hidden=v==null;
+  $('setGoalT').textContent=g?T('Edit goal'):T('Set a goal');$('setGoal').hidden=v==null;
   if(g&&v!=null){const p=Math.min(100,v/g.n*100);$('goal').querySelector('.bar i').style.width=p+'%';
     $('gEta').textContent=eta(g.n,v);
-    $('gLeft').textContent=v>=g.n?'Goal reached!':fmt(g.n-v)+' to go';$('gOf').textContent='Goal '+fmt(g.n);
+    $('gLeft').textContent=v>=g.n?T('Goal reached!'):fmt(g.n-v)+T(' to go');$('gOf').textContent=T('Goal ')+fmt(g.n);
     if(v>=g.n&&!g.done){g.done=true;save();confetti();native('win')}}}
 /* when a goal would be reached at the pace of the last 28 days */
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MNL=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
 const dayOf=d=>new Date(d*864e5);
-const dateText=(d,sh)=>{const x=dayOf(d),m=MON[x.getUTCMonth()];return x.getUTCDate()+' '+(sh?m.slice(0,3):m)+(!sh&&x.getUTCFullYear()!==new Date().getFullYear()?' '+x.getUTCFullYear():'')};
+const dateText=(d,sh)=>{const x=dayOf(d),m=(S.lang==='nl'?MNL:MON)[x.getUTCMonth()];return x.getUTCDate()+' '+(sh?m.slice(0,3):m)+(!sh&&x.getUTCFullYear()!==new Date().getFullYear()?' '+x.getUTCFullYear():'')};
 const step=n=>n<1000?1:10**(String(Math.trunc(n)).length-3);
 function eta(n,v){if(v>=n)return'';
-  if(!isMine(cur.id))return'Add this channel to My Channels to get a goal date';
+  if(!isMine(cur.id))returnT('Add this channel to My Channels to get a goal date');
   const k=metric==='subs'?1:2,l=(HI[cur.id]||[]).filter(e=>e[k]!=null&&e[0]>=today()-28);
   const a=l[0],days=a?today()-a[0]:0;
-  if(days<3)return'A goal date appears after 3 days of data';
+  if(days<3)returnT('A goal date appears after 3 days of data');
   const grown=v-a[k];
   /* subscribers move in rounded steps, so one step says too little */
-  if(grown<=0||(metric==='subs'&&v>=1000&&grown<2*step(v)))return'Not enough growth yet for a goal date';
+  if(grown<=0||(metric==='subs'&&v>=1000&&grown<2*step(v)))returnT('Not enough growth yet for a goal date');
   const left=Math.ceil((n-v)/(grown/days));
-  return left>3650?'More than 10 years away at this pace':'Around '+dateText(today()+left)+' at this pace'}
+  return left>3650?T('More than 10 years away at this pace'):T('Around ')+dateText(today()+left)+T(' at this pace')}
 function width(t){if(S.theme.font==='mono')return t.length*.63;let w=0;for(const ch of t)w+=ch==='.'?.3:/[MKB]/.test(ch)?.85:.64;return w}
 function size(t){$('num').style.fontSize=Math.min(Math.min(innerWidth-36,1100)/width(t),innerHeight*.34,190)+'px'}
 function roll(t,el){if(!el){el=$('num');size(t)}
@@ -542,38 +584,23 @@ function bump(box,d,sound){if(!S.theme.fx)return;
   const p=el('span','plus','+'+fmt(d));p.setAttribute('aria-hidden','true');box.append(p);setTimeout(()=>p.remove(),2000);
   const n=box.querySelector('#num,.num');n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop');if(sound)native('ding')}
 
-/* latest video */
+/* one video, live */
 let vid=null,vidT=0,vidRun=0;
-const toVid=v=>({id:v.id,title:v.snippet.title,pic:(v.snippet.thumbnails.high||v.snippet.thumbnails.medium||v.snippet.thumbnails.default||{}).url||'',views:+(v.statistics.viewCount||0),likes:v.statistics.likeCount==null?null:+v.statistics.likeCount,coms:v.statistics.commentCount==null?null:+v.statistics.commentCount});
+const toVid=v=>({id:v.id,ch:v.snippet.channelId,title:v.snippet.title,pic:(v.snippet.thumbnails.high||v.snippet.thumbnails.medium||v.snippet.thumbnails.default||{}).url||'',views:+(v.statistics.viewCount||0),likes:v.statistics.likeCount==null?null:+v.statistics.likeCount,coms:v.statistics.commentCount==null?null:+v.statistics.commentCount});
 async function getVid(id){const v=((await yt('videos',{part:'snippet,statistics',id})).items||[])[0];return v?toVid(v):null}
-/* a channel's uploads playlist has its id with UU in place of UC, newest first */
-async function latest(id){const i=((await yt('playlistItems',{part:'contentDetails',playlistId:'UU'+id.slice(2),maxResults:1})).items||[])[0];return i?getVid(i.contentDetails.videoId):null}
-function showVid(v){vid=v;$('vidCard').hidden=!v;if(!v)return;$('vcPic').src=v.pic;$('vcTitle').textContent=v.title;$('vcStat').textContent=fmt(v.views)+' views'}
-$('vidCard').onclick=()=>{native('tap');$('video').classList.remove('clean');$('vNum').replaceChildren();$('vErr').textContent='';go('video')};
+function openVid(v){native('tap');vid=v;$('video').classList.remove('clean');$('vNum').replaceChildren();$('vErr').textContent='';go('video')}
 function drawVid(){const t=fmt(vid.views);$('vPic').src=vid.pic;$('vTitle').textContent=vid.title;
   $('vNum').style.fontSize=Math.min(Math.min(innerWidth-40,900)/width(t),innerHeight*.2,130)+'px';roll(t,$('vNum'));
-  $('vLikes').textContent=vid.likes==null?'Hidden':fmt(vid.likes);$('vComs').textContent=vid.coms==null?'Off':fmt(vid.coms)}
+  $('vLikes').textContent=vid.likes==null?T('Hidden'):fmt(vid.likes);$('vComs').textContent=vid.coms==null?T('Off'):fmt(vid.coms)}
 function startVid(){drawVid();tickVid()}
 function stopVid(){clearTimeout(vidT);vidRun++}
 async function tickVid(){const me=vidRun;let stop=false;
   try{const v=await getVid(vid.id);if(me!==vidRun)return;$('vErr').textContent='';
-    if(v){const d=v.views-vid.views;vid=v;drawVid();if(d>0)bump($('vCount'),d,false)}else{$('vErr').textContent='This video is no longer available.';stop=true}}
-  catch(e){if(me!==vidRun)return;$('vErr').textContent=e instanceof ApiError?e.message:'Update failed. Trying again.';stop=['quota','key','nokey'].includes(e.reason)}
+    if(v){const d=v.views-vid.views;vid=v;drawVid();if(d>0)bump($('vCount'),d,false)}else{$('vErr').textContent=T('This video is no longer available.');stop=true}}
+  catch(e){if(me!==vidRun)return;$('vErr').textContent=e instanceof ApiError?e.message:T('Update failed. Trying again.');stop=['quota','key','nokey'].includes(e.reason)}
   if(!stop)vidT=setTimeout(tickVid,POLL)}
 $('video').onclick=()=>{const on=$('video').classList.toggle('clean');native('clean',on?'1':'0')};
 document.addEventListener('visibilitychange',()=>{if(stack[stack.length-1]!=='video')return;stopVid();if(!document.hidden)startVid()});
-
-/* leaderboard */
-let bM=0;
-$('openBoard').onclick=()=>{native('tap');drawBoard();go('board')};
-$('bSeg').onclick=e=>{const b=e.target.closest('button');if(b){native('tap');bM=+b.dataset.v;drawBoard()}};
-function weekGain(c){const l=(HI[c.id]||[]).filter(e=>e[1]!=null&&e[0]>=today()-7);return c.subs==null||l.length<2?null:c.subs-l[0][1]}
-function drawBoard(){$('bSeg').style.setProperty('--i',bM);$('bNote').hidden=bM!==2;
-  const v=c=>bM===0?c.subs:bM===1?c.views:weekGain(c),o=$('bOut');o.replaceChildren();
-  const l=S.mine.map(c=>[c,v(c)]).sort((a,b)=>(b[1]??-Infinity)-(a[1]??-Infinity));
-  l.forEach(([c,n])=>{const b=el('button','row'),t=el('div'),rank=l.findIndex(x=>x[1]===n)+1;t.append(el('b','',c.name));
-    b.append(el('span','rk',n==null?'–':rank),avatar(c),t,el('span','val',n==null?(bM===2?'No data yet':'Hidden'):bM===2?signed(n):fmt(n)));
-    b.onclick=()=>{native('tap');openChan(c)};o.append(b)})}
 
 /* look of the live screen */
 const FONTS={round:['ui-rounded,-apple-system,system-ui,sans-serif','Rounded'],sans:['-apple-system,system-ui,sans-serif','Standard'],serif:['ui-serif,Georgia,serif','Serif'],mono:['ui-monospace,Menlo,monospace','Typewriter'],slim:['"Avenir Next Condensed","Arial Narrow",sans-serif','Narrow'],chalk:['"Chalkboard SE","Comic Sans MS",cursive','Chalk']};
@@ -582,9 +609,9 @@ const COLS={'#ffffff':'White','#ffd60a':'Yellow','#7df9c4':'Mint','#ff9ecb':'Pin
 function applyTheme(){const r=document.documentElement.style;r.setProperty('--nf',(FONTS[S.theme.font]||FONTS.round)[0]);r.setProperty('--nc',S.theme.col)}
 function drawTheme(){applyTheme();$('bg').className=S.theme.bg!=='blur'?S.theme.bg:'';
   const make=(box,list,key,dress)=>$(box).replaceChildren(...Object.keys(list).map(k=>{const b=el('button');b.setAttribute('aria-pressed',S.theme[key]===k);dress(b,k);b.onclick=()=>{native('tap');S.theme[key]=k;save();drawTheme()};return b}));
-  make('tBg',BGS,'bg',(b,k)=>{b.setAttribute('aria-label',BGS[k][1]);b.style.backgroundImage=k==='blur'?'url('+JSON.stringify(cur.pic)+')':k==='black'?'none':BGS[k][0];if(k==='black')b.style.backgroundColor='#000'});
-  make('tCol',COLS,'col',(b,k)=>{b.setAttribute('aria-label',COLS[k]);b.style.backgroundColor=k});
-  make('tFont',FONTS,'font',(b,k)=>{b.setAttribute('aria-label',FONTS[k][1]);b.textContent='123';b.style.fontFamily=FONTS[k][0]});
+  make('tBg',BGS,'bg',(b,k)=>{b.setAttribute('aria-label',T(BGS[k][1]));b.style.backgroundImage=k==='blur'?'url('+JSON.stringify(cur.pic)+')':k==='black'?'none':BGS[k][0];if(k==='black')b.style.backgroundColor='#000'});
+  make('tCol',COLS,'col',(b,k)=>{b.setAttribute('aria-label',T(COLS[k]));b.style.backgroundColor=k});
+  make('tFont',FONTS,'font',(b,k)=>{b.setAttribute('aria-label',T(FONTS[k][1]));b.textContent='123';b.style.fontFamily=FONTS[k][0]});
   $('tFx').classList.toggle('short',S.theme.fx)}
 $('openTheme').onclick=e=>{e.stopPropagation();native('tap');drawTheme();go('theme')};
 $('tFx').onclick=e=>{const b=e.target.closest('button');if(b){native('tap');S.theme.fx=b.dataset.v==='1';save();drawTheme();if(S.theme.fx)native('ding')}};
@@ -595,37 +622,70 @@ $('share').onclick=e=>{e.stopPropagation();native('tap');native('share',JSON.str
 
 /* versus */
 let pair=[],vsT=0,vsRun=0,lead=null;
+let pickMax=2;
 function drawPick(){const o=$('pickOut');o.replaceChildren();pair=pair.filter(isMine);
+  $('pickT').textContent=pickMax===2?T('Pick two channels'):T('Pick your channels');$('pickN').hidden=pickMax===2;$('pickN').textContent=T('Choose 2, 3 or 4.');
   for(const c of S.mine){const b=el('button','row'),t=el('div'),i=pair.indexOf(c.id);
-    t.append(el('b','',c.name),el('span','',c.subs==null?'Subscriber count hidden':fmt(c.subs)+' subscribers'));b.append(avatar(c),t);
+    t.append(el('b','',c.name),el('span','',c.subs==null?T('Subscriber count hidden'):fmt(c.subs)+T(' subscribers')));b.append(avatar(c),t);
     b.insertAdjacentHTML('beforeend','<i class="ic'+(i>=0?' on':'')+'">'+(i>=0?icon(CHECK):'')+'</i>');b.setAttribute('aria-pressed',i>=0);
-    b.onclick=()=>{native('tap');if(i>=0)pair.splice(i,1);else{pair.push(c.id);if(pair.length>2)pair.shift()}drawPick()};o.append(b)}
-  $('startVs').hidden=pair.length!==2}
-$('openPick').onclick=()=>{native('tap');drawPick();go('pick')};
-$('startVs').onclick=()=>{native('tap');metric='subs';lead=null;$('vs').classList.remove('clean');for(const n of document.querySelectorAll('#vs .num'))n.replaceChildren();go('vs')};
+    b.onclick=()=>{native('tap');if(i>=0)pair.splice(i,1);else{pair.push(c.id);if(pair.length>pickMax)pair.shift()}drawPick()};o.append(b)}
+  $('startVs').hidden=pair.length<2}
+$('openGrid').onclick=()=>{native('tap');pickMax=4;pair=[...(S.grid||S.mine.slice(0,4).map(c=>c.id))];drawPick();go('pick')};
+$('openPick').onclick=()=>{native('tap');pickMax=2;pair=pair.slice(0,2);drawPick();go('pick')};
+$('startVs').onclick=()=>{native('tap');metric='subs';if(pickMax===4){S.grid=[...pair];save();$('grid').classList.remove('clean');$('cells').replaceChildren();$('gErr').textContent='';go('grid');return}lead=null;$('vs').classList.remove('clean');for(const n of document.querySelectorAll('#vs .num'))n.replaceChildren();go('vs')};
 const sides=()=>pair.map(id=>S.mine.find(c=>c.id===id));
 function startVs(){drawVs();tickVs()}
 function stopVs(){clearTimeout(vsT);vsRun++}
 async function tickVs(){const me=vsRun;let stop=false,msg='';
   try{const l=await chans({id:pair.join(',')});if(me!==vsRun)return;for(const c of l)remember(c)}
-  catch(e){if(me!==vsRun)return;msg=e instanceof ApiError?e.message:'Update failed. Trying again.';stop=['quota','key','nokey'].includes(e.reason)}
+  catch(e){if(me!==vsRun)return;msg=e instanceof ApiError?e.message:T('Update failed. Trying again.');stop=['quota','key','nokey'].includes(e.reason)}
   drawVs(msg);if(!stop)vsT=setTimeout(tickVs,POLL)}
 function drawVs(msg){const c=sides();if(!c[0]||!c[1])return;
   const k=metric,v=c.map(x=>x[k]),t=v.map(fmt),land=innerWidth>innerHeight,W=(land?innerWidth/2:Math.min(innerWidth,1100))-56;
   const f=Math.min(W/Math.max(...t.map(width)),innerHeight*(land?.26:.13),150)+'px';
   ['vA','vB'].forEach((s,i)=>{const e=$(s),a=e.querySelector('.av');if(a.getAttribute('src')!==c[i].pic){a.src=c[i].pic;e.querySelector('.bk').style.backgroundImage='url('+JSON.stringify(c[i].pic)+')'}
     e.querySelector('.nm').textContent=c[i].name;const n=e.querySelector('.num');n.style.fontSize=f;roll(t[i],n)});
-  const g=$('gap'),unit=k==='subs'?'subscribers':'views';g.replaceChildren();
+  const g=$('gap'),unit=T(k==='subs'?'subscribers':'views');g.replaceChildren();
   if(msg){g.append(msg);return}
-  if(v[0]==null||v[1]==null){g.append('One channel hides its count');return}
+  if(v[0]==null||v[1]==null){g.append(T('One channel hides its count'));return}
   const d=v[0]-v[1],w=d>0?0:1,about=k==='subs'&&Math.max(...v)>=1000;
-  g.append(d?(about?'About ':'')+fmt(Math.abs(d))+' '+unit+' apart':'Tied on '+unit);
-  if(d)g.append(el('small','',c[w].name+' is ahead'));
+  g.append(d?(about?T('About '):'')+fmt(Math.abs(d))+' '+unit+T(' apart'):T('Tied on ')+unit);
+  if(d)g.append(el('small','',c[w].name+T(' is ahead')));
   if(d){const now=k+w;if(lead&&lead!==now&&lead.startsWith(k)){confetti();native('win')}lead=now}}
 $('vs').onclick=()=>{const on=$('vs').classList.toggle('clean');native('clean',on?'1':'0')};
 document.querySelectorAll('.vn').forEach(b=>b.onclick=e=>{e.stopPropagation();native('tap');metric=metric==='subs'?'views':'subs';drawVs()});
 document.addEventListener('visibilitychange',()=>{if(stack[stack.length-1]!=='vs')return;stopVs();if(!document.hidden)startVs()});
-addEventListener('resize',()=>{const s=stack[stack.length-1];if(s==='vs')drawVs();if(s==='grow')drawGrow()});
+addEventListener('resize',()=>{const s=stack[stack.length-1];if(s==='vs')drawVs();if(s==='grid')drawGrid();if(s==='grow')drawGrow()});
+
+/* repeats some work every few seconds until stopped; work returns true to give up */
+function poller(work){let t=0,run=0;const stop=()=>{clearTimeout(t);run++};
+  return{stop,start(){stop();const me=run,ok=()=>me===run;(async function turn(){const end=await work(ok);if(ok()&&!end)t=setTimeout(turn,POLL)})()}}}
+async function fresh(ids,ok,err,done){
+  try{const l=await chans({id:ids.join(',')});if(!ok())return true;$(err).textContent='';done(l);return false}
+  catch(e){if(!ok())return true;$(err).textContent=e instanceof ApiError?e.message:T('Update failed. Trying again.');return['quota','key','nokey'].includes(e.reason)}}
+
+/* grid */
+const gridPoll=poller(ok=>fresh(pair,ok,'gErr',l=>{
+  const was=pair.map(id=>S.mine.find(c=>c.id===id)[metric]);l.forEach(remember);drawGrid();
+  pair.forEach((id,i)=>{const d=S.mine.find(c=>c.id===id)[metric]-was[i];if(d>0)bump($('cells').children[i].querySelector('.vn'),d,metric==='subs')})}));
+function drawGrid(){const c=pair.map(id=>S.mine.find(x=>x.id===id)),n=c.length,land=innerWidth>innerHeight,box=$('cells');box.className='n'+n;
+  if(box.children.length!==n)box.replaceChildren(...c.map(x=>{const d=el('div','side'),k=el('i','bk'),b=el('button','vn');k.style.backgroundImage='url('+JSON.stringify(x.pic)+')';b.append(el('span','num'));b.setAttribute('aria-label',T('Switch between subscribers and views'));
+    b.onclick=e=>{e.stopPropagation();native('tap');metric=metric==='subs'?'views':'subs';drawGrid()};d.append(k,avatar(x),el('span','nm',x.name),b,el('small'));return d}));
+  const t=c.map(x=>fmt(x[metric])),cols=n===4?2:land?n:1,rows=n===4?2:land?1:n,f=Math.min((innerWidth/cols-40)/Math.max(...t.map(width)),innerHeight/rows*.24,92)+'px';
+  [...box.children].forEach((d,i)=>{const e=d.querySelector('.num');e.style.fontSize=f;roll(t[i],e);d.querySelector('small').textContent=T(metric==='subs'?'subscribers':'views')})}
+function startGrid(){drawGrid();gridPoll.start()}
+$('grid').onclick=()=>{const on=$('grid').classList.toggle('clean');native('clean',on?'1':'0')};
+
+/* desk clock */
+let deskT=0;
+const deskPoll=poller(ok=>fresh([cur.id],ok,'dErr',l=>{if(!l[0])return;const d=l[0].subs-cur.subs;cur=l[0];remember(cur);drawDesk();if(d>0)bump($('dCount'),d,true)}));
+function clock(){const n=new Date(),two=x=>String(x).padStart(2,'0');$('dTime').textContent=two(n.getHours())+':'+two(n.getMinutes());$('dDate').textContent=n.toLocaleDateString(S.lang==='nl'?'nl-NL':'en-GB',{weekday:'long',day:'numeric',month:'long'})}
+function drawDesk(){$('dAv').src=cur.pic;roll(fmt(cur.subs),$('dNum'));$('dLab').textContent=T('subscribers')}
+function startDesk(){clock();clearInterval(deskT);deskT=setInterval(clock,1000);drawDesk();deskPoll.start();native('clean','1')}
+function stopDesk(){clearInterval(deskT);deskPoll.stop()}
+$('openDesk').onclick=e=>{e.stopPropagation();native('tap');$('desk').classList.remove('clean');$('dNum').replaceChildren();$('dErr').textContent='';go('desk')};
+$('desk').onclick=()=>$('desk').classList.toggle('clean');
+document.addEventListener('visibilitychange',()=>{const t=stack[stack.length-1];if(t==='grid'){gridPoll.stop();if(!document.hidden)startGrid()}if(t==='desk'){stopDesk();if(!document.hidden)startDesk()}});
 
 /* growth */
 let gM='subs',gR=30;
@@ -635,41 +695,41 @@ $('gRan').onclick=e=>{const b=e.target.closest('button');if(b){native('tap');gR=
 const signed=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
 function drawGrow(){
   $('gMet').classList.toggle('short',gM==='views');$('gRan').style.setProperty('--i',[7,30,400].indexOf(gR));
-  const k=gM==='subs'?1:2,all=(HI[cur.id]||[]).filter(e=>e[k]!=null),T=today(),l=all.filter(e=>e[0]>T-gR),last=all[all.length-1];
-  const rest=()=>{$('gVal').textContent=fmt(cur[gM]);$('gDay').textContent=last?(last[0]===T?'Today':dateText(last[0])):''};rest();
+  const k=gM==='subs'?1:2,all=(HI[cur.id]||[]).filter(e=>e[k]!=null),TD=today(),l=all.filter(e=>e[0]>TD-gR),last=all[all.length-1];
+  const rest=()=>{$('gVal').textContent=fmt(cur[gM]);$('gDay').textContent=last?(last[0]===TD?T('Today'):dateText(last[0])):''};rest();
   /* gain since the last reading on or before that day */
-  const gain=n=>{const a=all.filter(e=>e[0]<=T-n).pop();return a&&last?signed(last[k]-a[k]):'–'};
-  $('tiles').replaceChildren(...[['Today',1],['7 days',7],['30 days',30]].map(([t,n])=>{const d=el('div');const g=gain(n),b=el('b','',g);b.style.fontSize=(g.length<7?21:g.length<9?17:14)+'px';d.append(el('span','',t),b);return d}));
-  $('gNote').textContent=!isMine(cur.id)?'Add this channel to My Channels to start saving its numbers.':gM==='subs'&&cur.subs>=1000?'YouTube rounds subscribers, so gains show up in steps of '+dots(step(cur.subs))+'.':'';
+  const gain=n=>{const a=all.filter(e=>e[0]<=TD-n).pop();return a&&last?signed(last[k]-a[k]):'–'};
+  $('tiles').replaceChildren(...[[T('Today'),1],[T('7 days'),7],[T('30 days'),30]].map(([t,n])=>{const d=el('div');const g=gain(n),b=el('b','',g);b.style.fontSize=(g.length<7?21:g.length<9?17:14)+'px';d.append(el('span','',t),b);return d}));
+  $('gNote').textContent=!isMine(cur.id)?T('Add this channel to My Channels to start saving its numbers.'):gM==='subs'&&cur.subs>=1000?T('YouTube rounds subscribers, so gains show up in steps of ')+dots(step(cur.subs))+'.':'';
   $('gNote').hidden=!$('gNote').textContent;
   $('logBox').hidden=!all.length;
-  const tb=$('log');tb.innerHTML='<tr><th>Day</th><th>Total</th><th>Change</th></tr>';
-  all.slice(-60).reverse().forEach(e=>{const p=all[all.indexOf(e)-1],r=el('tr');r.append(el('td','',e[0]===T?'Today':dateText(e[0],true)),el('td','',fmt(e[k])),el('td','',p?signed(e[k]-p[k]):'–'));tb.append(r)});
+  const tb=$('log');tb.innerHTML='<tr>'+['Day','Total','Change'].map(x=>'<th>'+T(x)+'</th>').join('')+'</tr>';
+  all.slice(-60).reverse().forEach(e=>{const p=all[all.indexOf(e)-1],r=el('tr');r.append(el('td','',e[0]===TD?T('Today'):dateText(e[0],true)),el('td','',fmt(e[k])),el('td','',p?signed(e[k]-p[k]):'–'));tb.append(r)});
   plot(l,k,rest)}
 function plot(l,k,rest){const box=$('plot');box.replaceChildren();box.onpointerdown=box.onpointermove=box.onpointerup=box.onpointerleave=box.onpointercancel=null;
-  if(l.length<2){const p=el('p','','The chart starts once there are two days of numbers. SubCount saves one each day you open it, and the widget helps on other days.');p.style.paddingTop='44px';p.style.textAlign='center';box.append(p);return}
+  if(l.length<2){const p=el('p','',T('The chart starts once there are two days of numbers. SubCount saves one each day you open it, and the widget helps on other days.'));p.style.paddingTop='44px';p.style.textAlign='center';box.append(p);return}
   const W=box.clientWidth,Hh=box.clientHeight,vs=l.map(e=>e[k]);let lo=Math.min(...vs),hi=Math.max(...vs);
   if(lo===hi){const s=k===1?step(lo):Math.max(1,Math.round(lo*.001));lo=Math.max(0,lo-s);hi+=s}
   const top=18,bot=Hh-22,x=d=>4+(d-l[0][0])/(l[l.length-1][0]-l[0][0])*(W-10),y=v=>bot-(v-lo)/(hi-lo)*(bot-top);
-  const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('role','img');svg.setAttribute('aria-label','Line chart. The daily numbers are in the table below.');
+  const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('role','img');svg.setAttribute('aria-label',T('Line chart. The daily numbers are in the table below.'));
   const add=(t,a,tx)=>{const e=document.createElementNS(NS,t);for(const q in a)e.setAttribute(q,a[q]);if(tx!=null)e.textContent=tx;svg.append(e);return e};
   for(const v of [hi,lo]){add('line',{x1:0,x2:W,y1:y(v),y2:y(v),stroke:'rgba(255,255,255,.2)','stroke-width':1});const left=(v===hi)===(vs[vs.length-1]>=vs[0]);add('text',{x:left?0:W,y:y(v)-5,'text-anchor':left?'start':'end'},fmt(v))}
   const pts=l.map(e=>x(e[0]).toFixed(1)+','+y(e[k]).toFixed(1));
   add('path',{d:'M'+pts.join('L'),fill:'none',stroke:'#fff','stroke-width':2.5,'stroke-linejoin':'round','stroke-linecap':'round'});
-  add('text',{x:0,y:Hh-4},dateText(l[0][0],true));add('text',{x:W,y:Hh-4,'text-anchor':'end'},l[l.length-1][0]===today()?'Today':dateText(l[l.length-1][0],true));
+  add('text',{x:0,y:Hh-4},dateText(l[0][0],true));add('text',{x:W,y:Hh-4,'text-anchor':'end'},l[l.length-1][0]===today()?T('Today'):dateText(l[l.length-1][0],true));
   const cr=add('line',{y1:top,y2:bot,stroke:'rgba(255,255,255,.55)','stroke-width':1,visibility:'hidden'}),e=l[l.length-1];
   const dot=add('circle',{r:5,fill:'#fff',stroke:'rgba(0,0,0,.45)','stroke-width':2,cx:x(e[0]),cy:y(e[k])});
   box.append(svg);
   const end=()=>{cr.setAttribute('visibility','hidden');dot.setAttribute('cx',x(e[0]));dot.setAttribute('cy',y(e[k]));rest()};
   box.onpointerdown=box.onpointermove=ev=>{const px=ev.clientX-box.getBoundingClientRect().left,n=l.reduce((a,b)=>Math.abs(x(b[0])-px)<Math.abs(x(a[0])-px)?b:a);
     cr.setAttribute('x1',x(n[0]));cr.setAttribute('x2',x(n[0]));cr.setAttribute('visibility','visible');dot.setAttribute('cx',x(n[0]));dot.setAttribute('cy',y(n[k]));
-    $('gVal').textContent=fmt(n[k]);$('gDay').textContent=n[0]===today()?'Today':dateText(n[0])};
+    $('gVal').textContent=fmt(n[k]);$('gDay').textContent=n[0]===today()?T('Today'):dateText(n[0])};
   box.onpointerup=box.onpointerleave=box.onpointercancel=end}
 
 /* goal */
 $('setGoal').onclick=e=>{e.stopPropagation();native('tap');const g=S.goals[cur.id+metric];
-  $('gTitle').textContent=metric==='subs'?'Subscriber goal':'View goal';$('gIn').value=g?dots(g.n):'';$('gIn').placeholder=dots(next(value()));
-  $('gClear').textContent=g?'Remove':'Cancel';$('sheet').classList.remove('off');if(!NG)$('gIn').focus()};
+  $('gTitle').textContent=metric==='subs'?T('Subscriber goal'):T('View goal');$('gIn').value=g?dots(g.n):'';$('gIn').placeholder=dots(next(value()));
+  $('gClear').textContent=g?T('Remove'):T('Cancel');$('sheet').classList.remove('off');if(!NG)$('gIn').focus()};
 function next(v){if(v<100)return 100;const p=10**Math.floor(Math.log10(v));return (Math.floor(v/p)+1)*p}
 const closeSheet=()=>{$('gIn').blur();$('sheet').classList.add('off')};
 $('gIn').oninput=()=>{const d=$('gIn').value.replace(/\D/g,'').slice(0,13);$('gIn').value=d?dots(+d):''};
@@ -684,26 +744,24 @@ function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)ret
 
 /* settings */
 const ICONS={'':['Red','linear-gradient(150deg,#ff5a5f,#c4202f 60%,#e07a35)','#fff'],Midnight:['Midnight','linear-gradient(150deg,#34343c,#0a0a0c)','#fff'],Ocean:['Ocean','linear-gradient(150deg,#25c2d3,#14408c)','#fff'],Gold:['Gold','linear-gradient(150deg,#ffe07a,#e09a1a)','#3a2300']};
-function fillIcons(){$('icons').replaceChildren(...Object.entries(ICONS).map(([k,v])=>{const b=el('button'),i=el('i');i.style.background=v[1];i.style.color=v[2];i.append(el('u'));b.append(i,v[0]);b.setAttribute('aria-pressed',(S.icon||'')===k);
+function fillIcons(){$('icons').replaceChildren(...Object.entries(ICONS).map(([k,v])=>{const b=el('button'),i=el('i');i.style.background=v[1];i.style.color=v[2];i.append(el('u'));b.append(i,T(v[0]));b.setAttribute('aria-pressed',(S.icon||'')===k);
   b.onclick=()=>{native('tap');S.icon=k;save();native('icon',k);fillIcons()};return b}))}
-$('alSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;native('tap');if(b.dataset.v==='1')native('alerts');else{S.alerts=false;save()}fillAlerts()};
-function fillAlerts(){$('alSeg').classList.toggle('short',!!S.alerts)}
-/* the answer to the system's permission question */
-window.setAlerts=ok=>{S.alerts=ok;save();fillAlerts();$('alMsg').hidden=ok;$('alMsg').textContent='Notifications are off for SubCount. Turn them on in the iPhone’s Settings app, then try again.'};
-function fillSet(){fillIcons();fillAlerts();$('key').value=S.key;$('keyMsg').hidden=true;fillHow();$('seg').classList.toggle('short',S.fmt==='short')}
+$('lgSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;native('tap');S.lang=b.dataset.v;save();applyLang();fillSet()};
+function fillSet(){$('lgSeg').classList.toggle('short',S.lang==='nl');fillIcons();$('key').value=S.key;$('keyMsg').hidden=true;fillHow();$('seg').classList.toggle('short',S.fmt==='short')}
 $('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;native('tap');S.fmt=b.dataset.v;save();fillSeg()};
 function fillHow(){$('how').hidden=!!S.key}
 function fillSeg(){$('seg').classList.toggle('short',S.fmt==='short')}
 $('saveKey').onclick=async()=>{const k=$('key').value.trim(),m=$('keyMsg');$('key').blur();m.hidden=false;
-  if(!k){S.key='';save();m.textContent='Key removed.';return}
-  m.textContent='Checking key…';
-  try{await yt('channels',{part:'id',forHandle:'@youtube'},k);S.key=k;save();fillHow();m.textContent='Key works and is saved.'}
-  catch(e){if(e.reason==='net'||e.reason==='quota'||e.reason==='http'){S.key=k;save();m.textContent='Saved, but not checked. '+e.message}else m.textContent=e.message}};
+  if(!k){S.key='';save();m.textContent=T('Key removed.');return}
+  m.textContent=T('Checking key…');
+  try{await yt('channels',{part:'id',forHandle:'@youtube'},k);S.key=k;save();fillHow();m.textContent=T('Key works and is saved.')}
+  catch(e){if(e.reason==='net'||e.reason==='quota'||e.reason==='http'){S.key=k;save();m.textContent=T('Saved, but not checked. ')+e.message}else m.textContent=e.message}};
 $('openGC').onclick=()=>native('open');
 
 /* tapping a widget opens that channel's live view */
-window.openVersus=(a,b)=>{if(!isMine(a)||!isMine(b)||a===b)return;closeSheet();pair=[a,b];stack=['home','pick'];drawPick();$('startVs').click()};
-window.openFromWidget=id=>{const c=S.mine.find(x=>x.id===id);if(!c)return;closeSheet();cur=c;stack=['home','chan'];fillChan();$('goLive').click()};
+window.openVersus=(a,b)=>{if(!isMine(a)||!isMine(b)||a===b)return;closeSheet();pickMax=2;pair=[a,b];stack=['home','pick'];drawPick();$('startVs').click()};
+window.openGrid=ids=>{ids=ids.filter(isMine);if(ids.length<2)return;closeSheet();pickMax=4;pair=ids;stack=['home','pick'];drawPick();$('startVs').click()};
+window.openFromWidget=id=>{const c=S.mine.find(x=>x.id===id)||S.mine[0];if(!c)return;closeSheet();cur=c;stack=['home','chan'];fillChan();$('goLive').click()};
 
 try{if(window.__log)mergeLog(JSON.parse(window.__log))}catch(e){}
 /* tells the app where to draw Apple's glass buttons */
@@ -717,7 +775,7 @@ function glass(){if(document.hidden)return;const o=[];
   const j=JSON.stringify(o);if(j!==gLast){gLast=j;native('glass',j)}}
 if(NG){document.documentElement.classList.add('ng');setInterval(glass,100)}
 
-fillSet();A.draw();H.draw();show();
+applyLang();fillSet();A.draw();H.draw();show();
 </script>
 </body>
 </html>

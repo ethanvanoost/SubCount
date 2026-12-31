@@ -19,7 +19,7 @@ struct ShareCard: View {
             Text(formatCount(ask.m == "subs" ? ask.c.subs : ask.c.views, ask.f))
                 .font(.system(size: 84, weight: .bold, design: .rounded)).monospacedDigit()
                 .lineLimit(1).minimumScaleFactor(0.3).padding(.top, 18)
-            Text(ask.m == "subs" ? "subscribers" : "views").font(.system(size: 22, weight: .medium)).opacity(0.85)
+            Text(Lang.t(ask.m == "subs" ? "subscribers" : "views")).font(.system(size: 22, weight: .medium)).opacity(0.85)
             Spacer()
             Text("SubCount").font(.system(size: 15, weight: .semibold)).opacity(0.7)
         }
