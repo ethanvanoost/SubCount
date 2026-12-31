@@ -255,7 +255,7 @@ h1{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1;margin-
 .b-dots #goal .bar{height:22px;border-radius:0;-webkit-mask:radial-gradient(circle closest-side,#000 92%,transparent) 0 0/10% 100%;mask:radial-gradient(circle closest-side,#000 92%,transparent) 0 0/10% 100%}.b-dots #goal .bar i{border-radius:0}
 #sec{display:block;margin-top:14px;color:rgba(255,255,255,.8);font-size:17px}
 #mile{margin:16px auto 0;display:flex}
-@media (max-height:480px){#sec:not([hidden]){display:flex;align-items:baseline;justify-content:center;gap:9px;margin-top:2px}#sNum{font-size:26px!important}#mile{position:absolute;left:var(--l);bottom:var(--b);margin:0}}
+@media (max-height:480px){#sec:not([hidden]){display:flex;align-items:baseline;justify-content:center;gap:9px;margin-top:2px}#sNum{font-size:26px!important}#mile{position:absolute;left:var(--l);bottom:var(--b);margin:0}#live #goal{width:min(330px,37%)}.b-thick #goal .bar{height:18px}#goal p{margin-top:5px;font-size:13px}#dots{display:none}}
 /* welcome */
 #welcome{display:flex;flex-direction:column}
 #welcome .wrap{width:100%;min-height:100%;display:flex;flex-direction:column}
@@ -650,7 +650,7 @@ async function tick(){const me=run,id=cur.id;let stop=false;
   catch(e){if(me!==run)return;$('lerr').textContent=e instanceof ApiError?e.message:T('Update failed. Trying again.');stop=['quota','key','nokey'].includes(e.reason)}
   if(!stop)timer=setTimeout(tick,POLL)}
 document.addEventListener('visibilitychange',()=>{if(stack[stack.length-1]!=='live')return;document.hidden?stopLive():startLive()});
-function draw(){const v=value(),t=fmt(v);roll(t);tv();
+function draw(){const v=value(),t=fmt(v);$('goal').hidden=!S.goals[cur.id+metric]||v==null;roll(t);tv();
   $('sec').hidden=!S.theme.both;if(S.theme.both){const o=fmt(metric==='subs'?cur.views:cur.subs);$('sNum').style.fontSize=Math.min(parseFloat($('num').style.fontSize)*.5,(innerWidth-60)/width(o),54)+'px';roll(o,$('sNum'));$('sLab').textContent=T(metric==='subs'?'Total views':'Subscribers')}
   $('lab').textContent=metric!=='subs'?T('Total views'):S.fmt==='exact'&&v>=1000?T('Subscribers, rounded by YouTube'):T('Subscribers');
   const g=S.goals[cur.id+metric];$('goal').hidden=!g||v==null;$('ring').classList.toggle('on',!!g&&v!=null);
@@ -676,7 +676,7 @@ function eta(n,v){if(v>=n)return'';
   const left=Math.ceil((n-v)/(grown/days));
   return left>3650?T('More than 10 years away at this pace'):T('Around ')+dateText(today()+left)+T(' at this pace')}
 function width(t,f=FONT){if(f==='mono')return t.length*.63;let w=0;for(const ch of t)w+=ch==='.'?.3:/[MKB]/.test(ch)?.85:.64;return w}
-function size(t){$('num').style.fontSize=Math.min(Math.min(innerWidth-36,1100)/width(t),innerHeight*.34,190)+'px'}
+function size(t){$('num').style.fontSize=Math.min(Math.min(innerWidth-36,1100)/width(t),innerHeight*(innerHeight<=480&&!$('goal').hidden?.27:.34),190)+'px'}
 function roll(t,el){if(!el){el=$('num');size(t)}
   const old=[...el.children];el.setAttribute('aria-label',t);
   /* keep columns aligned from the right so a new digit appears on the left */
