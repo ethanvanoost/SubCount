@@ -424,7 +424,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
 
 #if DEBUG
 /// The TV picture and the milestone card, for build screenshots.
-private func TestScreen(_ web: UIViewController) -> UIViewController {
+@MainActor private func TestScreen(_ web: UIViewController) -> UIViewController {
     let raw = UserDefaults.standard.string(forKey: "state") ?? ""
     guard let c = AppState.parse(Data(raw.utf8))?.mine.first else { return web }
     if CommandLine.arguments.contains("-tv") {
