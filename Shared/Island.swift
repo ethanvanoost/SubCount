@@ -13,6 +13,7 @@ struct CountActivity: ActivityAttributes {
     }
     var id: String
     var name: String
+    var pic: Data        // small, because everything together may be 4 KB
 }
 
 /// One channel at a time.
@@ -33,15 +34,24 @@ enum Island {
     static func start(_ c: Channel, _ s: AppState) async -> Bool {
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return false }
         await stop()
+        var tiny = Data()
         if let big = await YouTube.picture(c.pic) {
-            let size = CGSize(width: 132, height: 132), f = UIGraphicsImageRendererFormat()
-            f.scale = 1
-            let small = UIGraphicsImageRenderer(size: size, format: f).jpegData(withCompressionQuality: 0.8) { _ in big.draw(in: CGRect(origin: .zero, size: size)) }
-            Store.write(small, picture)
+            Store.write(jpeg(big, 132, 0.8), picture)
+            for q in [0.8, 0.6, 0.4, 0.2] {
+                tiny = jpeg(big, 56, q)
+                if tiny.count < 2000 { break }
+            }
+            if tiny.count > 2300 { tiny = Data() }
         } else {
             Store.write(Data(), picture)
         }
-        return (try? Activity.request(attributes: CountActivity(id: c.id, name: c.name), content: content(c, s), pushType: nil)) != nil
+        return (try? Activity.request(attributes: CountActivity(id: c.id, name: c.name, pic: tiny), content: content(c, s), pushType: nil)) != nil
+    }
+
+    private static func jpeg(_ i: UIImage, _ side: CGFloat, _ quality: CGFloat) -> Data {
+        let size = CGSize(width: side, height: side), f = UIGraphicsImageRendererFormat()
+        f.scale = 1
+        return UIGraphicsImageRenderer(size: size, format: f).jpegData(withCompressionQuality: quality) { _ in i.draw(in: CGRect(origin: .zero, size: size)) }
     }
 
     static func stop() async {

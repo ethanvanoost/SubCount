@@ -6,8 +6,8 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1,2"
-    MARKETING_VERSION: "2.1"
-    CURRENT_PROJECT_VERSION: "14"
+    MARKETING_VERSION: "2.2"
+    CURRENT_PROJECT_VERSION: "15"
     GENERATE_INFOPLIST_FILE: NO
     ASSETCATALOG_COMPILER_APPICON_NAME: ""
 targets:
@@ -28,6 +28,7 @@ targets:
         LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
     dependencies:
       - target: SubCountWidget
+      - target: SubCountShare
   SubCountWidget:
     type: app-extension
     platform: iOS
@@ -40,6 +41,20 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.subcount.viewer.widget
         INFOPLIST_FILE: Widget/Info.plist
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) WIDGET"
+        CODE_SIGN_ENTITLEMENTS: App/SubCount.entitlements
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+  SubCountShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Share
+        excludes: ["Info.plist"]
+      - path: Shared/Store.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.subcount.viewer.share
+        INFOPLIST_FILE: Share/Info.plist
+        APPLICATION_EXTENSION_API_ONLY: NO
         CODE_SIGN_ENTITLEMENTS: App/SubCount.entitlements
         LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
 schemes:

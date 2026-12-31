@@ -21,7 +21,7 @@ struct CountModel {
         return CountModel(channel: c, fmt: s.fmt, avatar: avatar, background: Blur.tinted(plain, look.tint), look: look)
     }
 
-    var numberColor: Color { UIColor(hex: look.col).map(Color.init(uiColor:)) ?? .white }
+    var numberColor: AnyShapeStyle { countStyle(look.col) }
 
     func numberFont(_ size: CGFloat) -> Font {
         switch look.font {
@@ -33,6 +33,13 @@ struct CountModel {
         default: return .system(size: size, weight: .bold, design: .rounded)
         }
     }
+}
+
+/// "#ffd60a", or two colors as "#ffd60a>#ff3d7f".
+func countStyle(_ s: String?) -> AnyShapeStyle {
+    let c = (s ?? "").split(separator: ">").compactMap { UIColor(hex: String($0)) }.map(Color.init(uiColor:))
+    if c.count == 2 { return AnyShapeStyle(LinearGradient(colors: c, startPoint: .leading, endPoint: .trailing)) }
+    return AnyShapeStyle(c.first ?? .white)
 }
 
 extension UIColor {

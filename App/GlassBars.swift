@@ -14,6 +14,9 @@ import UIKit
         var l: [Item] = []
         var r: [Item] = []
         var b: [Item] = []
+        var lt = false     // light mode
+        var acc = ""       // accent color, empty for black or white
+        var ink = ""       // text on the accent color
         var side = false   // iPhone on its side: the lower buttons move to the right
     }
 
@@ -45,7 +48,7 @@ import UIKit
         top.setItems([page], animated: false)
         for bar in [top, bottom] as [UIView] {
             bar.overrideUserInterfaceStyle = .dark
-            bar.tintColor = .white
+            bar.tintColor = .label
             bar.isUserInteractionEnabled = false
             host.addSubview(bar)
         }
@@ -59,14 +62,18 @@ import UIKit
 
     func show(_ json: String) {
         guard #available(iOS 26.0, *), let p = try? JSONDecoder().decode(Page.self, from: Data(json.utf8)), p != shown else { return }
-        if p.l != shown.l { page.setLeftBarButtonItems(p.l.map(button), animated: true) }
+        if p.lt != shown.lt || p.acc != shown.acc {
+            for bar in [top, bottom] as [UIView] { bar.overrideUserInterfaceStyle = p.lt ? .light : .dark }
+            for (_, m) in made where m.item.main { paint(m.button, p) }
+        }
+        if p.l != shown.l { page.setLeftBarButtonItems(p.l.map { button($0, p) }, animated: true) }
         // Bars list their right side from the edge inwards.
-        if p.r != shown.r { page.setRightBarButtonItems(p.r.reversed().map(button), animated: true) }
+        if p.r != shown.r { page.setRightBarButtonItems(p.r.reversed().map { button($0, p) }, animated: true) }
         if p.b != shown.b || p.side != shown.side {
             var row: [UIBarButtonItem] = p.b.isEmpty ? [] : [.flexibleSpace()]
             for (n, i) in p.b.enumerated() {
                 if n > 0 { row.append(.fixedSpace(10)) }
-                row.append(button(i))
+                row.append(button(i, p))
             }
             if !p.b.isEmpty && !p.side { row.append(.flexibleSpace()) }
             bottom.setItems(row, animated: true)
@@ -77,7 +84,13 @@ import UIKit
         shown = p
     }
 
-    @available(iOS 26.0, *) private func button(_ i: Item) -> UIBarButtonItem {
+    private func paint(_ b: UIBarButtonItem, _ p: Page) {
+        b.tintColor = UIColor(hex: p.acc) ?? (p.lt ? .black : .white)
+        let ink: UIColor = p.ink == "#fff" ? .white : .black
+        for s in [UIControl.State.normal, .highlighted] { b.setTitleTextAttributes([.foregroundColor: ink], for: s) }
+    }
+
+    @available(iOS 26.0, *) private func button(_ i: Item, _ p: Page) -> UIBarButtonItem {
         if let old = made[i.id], old.item == i { return old.button }
         let id = i.id
         let act = UIAction { [weak self] _ in self?.tap(id) }
@@ -88,9 +101,7 @@ import UIKit
         b.accessibilityLabel = i.a.isEmpty ? i.t : i.a
         if i.main {
             b.style = .prominent
-            b.tintColor = .white
-            b.setTitleTextAttributes([.foregroundColor: UIColor.black], for: .normal)
-            b.setTitleTextAttributes([.foregroundColor: UIColor.black], for: .highlighted)
+            paint(b, p)
         }
         made[i.id] = (i, b)
         return b

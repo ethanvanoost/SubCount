@@ -55,7 +55,16 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         w.makeKeyAndVisible()
         window = w
         web.open(options.urlContexts.first?.url)
+        if let s = options.shortcutItem { web.open(URL(string: s.type)) }
     }
+
+    /// A channel chosen after holding the app icon.
+    func windowScene(_ scene: UIWindowScene, performActionFor item: UIApplicationShortcutItem, completionHandler done: @escaping (Bool) -> Void) {
+        (window?.rootViewController as? WebController)?.open(URL(string: item.type))
+        done(true)
+    }
+
+    func sceneDidBecomeActive(_ scene: UIScene) { (window?.rootViewController as? WebController)?.checkShared() }
 
     func scene(_ scene: UIScene, openURLContexts c: Set<UIOpenURLContext>) {
         (window?.rootViewController as? WebController)?.open(c.first?.url)
@@ -116,6 +125,7 @@ private extension ActivityAuthorizationInfo {
 final class WebController: UIViewController, WKScriptMessageHandler, WKNavigationDelegate {
     private var web: WKWebView!
     private var clean = false
+    private var light = false
     private var loaded = false
     private var sideways = false
     private var pending: String?
@@ -130,6 +140,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         view.backgroundColor = ink
         let c = WKWebViewConfiguration()
         let saved = UserDefaults.standard.string(forKey: "state")
+        setMode(saved)
         let start = ["__saved": saved,
                      "__hist": UserDefaults.standard.string(forKey: "hist"),
                      "__log": Store.data("log").flatMap { String(data: $0, encoding: .utf8) }]
@@ -226,7 +237,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         if CommandLine.arguments.contains("-island"), let c = UserDefaults.standard.string(forKey: "state").flatMap({ AppState.parse(Data($0.utf8)) })?.mine.first {
             Task {
                 await island(c.id)
-                NSLog("SUBTEST island=%@ allowed=%d", Island.current?.id ?? "none", ActivityAuthorizationInfo().areActivitiesEnabled ? 1 : 0)
+                NSLog("SUBTEST island=%@ picture=%d", Island.current?.id ?? "none", Island.current?.attributes.pic.count ?? -1)
             }
         }
         if CommandLine.arguments.contains("-live") { web.evaluateJavaScript("openFromWidget('')") }
@@ -243,6 +254,10 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
             pending = "openVersus('\(ids[0])','\(ids[1])')"
         } else if url.host == "grid", ids.count >= 2 {
             pending = "openGrid(['" + ids.prefix(4).joined(separator: "','") + "'])"
+        } else if url.host == "find", let link = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "u" })?.value,
+                  link.range(of: "youtube\\.com|youtu\\.be", options: .regularExpression) != nil, let js = quoted(link) {
+            Store.write(Data(), "shared")
+            pending = "openShared(\(js))"
         } else { return }
         openPending()
     }
@@ -250,6 +265,33 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         guard loaded, let js = pending else { return }
         pending = nil
         web.evaluateJavaScript(js)
+    }
+
+    /// A link from YouTube's share menu, for when iOS did not let the menu open the app.
+    func checkShared() {
+        guard let d = Store.data("shared"), !d.isEmpty, let link = String(data: d, encoding: .utf8) else { return }
+        Store.write(Data(), "shared")
+        var u = URLComponents(string: "subcount://find")
+        u?.queryItems = [URLQueryItem(name: "u", value: link)]
+        open(u?.url)
+    }
+
+    private struct Saved: Decodable {
+        struct Theme: Decodable { let mode: String? }
+        let theme: Theme?
+    }
+
+    /// Light, dark, or whatever the iPhone uses.
+    private func setMode(_ json: String?) {
+        let mode = json.flatMap { try? JSONDecoder().decode(Saved.self, from: Data($0.utf8)) }?.theme?.mode
+        view.overrideUserInterfaceStyle = mode == "auto" ? .unspecified : mode == "light" ? .light : .dark
+    }
+
+    /// The first four channels, shown when you hold the app icon.
+    private func setQuick(_ s: AppState) {
+        UIApplication.shared.shortcutItems = s.mine.prefix(4).map {
+            UIApplicationShortcutItem(type: "subcount://channel/" + $0.id, localizedTitle: $0.name, localizedSubtitle: nil, icon: UIApplicationShortcutIcon(systemImageName: "person.2.fill"))
+        }
     }
 
     /// Hands the state to the widget and refreshes it when something it shows has changed.
@@ -263,6 +305,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         let sign = "\(s.key)|\(s.fmt)|\(s.mine)|\(s.lang ?? "en")|\(looks)"
         guard sign != shown else { return }
         shown = sign
+        setQuick(s)
         // Siri learns the channel names from this.
         SiriShortcuts.updateAppShortcutParameters()
         let linked = Store.write(data)
@@ -283,6 +326,10 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
             clean = v == "1"
             setNeedsStatusBarAppearanceUpdate()
             setNeedsUpdateOfHomeIndicatorAutoHidden()
+        case "light":
+            light = v == "1"
+            setNeedsStatusBarAppearanceUpdate()
+        case "mode": setMode(UserDefaults.standard.string(forKey: "state"))
         case "glass": glass?.show(v)
         case "ding": play(v)
         case "icon": UIApplication.shared.setAlternateIconName(["Midnight", "Ocean", "Gold", "Grape", "Forest", "Candy", "Snow", "Sunset", "Neon", "Pixel", "Plus"].contains(v) ? v : nil)
@@ -339,7 +386,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
 
     override var prefersStatusBarHidden: Bool { clean }
     override var prefersHomeIndicatorAutoHidden: Bool { clean }
-    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
+    override var preferredStatusBarStyle: UIStatusBarStyle { light ? .darkContent : .lightContent }
     override var supportedInterfaceOrientations: UIInterfaceOrientationMask { sideways ? .landscape : .allButUpsideDown }
 }
 

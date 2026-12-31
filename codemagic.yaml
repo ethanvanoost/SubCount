@@ -22,6 +22,7 @@ workflows:
           set -e
           APP=build/Build/Products/Release-iphoneos/SubCount.app
           codesign -f -s - --entitlements App/SubCount.entitlements "$APP/PlugIns/SubCountWidget.appex"
+          codesign -f -s - --entitlements App/SubCount.entitlements "$APP/PlugIns/SubCountShare.appex"
           codesign -f -s - --entitlements App/SubCount.entitlements "$APP"
           mkdir Payload && cp -R "$APP" Payload/ && zip -qry out/SubCount.ipa Payload
       - name: Screenshots
@@ -33,14 +34,14 @@ workflows:
             -derivedDataPath simbuild build > out/sim.log 2>&1 || { grep error: out/sim.log | sort -u; exit 1; }
           xcrun simctl install "$D" simbuild/Build/Products/Debug-iphonesimulator/SubCount.app
           B=com.subcount.viewer
-          S=$(python3 -c "import json;print(json.dumps({'key':'','fmt':'exact','goals':{},'mine':[{'id':'UC'+c*22,'name':n,'pic':'','subs':s,'views':s*90,'videos':12,'handle':''} for c,n,s in (('a','Harbor Kitchen',1430000),('b','Night Trains',2010),('d','Pixel Forge',89400),('e','Tiny Farm',560),('f','Loud Garage',7710),('g','Moon Atlas',15600))]}))")
+          S=$(python3 -c "import json;print(json.dumps({'key':'','fmt':'exact','goals':{},'theme':{'mode':'light','acc':'#0a7aff','col':'#ffd60a>#ff3d7f','font':'round'},'mine':[{'id':'UC'+c*22,'name':n,'pic':'https://avatars.githubusercontent.com/u/9919?s=240','subs':s,'views':s*90,'videos':12,'handle':''} for c,n,s in (('a','Harbor Kitchen',1430000),('b','Night Trains',2010),('d','Pixel Forge',89400),('e','Tiny Farm',560),('f','Loud Garage',7710),('g','Moon Atlas',15600))]}))")
           xcrun simctl spawn "$D" defaults write $B state -string "$S"
           shot() { sleep "$2"; xcrun simctl io "$D" screenshot "out/$1.png"; }
-          xcrun simctl launch "$D" $B -island; shot home 12
-          xcrun simctl terminate "$D" $B; xcrun simctl launch "$D" $B -live; shot live 8
-          xcrun simctl terminate "$D" $B; xcrun simctl launch "$D" $B -island; sleep 8
-          xcrun simctl launch "$D" com.apple.Preferences; shot island 5
-          xcrun simctl spawn "$D" log show --last 2m --predicate 'eventMessage CONTAINS "SUBTEST"' --style compact | tail -3
+          xcrun simctl launch "$D" $B -island; shot home 25
+          xcrun simctl terminate "$D" $B; xcrun simctl launch "$D" $B -live; shot live 10
+          xcrun simctl terminate "$D" $B; xcrun simctl launch "$D" $B -island; sleep 12
+          xcrun simctl launch "$D" com.apple.Preferences; shot island 15
+          xcrun simctl spawn "$D" log show --last 3m --predicate 'eventMessage CONTAINS "SUBTEST"' --style compact | tail -3
           for n in home live island; do
             sips -Z 1000 -s format jpeg -s formatOptions 60 "out/$n.png" --out "/tmp/$n.jpg" > /dev/null
             echo "IMG:$n:$(base64 -i "/tmp/$n.jpg" | tr -d '\n'):END"

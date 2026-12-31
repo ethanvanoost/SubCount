@@ -3,11 +3,32 @@ import AppIntents
 import SwiftUI
 import WidgetKit
 
+/// iOS shows a gray shape instead of a picture that is larger than its place, so this one is cut to size.
+struct IslandPicture: View {
+    let data: Data
+    let size: CGFloat
+    var body: some View {
+        if let i = picture {
+            Image(uiImage: i).resizable().frame(width: size, height: size).clipShape(Circle())
+        } else {
+            Image(systemName: "person.crop.circle.fill").resizable().frame(width: size, height: size).foregroundStyle(.white.opacity(0.7))
+        }
+    }
+    private var picture: UIImage? {
+        // The shared copy is sharper. The one inside the activity always arrives.
+        guard let from = (size > 30 ? Island.image() : nil) ?? UIImage(data: data) else { return nil }
+        let f = UIGraphicsImageRendererFormat()
+        f.scale = 2
+        let box = CGSize(width: size, height: size)
+        return UIGraphicsImageRenderer(size: box, format: f).image { _ in from.draw(in: CGRect(origin: .zero, size: box)) }
+    }
+}
+
 struct IslandWidget: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: CountActivity.self) { a in
             HStack(spacing: 14) {
-                Avatar(image: Island.image(), size: 56)
+                IslandPicture(data: a.attributes.pic, size: 56)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(a.attributes.name).font(.system(size: 15, weight: .semibold)).lineLimit(1)
                     count(a.state, 32)
@@ -23,7 +44,7 @@ struct IslandWidget: Widget {
             .widgetURL(link(a.attributes.id))
         } dynamicIsland: { a in
             DynamicIsland {
-                DynamicIslandExpandedRegion(.leading) { Avatar(image: Island.image(), size: 48).padding(.leading, 4) }
+                DynamicIslandExpandedRegion(.leading) { IslandPicture(data: a.attributes.pic, size: 48).padding(.leading, 4) }
                 DynamicIslandExpandedRegion(.trailing) { refresh.padding(.trailing, 4) }
                 DynamicIslandExpandedRegion(.center) {
                     Text(a.attributes.name).font(.system(size: 16, weight: .semibold)).lineLimit(1)
@@ -35,18 +56,18 @@ struct IslandWidget: Widget {
                     }
                 }
             } compactLeading: {
-                Avatar(image: Island.image(), size: 24)
+                IslandPicture(data: a.attributes.pic, size: 24)
             } compactTrailing: {
                 Text(formatCount(a.state.subs, "short")).font(.system(size: 15, weight: .bold, design: .rounded)).monospacedDigit()
                     .foregroundStyle(color(a.state))
             } minimal: {
-                Avatar(image: Island.image(), size: 24)
+                IslandPicture(data: a.attributes.pic, size: 24)
             }
             .widgetURL(link(a.attributes.id))
         }
     }
 
-    private func color(_ s: CountActivity.ContentState) -> Color { UIColor(hex: s.color).map(Color.init(uiColor:)) ?? .white }
+    private func color(_ s: CountActivity.ContentState) -> AnyShapeStyle { countStyle(s.color) }
 
     private func count(_ s: CountActivity.ContentState, _ size: CGFloat) -> some View {
         Text(formatCount(s.subs, s.fmt)).font(.system(size: size, weight: .bold, design: .rounded)).monospacedDigit()

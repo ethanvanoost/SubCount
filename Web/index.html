@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>SubCount</title>
 <style>
-:root{--ink:#08080a;--text:#fff;--dim:rgba(255,255,255,.62);--round:ui-rounded,-apple-system,system-ui,sans-serif;
+:root{--w:255,255,255;--ink:#08080a;--edge:8,8,10;--text:#fff;--acc:#fff;--on:#0a0a0c;--red:#ff8a84;--dim:rgba(var(--w),.62);--round:ui-rounded,-apple-system,system-ui,sans-serif;
 --t:max(env(safe-area-inset-top),14px);--b:max(env(safe-area-inset-bottom),16px);--l:max(env(safe-area-inset-left),18px);--r:max(env(safe-area-inset-right),18px)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--text);font:17px/1.35 -apple-system,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
@@ -18,9 +18,9 @@ button{cursor:pointer}
 .ng .top button,.ng .chrome button{opacity:0!important}
 .ng .screen,.ng .screen.off{transform:none}
 .ng .top{position:static}
-.ng .wrap .glass{background:rgba(255,255,255,.14);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ng .wrap .glass{background:rgba(var(--w),.14);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 /* text fades out below the clock and the buttons */
-#edge{position:fixed;inset:0 0 auto;height:calc(var(--t) + 74px);z-index:2;pointer-events:none;opacity:0;transition:opacity .2s;background:linear-gradient(rgba(8,8,10,.78),rgba(8,8,10,.5) 55%,transparent)}
+#edge{position:fixed;inset:0 0 auto;height:calc(var(--t) + 74px);z-index:2;pointer-events:none;opacity:0;transition:opacity .2s;background:linear-gradient(rgba(var(--edge),.78),rgba(var(--edge),.5) 55%,transparent)}
 #edge.on{opacity:1}
 html:not(.ng) #edge{display:none}
 
@@ -35,77 +35,77 @@ html:not(.ng) #edge{display:none}
 .wrap{max-width:656px;margin:0 auto;padding:calc(var(--t) + 8px) var(--r) calc(var(--b) + 16px) var(--l)}
 
 /* glass: only on things you can press */
-.glass{position:relative;background:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:0 6px 24px rgba(0,0,0,.2),inset 0 1px 1px rgba(255,255,255,.22),inset 0 -1px 1px rgba(255,255,255,.07)}
+.glass{position:relative;background:rgba(var(--w),.13);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:0 6px 24px rgba(0,0,0,.2),inset 0 1px 1px rgba(var(--w),.22),inset 0 -1px 1px rgba(var(--w),.07)}
 button{transition:transform .35s cubic-bezier(.2,1.6,.4,1),background .2s,opacity .2s}
 button.glass:active,.main:active{transform:scale(1.05)}
 .pill{height:54px;padding:0 24px;border-radius:27px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap}
 .pill.wide{width:100%}
 .pill.small{height:46px;padding:0 19px}
-.main{background:#fff;color:#0a0a0c}
+.main{background:var(--acc);color:var(--on)}
 .round{width:46px;height:46px;border-radius:50%;display:inline-grid;place-items:center;flex:none;padding:0}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.card{border-radius:26px;background:rgba(255,255,255,.085)}
+.card{border-radius:26px;background:rgba(var(--w),.085)}
 
 .top{display:flex;align-items:center;gap:10px;height:46px;margin-bottom:18px;position:sticky;top:calc(var(--t) + 8px);z-index:3;pointer-events:none}
 .top button{pointer-events:auto}.top .sp{flex:1}
 h1{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1;margin-bottom:16px}
-.search{display:flex;align-items:center;height:48px;border-radius:24px;padding:0 6px 0 15px;gap:9px;background:rgba(255,255,255,.1);margin-bottom:20px}
+.search{display:flex;align-items:center;height:48px;border-radius:24px;padding:0 6px 0 15px;gap:9px;background:rgba(var(--w),.1);margin-bottom:20px}
 .search svg{color:var(--dim);width:20px}
 .search input{flex:1;min-width:0;height:100%}
-::placeholder{color:rgba(255,255,255,.55)}
+::placeholder{color:rgba(var(--w),.55)}
 .search .x{width:38px;height:38px;display:grid;place-items:center;padding:0;flex:none}
 .note{color:var(--dim);margin:4px 2px 0;max-width:34em}
 .err{margin-bottom:16px;padding:14px 18px;border-radius:20px;font-size:15px;background:rgba(255,69,58,.24)}
-.av{border-radius:50%;object-fit:cover;background:rgba(255,255,255,.14);flex:none}
+.av{border-radius:50%;object-fit:cover;background:rgba(var(--w),.14);flex:none}
 
 /* folders */
 #fold{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--r)*-1) 14px calc(var(--l)*-1);padding:0 var(--r) 0 var(--l)}
 #fold::-webkit-scrollbar{display:none}
-#fold button{height:40px;min-width:40px;padding:0 17px;border-radius:20px;background:rgba(255,255,255,.1);font-weight:600;font-size:15px;white-space:nowrap;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-#fold button[aria-pressed=true]{background:#fff;color:#0a0a0c}
+#fold button{height:40px;min-width:40px;padding:0 17px;border-radius:20px;background:rgba(var(--w),.1);font-weight:600;font-size:15px;white-space:nowrap;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#fold button[aria-pressed=true]{background:var(--acc);color:var(--on)}
 #fold svg{width:18px;height:18px}
 /* my channels: every card wears its channel's picture */
 .mine{display:grid;gap:10px}
-.ch{position:relative;isolation:isolate;overflow:hidden;width:100%;height:96px;border-radius:28px;display:flex;align-items:center;gap:15px;padding:0 18px;text-align:left;background:#1b1b1f}
+.ch{position:relative;isolation:isolate;overflow:hidden;width:100%;height:96px;border-radius:28px;display:flex;align-items:center;gap:15px;padding:0 18px;text-align:left;background:#1b1b1f;--w:255,255,255;color:#fff}
 .ch:active{transform:scale(.975)}
 .ch .bk{position:absolute;inset:-30px;z-index:-1;background:center/cover;filter:blur(26px) saturate(1.7) brightness(.58)}
 .ch .av{width:58px;height:58px}
 .ch div{flex:1;min-width:0}
-.ch span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:500;color:rgba(255,255,255,.88)}
+.ch span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:500;color:rgba(var(--w),.88)}
 .ch b{display:block;white-space:nowrap;font:700 27px/1.15 var(--round);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.ch b small{font:500 15px var(--round);letter-spacing:0;color:rgba(255,255,255,.78);margin-left:5px}
+.ch b small{font:500 15px var(--round);letter-spacing:0;color:rgba(var(--w),.78);margin-left:5px}
 .ch .rm{width:32px;height:32px;border-radius:50%;background:#ff453a;display:grid;place-items:center;flex:none}
 .ch .rm svg{width:18px;stroke-width:3}
 
 .row{width:100%;display:flex;align-items:center;gap:14px;padding:10px 2px;text-align:left;min-height:70px;border-radius:18px}
-.row:active{background:rgba(255,255,255,.08)}
+.row:active{background:rgba(var(--w),.08)}
 .row .av{width:50px;height:50px}
 .row div{flex:1;min-width:0}
 .row b,.row span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row b{font-weight:600}.row span{color:var(--dim);font-size:15px}
-.row .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.13)}
+.row .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(var(--w),.13)}
 .row .ic svg{width:19px}
-.row .ic.on{background:#fff;color:#0a0a0c}
+.row .ic.on{background:var(--acc);color:var(--on)}
 
 .hero{text-align:center;padding:4px 0 26px}
 .hero .av{width:128px;height:128px;box-shadow:0 14px 44px rgba(0,0,0,.35)}
 .hero h1{margin:18px 0 0;overflow-wrap:anywhere;font-size:30px}
-.hero p{overflow-wrap:anywhere;color:rgba(255,255,255,.78);margin-top:4px}
+.hero p{overflow-wrap:anywhere;color:rgba(var(--w),.78);margin-top:4px}
 .stats{padding:4px 20px;margin-bottom:18px;background:rgba(0,0,0,.2)}
 .stats div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:15px 0}
-.stats div+div{box-shadow:inset 0 .5px rgba(255,255,255,.18)}
-.stats span{color:rgba(255,255,255,.78)}
+.stats div+div{box-shadow:inset 0 .5px rgba(var(--w),.18)}
+.stats span{color:rgba(var(--w),.78)}
 .stats b{font:600 21px var(--round);font-variant-numeric:tabular-nums}
 .stack{display:grid;gap:12px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.duo button{height:46px;border-radius:23px;background:rgba(255,255,255,.1);font-weight:600}
+.duo button{height:46px;border-radius:23px;background:rgba(var(--w),.1);font-weight:600}
 .vid{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:12px;border-radius:26px;background:rgba(0,0,0,.2);margin-bottom:18px}
-.vid img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:15px;flex:none;background:rgba(255,255,255,.12)}
+.vid img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:15px;flex:none;background:rgba(var(--w),.12)}
 .vid div{flex:1;min-width:0}
-.vid small{display:block;font-size:13px;color:rgba(255,255,255,.75)}
+.vid small{display:block;font-size:13px;color:rgba(var(--w),.75)}
 .vid b{font-weight:600;font-size:15px;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .rk{font:700 22px var(--round);width:30px;text-align:center;flex:none;color:var(--dim)}
-.row:first-child .rk{color:#fff}
+.row:first-child .rk{color:var(--text)}
 .val{font:600 17px var(--round);font-variant-numeric:tabular-nums;flex:none}
 
 /* live screen themes */
@@ -116,18 +116,18 @@ h1{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1;margin-
 @media (prefers-reduced-motion:reduce){#bg i{animation:none!important}}
 #bg i.ph{filter:brightness(.72);inset:10.4%}
 .sw{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
-.sw button{width:50px;height:50px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);background:center/cover}
-.sw button[aria-pressed=true]{outline:3px solid #fff;outline-offset:3px}
+.sw button{width:50px;height:50px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(var(--w),.25);background:center/cover}
+.sw button[aria-pressed=true]{outline:3px solid var(--text);outline-offset:3px}
 .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.chips button{height:58px;border-radius:18px;background:rgba(255,255,255,.1);font-size:24px;font-weight:700}
-.chips button[aria-pressed=true]{background:#fff;color:#0a0a0c}
+.chips button{height:58px;border-radius:18px;background:rgba(var(--w),.1);font-size:24px;font-weight:700}
+.chips button[aria-pressed=true]{background:var(--acc);color:var(--on)}
 .chips.txt button{font-size:15px;font-weight:600;height:48px}
 .icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 6px;margin-top:14px}
 .icons button{font-size:12px;padding:0;min-width:0;color:var(--dim);display:grid;gap:7px;justify-items:center}
 .icons img{width:60px;height:60px;border-radius:14px;display:block}
-.icons button[aria-pressed=true]{color:#fff}.icons button[aria-pressed=true] img{outline:3px solid #fff;outline-offset:3px}
+.icons button[aria-pressed=true]{color:var(--text)}.icons button[aria-pressed=true] img{outline:3px solid var(--text);outline-offset:3px}
 
-.row .th{width:88px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;flex:none;background:rgba(255,255,255,.12)}
+.row .th{width:88px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;flex:none;background:rgba(var(--w),.12)}
 .row b.two-l{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.25}
 .grp{display:flex;gap:10px}
 
@@ -138,7 +138,7 @@ h1{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1;margin-
 #cells .side{padding:0 12px;gap:6px}
 #cells .side .av{width:min(64px,9vh)}#cells .side .av{height:auto;aspect-ratio:1}
 #cells .nm{font-size:16px}
-#cells small{color:rgba(255,255,255,.78);font-size:14px}
+#cells small{color:rgba(var(--w),.78);font-size:14px}
 #cells .vn{position:relative;padding:0 6px}
 @media (orientation:landscape){#cells:not(.n4){grid-auto-flow:column}#cells .side .av{width:min(54px,15vh)}}
 #cells .vn{position:static}#cells .plus{font-size:24px;top:auto;bottom:12%;left:0;right:0;text-align:center}
@@ -148,7 +148,7 @@ h1{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1;margin-
 #desk{overflow:hidden}
 #dCount{position:absolute;inset:0 0 40px;display:grid;place-content:center}
 #dCount .plus{top:9%;right:9%;font-size:40px}
-#dRow{position:absolute;left:var(--l);right:var(--r);bottom:var(--b);display:flex;align-items:center;gap:11px;font-weight:600;font-size:17px;color:rgba(255,255,255,.9)}
+#dRow{position:absolute;left:var(--l);right:var(--r);bottom:var(--b);display:flex;align-items:center;gap:11px;font-weight:600;font-size:17px;color:rgba(var(--w),.9)}
 #dRow .av{width:34px;height:34px}
 #dWho{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4;transition:opacity 3s}
@@ -160,8 +160,8 @@ h1{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1;margin-
 .sl>.who,.sl>#count,.sl>#goal,.sl>#dCount,.sl>#dRow{animation:sl .38s cubic-bezier(.2,.9,.25,1)}
 .sr>.who,.sr>#count,.sr>#goal,.sr>#dCount,.sr>#dRow{animation:sr .38s cubic-bezier(.2,.9,.25,1)}
 @keyframes sl{from{transform:translateX(90px);opacity:0}}@keyframes sr{from{transform:translateX(-90px);opacity:0}}
-#dots{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:7px;font-size:14px;color:rgba(255,255,255,.85)}
-#dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}#dots i.on{background:#fff}
+#dots{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:7px;font-size:14px;color:rgba(var(--w),.85)}
+#dots i{width:7px;height:7px;border-radius:50%;background:rgba(var(--w),.35)}#dots i.on{background:#fff}
 
 /* dragging cards into order */
 .ch .grab{width:40px;height:64px;margin:0 -10px 0 -4px;display:grid;place-items:center;flex:none;touch-action:none;opacity:.85}
@@ -182,7 +182,7 @@ h1{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1;margin-
 .box ol{padding-left:20px;margin:10px 0 16px}.box li{margin:5px 0}
 .field{display:block;width:100%;height:50px;border-radius:18px;background:rgba(0,0,0,.26);padding:0 16px;margin:12px 0}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.26);border-radius:22px;padding:4px;margin-top:14px;position:relative}
-.seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:18px;background:rgba(255,255,255,.27);transition:transform .4s cubic-bezier(.2,1.3,.4,1)}
+.seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:18px;background:rgba(var(--w),.27);transition:transform .4s cubic-bezier(.2,1.3,.4,1)}
 .seg.short::before{transform:translateX(100%)}
 .seg button{position:relative;padding:9px 4px;line-height:1.25;font-weight:600}
 .seg small{display:block;font-weight:400;color:var(--dim);font-size:13px}
@@ -196,16 +196,16 @@ h1{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1;margin-
 #num .d,.num .d{height:1.12em;overflow:hidden;display:block}
 #num .d>i,.num .d>i{display:block;font-style:normal;transition:transform 1s cubic-bezier(.2,.9,.2,1)}
 #num .d>i>em,.num .d>i>em{display:block;height:1.12em;font-style:normal;text-align:center}
-#lab{display:block;color:rgba(255,255,255,.8);font-size:19px;margin-top:4px}
+#lab{display:block;color:rgba(var(--w),.8);font-size:19px;margin-top:4px}
 #goal{width:min(460px,86%);margin-top:20px}
-#goal .bar{height:12px;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.24)}
+#goal .bar{height:12px;border-radius:6px;overflow:hidden;background:rgba(var(--w),.24)}
 #goal .bar i{display:block;height:100%;width:0;border-radius:7px;background:#fff;transition:width 1s cubic-bezier(.2,.9,.2,1)}
-#goal p{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:15px;color:rgba(255,255,255,.8);font-variant-numeric:tabular-nums}
-#gEta{justify-content:center!important;margin-top:4px!important;color:rgba(255,255,255,.7)!important}
+#goal p{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:15px;color:rgba(var(--w),.8);font-variant-numeric:tabular-nums}
+#gEta{justify-content:center!important;margin-top:4px!important;color:rgba(var(--w),.7)!important}
 #vPic{width:min(320px,80%);aspect-ratio:16/9;object-fit:cover;border-radius:24px;box-shadow:0 14px 44px rgba(0,0,0,.4)}
 #vTitle{font-weight:600;font-size:19px;text-align:center;margin-top:18px;max-width:460px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 #video .duo{margin:8px 0 0;width:min(360px,90%)}
-#video .duo div{text-align:center;color:rgba(255,255,255,.8);font-size:15px}
+#video .duo div{text-align:center;color:rgba(var(--w),.8);font-size:15px}
 #video .duo b{display:block;font:700 26px var(--round);color:#fff;font-variant-numeric:tabular-nums}
 #lerr,#vErr{position:absolute;left:var(--l);right:var(--r);bottom:calc(var(--b) + 84px);text-align:center;font-size:15px;color:#ffd0cf}
 .chrome{position:absolute;left:var(--l);right:var(--r);display:flex;justify-content:space-between;align-items:center;transition:opacity .3s,transform .45s cubic-bezier(.2,1.2,.4,1),visibility 0s}
@@ -223,12 +223,24 @@ h1{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1;margin-
 .side .nm{font-weight:600;font-size:19px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vn{padding:4px 10px;max-width:100%}
 #gap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;min-height:50px;width:max-content;max-width:calc(100% - 36px);border-radius:25px;padding:8px 22px;text-align:center;font-weight:600;display:grid;place-content:center;background:rgba(20,20,24,.5)}
-#gap small{display:block;font-weight:400;font-size:13px;color:rgba(255,255,255,.75)}
+#gap small{display:block;font-weight:400;font-size:13px;color:rgba(var(--w),.75)}
 #vs .chrome{z-index:3}
 @media (orientation:landscape){#vs{flex-direction:row}#vA,#vB{padding:0 18px}.side .av{width:58px;height:58px}#gap{top:auto;bottom:var(--b);transform:translateX(-50%)}}
 
 .box .seg{margin-top:0}
 .seg.slim button{padding:7px 4px;font-size:15px}
+
+/* light mode: everything except the live screens */
+.lt{--w:0,0,0;--ink:#f2f2f7;--edge:242,242,247;--text:#0a0a0c;--red:#c9251b;--dim:rgba(40,40,46,.72)}
+.lt .card:not(.stats),.lt .search,.lt .duo button,.lt #fold button:not([aria-pressed=true]){background:#fff}
+.lt .stats{background:rgba(255,255,255,.62)}
+.lt .field,.lt .seg{background:rgba(118,118,128,.14)}.lt .seg::before{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.lt .wrap .glass{background:rgba(0,0,0,.07);box-shadow:none}
+.lt #bg i{filter:blur(60px) saturate(1.5)}.lt #bg::after{background:rgba(242,242,247,.66)}
+.lt .hero p,.lt .stats span{color:rgba(0,0,0,.7)}
+.lt .err{background:rgba(255,69,58,.16)}
+/* a count in two colors: each digit gets its own slice */
+.gr .d em,.gr>[data-k=c]{background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 
 /* goal sheet */
 #sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:calc(var(--t) + 70px) 16px 16px;background:rgba(0,0,0,.35);transition:opacity .25s;overflow:auto}
@@ -237,7 +249,7 @@ h1{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1;margin-
 #sheet h3{font-size:21px}
 #sheet .field{font:600 22px ui-rounded,-apple-system,sans-serif;height:56px}
 .two{display:flex;gap:10px}.two .pill{flex:1;padding:0 12px}
-.spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:s .8s linear infinite;margin:32px auto}
+.spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(var(--w),.25);border-top-color:#fff;animation:s .8s linear infinite;margin:32px auto}
 @keyframes s{to{transform:rotate(1turn)}}
 canvas{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
@@ -321,9 +333,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:no
 <section id="folder" class="screen off"><div class="wrap">
   <div class="top"><button data-s="chevron.left" class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span class="sp"></span><button class="pill small main" id="fSave">Save</button></div>
   <h1 id="fT"></h1>
-  <input class="field" id="fName" type="text" maxlength="24" enterkeyhint="done" placeholder="Folder name" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Folder name" style="margin:0 0 14px;height:54px;background:rgba(255,255,255,.1)">
+  <input class="field" id="fName" type="text" maxlength="24" enterkeyhint="done" placeholder="Folder name" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Folder name" style="margin:0 0 14px;height:54px;background:rgba(var(--w),.08)">
   <div id="fOut"></div>
-  <button class="pill wide glass" id="fDel" style="margin-top:18px;color:#ff8a84">Delete folder</button><p class="note" id="fDelN" style="margin-top:12px">Your channels stay in My Channels.</p>
+  <button class="pill wide glass" id="fDel" style="margin-top:18px;color:var(--red)">Delete folder</button><p class="note" id="fDelN" style="margin-top:12px">Your channels stay in My Channels.</p>
 </div></section>
 
 <section id="vs" class="screen off">
@@ -349,6 +361,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:no
   <div class="card box"><h3>Number style</h3><p>Used everywhere in the app.</p>
     <div class="seg" id="seg" style="margin-top:14px"><button data-v="exact">Exact<small>1.894.000</small></button><button data-v="short">Compact<small>1.89M</small></button></div>
     <p style="margin-top:14px">YouTube only shares subscriber counts rounded to 3 digits, so 1.432.231 arrives as 1.430.000. Total views are not rounded.</p></div>
+  <div class="card box"><h3>Appearance</h3><p>The live screens always stay dark.</p><div class="chips txt" id="mode"></div></div>
+  <div class="card box"><h3>Accent color</h3><p>For buttons and selected things.</p><div class="sw" id="acc"></div></div>
   <div class="card box"><h3>Language</h3><div class="seg slim" id="lgSeg" style="margin-top:14px"><button data-v="en">English</button><button data-v="nl">Nederlands</button></div></div>
   <div class="card box"><h3>YouTube API key</h3><p>Saved only on this device.</p>
     <input class="field" id="key" type="password" placeholder="Paste your key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="YouTube API key">
@@ -379,7 +393,7 @@ for(const k in PH)if(!PH[k])delete PH[k];
 if(!S.mine)S.mine=S.recent||[];
 delete S.recent;
 /* languages: the English text is the key */
-const NL={"Save": "Bewaar", "New folder": "Nieuwe map", "Edit folder": "Map wijzigen", "Folder name": "Naam van de map", "Delete folder": "Verwijder map", "Your channels stay in My Channels.": "Je kanalen blijven in Mijn kanalen staan.", "This folder is empty.": "Deze map is leeg.", "Show in Dynamic Island": "Toon in Dynamic Island", "Stop Dynamic Island": "Stop Dynamic Island", "Updates while SubCount is open, or when you tap refresh there. Otherwise only now and then. iOS removes it after about 8 hours.": "Wordt bijgewerkt terwijl SubCount open is, of als je daar op vernieuwen tikt. Anders maar af en toe. iOS haalt het na ongeveer 8 uur weg.", "Turn on Live Activities for SubCount in the iPhone’s Settings first.": "Zet eerst Live-activiteiten aan voor SubCount in de Instellingen van de iPhone.", "Grape": "Druif", "Forest": "Bos", "Candy": "Snoep", "Snow": "Sneeuw", "Neon": "Neon", "Sunset": "Zonsondergang", "Pixel": "Pixel", "Plus one": "Plus één", "Edit": "Wijzig", "Done": "Klaar", "Settings": "Instellingen", "Add channel": "Kanaal toevoegen", "My Channels": "Mijn kanalen", "Channel name, or any link": "Kanaalnaam of een link", "Clear": "Wis", "Versus": "Versus", "Grid": "Raster", "Back": "Terug", "Add a channel": "Kanaal toevoegen", "Channel name or link": "Kanaalnaam of link", "Subscribers": "Abonnees", "Total views": "Totaal weergaven", "Videos": "Video’s", "View live subscriber count": "Bekijk live abonnees", "Desk clock": "Bureauklok", "Change the look": "Uiterlijk aanpassen", "Set a goal": "Stel een doel in", "Edit goal": "Doel wijzigen", "Share": "Deel", "Views": "Weergaven", "Likes": "Likes", "Comments": "Reacties", "Live screen look": "Uiterlijk van livescherm", "Background": "Achtergrond", "Number color": "Kleur van het getal", "Number font": "Lettertype van het getal", "When the count goes up": "Als het aantal stijgt", "A little jump, with a sound for new subscribers. Silent mode mutes it.": "Een sprongetje, met een geluid bij nieuwe abonnees. In stille modus hoor je niets.", "Off": "Uit", "On": "Aan", "Start": "Start", "Switch between subscribers and views": "Wissel tussen abonnees en weergaven", "All": "Alles", "Number style": "Getalnotatie", "Used everywhere in the app.": "Geldt in de hele app en in de widgets.", "Exact": "Precies", "Compact": "Kort", "YouTube only shares subscriber counts rounded to 3 digits, so 1.432.231 arrives as 1.430.000. Total views are not rounded.": "YouTube geeft abonnees alleen afgerond op 3 cijfers door, dus 1.432.231 wordt 1.430.000. Totaal weergaven is niet afgerond.", "Language": "Taal", "YouTube API key": "YouTube-API-sleutel", "Saved only on this device.": "Alleen op dit apparaat bewaard.", "Paste your key": "Plak je sleutel", "Save key": "Bewaar sleutel", "App icon": "App-symbool", "Home screen widgets": "Widgets op het beginscherm", "Get a free key": "Gratis sleutel krijgen", "Open Google Cloud and create a project": "Open Google Cloud en maak een project", "In the Library, enable YouTube Data API v3": "Zet in Library de YouTube Data API v3 aan", "In Credentials, create an API key": "Maak in Credentials een API-sleutel", "Copy it and paste it above": "Kopieer hem en plak hem hierboven", "Open Google Cloud": "Open Google Cloud", "Goal": "Doel", "Save goal": "Bewaar doel", "Hidden": "Verborgen", "Add your YouTube API key in Settings first.": "Voeg eerst je YouTube-API-sleutel toe in Instellingen.", "Can’t reach YouTube. Check your internet connection.": "YouTube is niet bereikbaar. Controleer je internetverbinding.", "Today’s free YouTube limit is used up. It resets at midnight Pacific time.": "De gratis YouTube-limiet van vandaag is op. Rond 9 uur ’s ochtends begint een nieuwe dag.", "That API key isn’t valid. Copy it again from Google Cloud and paste it in Settings.": "Die API-sleutel klopt niet. Kopieer hem opnieuw uit Google Cloud en plak hem in Instellingen.", "YouTube Data API v3 isn’t enabled for this key yet. Enable it in Google Cloud, then wait a few minutes.": "YouTube Data API v3 staat nog niet aan voor deze sleutel. Zet hem aan in Google Cloud en wacht een paar minuten.", "This key’s restrictions block the app. In Google Cloud set application restrictions to None and allow YouTube Data API v3.": "De beperkingen van deze sleutel blokkeren de app. Zet in Google Cloud Application restrictions op None en sta YouTube Data API v3 toe.", "YouTube returned an error (": "YouTube gaf een fout (", "). Try again.": "). Probeer het opnieuw.", "Channels you add show up here with their subscriber count.": "Kanalen die je toevoegt, staan hier met hun aantal abonnees.", "Add your free YouTube API key, then add your first channel.": "Voeg je gratis YouTube-API-sleutel toe en daarna je eerste kanaal.", "Add API key": "API-sleutel toevoegen", "Remove ": "Verwijder ", "Add ": "Voeg toe: ", "No channel found. Check the spelling, or paste the channel’s link.": "Niets gevonden. Controleer de spelling of plak de link.", "Subscriber count hidden": "Aantal abonnees verborgen", " subscribers": " abonnees", "Type a name, or paste a youtube.com link.": "Typ een naam of plak een link van youtube.com.", "Something went wrong. Try again.": "Er ging iets mis. Probeer het opnieuw.", "In My Channels": "In Mijn kanalen", "Add to My Channels": "Voeg toe aan Mijn kanalen", "Connected. Hold a widget and tap Edit Widget to choose its channel.": "Verbonden. Houd een widget vast en tik op Wijzig widget om een kanaal te kiezen.", "Not connected. The app you installed SubCount with blocks widgets from reading your channels.": "Niet verbonden. Het programma waarmee je SubCount hebt geïnstalleerd, blokkeert het lezen van je kanalen.", "This channel is no longer available.": "Dit kanaal is niet meer beschikbaar.", "Update failed. Trying again.": "Bijwerken mislukt. Nieuwe poging volgt.", "Subscribers, rounded by YouTube": "Abonnees, afgerond door YouTube", "Goal reached!": "Doel gehaald!", " to go": " te gaan", "Goal ": "Doel ", "Add this channel to My Channels to get a goal date": "Voeg dit kanaal toe aan Mijn kanalen voor een doeldatum", "A goal date appears after 3 days of data": "Na 3 dagen verschijnt hier een doeldatum", "Not enough growth yet for a goal date": "Nog niet genoeg groei voor een doeldatum", "More than 10 years away at this pace": "In dit tempo duurt het meer dan 10 jaar", "Around ": "Rond ", " at this pace": " in dit tempo", "This video is no longer available.": "Deze video is niet meer beschikbaar.", "Pick two channels": "Kies twee kanalen", "Pick your channels": "Kies je kanalen", "Choose 2, 3 or 4.": "Kies er 2, 3 of 4.", "One channel hides its count": "Eén kanaal verbergt het aantal", "About ": "Ongeveer ", " apart": " verschil", "Tied on ": "Gelijk in ", " is ahead": " ligt voor", "Today": "Vandaag", "Subscriber goal": "Doel voor abonnees", "View goal": "Doel voor weergaven", "Remove": "Verwijder", "Cancel": "Annuleer", "Key removed.": "Sleutel verwijderd.", "Checking key…": "Sleutel controleren…", "Key works and is saved.": "De sleutel werkt en is bewaard.", "Saved, but not checked. ": "Bewaard, maar niet gecontroleerd. ", "subs": "abo’s", "subscribers": "abonnees", "views": "weergaven", "Red": "Rood", "Midnight": "Middernacht", "Ocean": "Oceaan", "Gold": "Goud", "Black": "Zwart", "White": "Wit", "Yellow": "Geel", "Mint": "Mint", "Pink": "Roze", "Sky": "Lucht", "Rounded": "Rond", "Standard": "Standaard", "Serif": "Klassiek", "Typewriter": "Typemachine", "Narrow": "Smal", "Chalk": "Krijt", "Total": "Totaal", "Change": "Verschil", "Background color": "Achtergrondkleur", "Own photo": "Eigen foto", "Replaces the profile picture behind the count.": "Vervangt de profielfoto achter het aantal.", "Choose photo": "Kies foto", "Only for this channel:": "Alleen voor dit kanaal:", "Profile picture only": "Alleen profielfoto", "Orange": "Oranje", "Green": "Groen", "Blue": "Blauw", "Purple": "Paars", "For all channels": "Voor alle kanalen", "Moving background": "Bewegende achtergrond", "The blurred picture slowly drifts. Own photos stay still.": "De vervaagde foto beweegt langzaam. Eigen foto’s staan stil.", "When you reach a goal": "Als je een doel haalt", "Night dimming": "’s Nachts dimmen", "The clock screen gets darker between 21:00 and 7:00.": "Het klokscherm wordt donkerder tussen 21:00 en 7:00.", "Chime": "Belletje", "Pop": "Plop", "Coin": "Muntje", "Drum": "Trommel", "Horn": "Toeter", "No sound": "Geen geluid", "Confetti": "Confetti", "Fireworks": "Vuurwerk", "Hearts": "Hartjes"};
+const NL={"Appearance": "Weergave", "The live screens always stay dark.": "De liveschermen blijven altijd donker.", "Dark": "Donker", "Light": "Licht", "Automatic": "Automatisch", "Accent color": "Accentkleur", "For buttons and selected things.": "Voor knoppen en gekozen dingen.", "Fire": "Vuur", "Lime": "Limoen", "Save": "Bewaar", "New folder": "Nieuwe map", "Edit folder": "Map wijzigen", "Folder name": "Naam van de map", "Delete folder": "Verwijder map", "Your channels stay in My Channels.": "Je kanalen blijven in Mijn kanalen staan.", "This folder is empty.": "Deze map is leeg.", "Show in Dynamic Island": "Toon in Dynamic Island", "Stop Dynamic Island": "Stop Dynamic Island", "Updates while SubCount is open, or when you tap refresh there. Otherwise only now and then. iOS removes it after about 8 hours.": "Wordt bijgewerkt terwijl SubCount open is, of als je daar op vernieuwen tikt. Anders maar af en toe. iOS haalt het na ongeveer 8 uur weg.", "Turn on Live Activities for SubCount in the iPhone’s Settings first.": "Zet eerst Live-activiteiten aan voor SubCount in de Instellingen van de iPhone.", "Grape": "Druif", "Forest": "Bos", "Candy": "Snoep", "Snow": "Sneeuw", "Neon": "Neon", "Sunset": "Zonsondergang", "Pixel": "Pixel", "Plus one": "Plus één", "Edit": "Wijzig", "Done": "Klaar", "Settings": "Instellingen", "Add channel": "Kanaal toevoegen", "My Channels": "Mijn kanalen", "Channel name, or any link": "Kanaalnaam of een link", "Clear": "Wis", "Versus": "Versus", "Grid": "Raster", "Back": "Terug", "Add a channel": "Kanaal toevoegen", "Channel name or link": "Kanaalnaam of link", "Subscribers": "Abonnees", "Total views": "Totaal weergaven", "Videos": "Video’s", "View live subscriber count": "Bekijk live abonnees", "Desk clock": "Bureauklok", "Change the look": "Uiterlijk aanpassen", "Set a goal": "Stel een doel in", "Edit goal": "Doel wijzigen", "Share": "Deel", "Views": "Weergaven", "Likes": "Likes", "Comments": "Reacties", "Live screen look": "Uiterlijk van livescherm", "Background": "Achtergrond", "Number color": "Kleur van het getal", "Number font": "Lettertype van het getal", "When the count goes up": "Als het aantal stijgt", "A little jump, with a sound for new subscribers. Silent mode mutes it.": "Een sprongetje, met een geluid bij nieuwe abonnees. In stille modus hoor je niets.", "Off": "Uit", "On": "Aan", "Start": "Start", "Switch between subscribers and views": "Wissel tussen abonnees en weergaven", "All": "Alles", "Number style": "Getalnotatie", "Used everywhere in the app.": "Geldt in de hele app en in de widgets.", "Exact": "Precies", "Compact": "Kort", "YouTube only shares subscriber counts rounded to 3 digits, so 1.432.231 arrives as 1.430.000. Total views are not rounded.": "YouTube geeft abonnees alleen afgerond op 3 cijfers door, dus 1.432.231 wordt 1.430.000. Totaal weergaven is niet afgerond.", "Language": "Taal", "YouTube API key": "YouTube-API-sleutel", "Saved only on this device.": "Alleen op dit apparaat bewaard.", "Paste your key": "Plak je sleutel", "Save key": "Bewaar sleutel", "App icon": "App-symbool", "Home screen widgets": "Widgets op het beginscherm", "Get a free key": "Gratis sleutel krijgen", "Open Google Cloud and create a project": "Open Google Cloud en maak een project", "In the Library, enable YouTube Data API v3": "Zet in Library de YouTube Data API v3 aan", "In Credentials, create an API key": "Maak in Credentials een API-sleutel", "Copy it and paste it above": "Kopieer hem en plak hem hierboven", "Open Google Cloud": "Open Google Cloud", "Goal": "Doel", "Save goal": "Bewaar doel", "Hidden": "Verborgen", "Add your YouTube API key in Settings first.": "Voeg eerst je YouTube-API-sleutel toe in Instellingen.", "Can’t reach YouTube. Check your internet connection.": "YouTube is niet bereikbaar. Controleer je internetverbinding.", "Today’s free YouTube limit is used up. It resets at midnight Pacific time.": "De gratis YouTube-limiet van vandaag is op. Rond 9 uur ’s ochtends begint een nieuwe dag.", "That API key isn’t valid. Copy it again from Google Cloud and paste it in Settings.": "Die API-sleutel klopt niet. Kopieer hem opnieuw uit Google Cloud en plak hem in Instellingen.", "YouTube Data API v3 isn’t enabled for this key yet. Enable it in Google Cloud, then wait a few minutes.": "YouTube Data API v3 staat nog niet aan voor deze sleutel. Zet hem aan in Google Cloud en wacht een paar minuten.", "This key’s restrictions block the app. In Google Cloud set application restrictions to None and allow YouTube Data API v3.": "De beperkingen van deze sleutel blokkeren de app. Zet in Google Cloud Application restrictions op None en sta YouTube Data API v3 toe.", "YouTube returned an error (": "YouTube gaf een fout (", "). Try again.": "). Probeer het opnieuw.", "Channels you add show up here with their subscriber count.": "Kanalen die je toevoegt, staan hier met hun aantal abonnees.", "Add your free YouTube API key, then add your first channel.": "Voeg je gratis YouTube-API-sleutel toe en daarna je eerste kanaal.", "Add API key": "API-sleutel toevoegen", "Remove ": "Verwijder ", "Add ": "Voeg toe: ", "No channel found. Check the spelling, or paste the channel’s link.": "Niets gevonden. Controleer de spelling of plak de link.", "Subscriber count hidden": "Aantal abonnees verborgen", " subscribers": " abonnees", "Type a name, or paste a youtube.com link.": "Typ een naam of plak een link van youtube.com.", "Something went wrong. Try again.": "Er ging iets mis. Probeer het opnieuw.", "In My Channels": "In Mijn kanalen", "Add to My Channels": "Voeg toe aan Mijn kanalen", "Connected. Hold a widget and tap Edit Widget to choose its channel.": "Verbonden. Houd een widget vast en tik op Wijzig widget om een kanaal te kiezen.", "Not connected. The app you installed SubCount with blocks widgets from reading your channels.": "Niet verbonden. Het programma waarmee je SubCount hebt geïnstalleerd, blokkeert het lezen van je kanalen.", "This channel is no longer available.": "Dit kanaal is niet meer beschikbaar.", "Update failed. Trying again.": "Bijwerken mislukt. Nieuwe poging volgt.", "Subscribers, rounded by YouTube": "Abonnees, afgerond door YouTube", "Goal reached!": "Doel gehaald!", " to go": " te gaan", "Goal ": "Doel ", "Add this channel to My Channels to get a goal date": "Voeg dit kanaal toe aan Mijn kanalen voor een doeldatum", "A goal date appears after 3 days of data": "Na 3 dagen verschijnt hier een doeldatum", "Not enough growth yet for a goal date": "Nog niet genoeg groei voor een doeldatum", "More than 10 years away at this pace": "In dit tempo duurt het meer dan 10 jaar", "Around ": "Rond ", " at this pace": " in dit tempo", "This video is no longer available.": "Deze video is niet meer beschikbaar.", "Pick two channels": "Kies twee kanalen", "Pick your channels": "Kies je kanalen", "Choose 2, 3 or 4.": "Kies er 2, 3 of 4.", "One channel hides its count": "Eén kanaal verbergt het aantal", "About ": "Ongeveer ", " apart": " verschil", "Tied on ": "Gelijk in ", " is ahead": " ligt voor", "Today": "Vandaag", "Subscriber goal": "Doel voor abonnees", "View goal": "Doel voor weergaven", "Remove": "Verwijder", "Cancel": "Annuleer", "Key removed.": "Sleutel verwijderd.", "Checking key…": "Sleutel controleren…", "Key works and is saved.": "De sleutel werkt en is bewaard.", "Saved, but not checked. ": "Bewaard, maar niet gecontroleerd. ", "subs": "abo’s", "subscribers": "abonnees", "views": "weergaven", "Red": "Rood", "Midnight": "Middernacht", "Ocean": "Oceaan", "Gold": "Goud", "Black": "Zwart", "White": "Wit", "Yellow": "Geel", "Mint": "Mint", "Pink": "Roze", "Sky": "Lucht", "Rounded": "Rond", "Standard": "Standaard", "Serif": "Klassiek", "Typewriter": "Typemachine", "Narrow": "Smal", "Chalk": "Krijt", "Total": "Totaal", "Change": "Verschil", "Background color": "Achtergrondkleur", "Own photo": "Eigen foto", "Replaces the profile picture behind the count.": "Vervangt de profielfoto achter het aantal.", "Choose photo": "Kies foto", "Only for this channel:": "Alleen voor dit kanaal:", "Profile picture only": "Alleen profielfoto", "Orange": "Oranje", "Green": "Groen", "Blue": "Blauw", "Purple": "Paars", "For all channels": "Voor alle kanalen", "Moving background": "Bewegende achtergrond", "The blurred picture slowly drifts. Own photos stay still.": "De vervaagde foto beweegt langzaam. Eigen foto’s staan stil.", "When you reach a goal": "Als je een doel haalt", "Night dimming": "’s Nachts dimmen", "The clock screen gets darker between 21:00 and 7:00.": "Het klokscherm wordt donkerder tussen 21:00 en 7:00.", "Chime": "Belletje", "Pop": "Plop", "Coin": "Muntje", "Drum": "Trommel", "Horn": "Toeter", "No sound": "Geen geluid", "Confetti": "Confetti", "Fireworks": "Vuurwerk", "Hearts": "Hartjes"};
 const T=x=>S.lang==='nl'&&NL[x]||x;
 const STATIC=[];
 {const all=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())all.push(n);
@@ -454,7 +468,16 @@ async function lookup(raw){
 
 /* navigation */
 let stack=['home'],cur=null,homeT=0;
-function show(){const top=stack[stack.length-1];
+/* light or dark, and the accent color */
+const MODES={dark:'Dark',light:'Light',auto:'Automatic'},sun=matchMedia('(prefers-color-scheme:light)');
+const ACC={'':'Standard','#e5352b':'Red','#f08a1d':'Orange','#ffd60a':'Yellow','#2fa84f':'Green','#0a7aff':'Blue','#8a4fe8':'Purple','#e84393':'Pink'};
+let ltNow=null;
+function paintMode(){const m=S.theme.mode||'dark',lt=(m==='light'||m==='auto'&&sun.matches)&&!['live','vs','video','grid','desk','theme'].includes(stack[stack.length-1]);
+  const h=document.documentElement,a=S.theme.acc||'';h.classList.toggle('lt',lt);
+  h.style.setProperty('--acc',a||(lt?'#0a0a0c':'#fff'));h.style.setProperty('--on',a?(['#ffd60a','#f08a1d'].includes(a)?'#0a0a0c':'#fff'):lt?'#fff':'#0a0a0c');
+  if(lt!==ltNow){ltNow=lt;native('light',lt?'1':'0')}if(NG)glass()}
+sun.addEventListener('change',()=>paintMode());
+function show(){const top=stack[stack.length-1];paintMode();
   for(const s of ['home','add','chan','live','settings','pick','vs','video','theme','grid','desk','folder'])$(s).classList.toggle('off',s!==top);
   native('awake',['live','vs','video','grid','desk'].includes(top)?'1':'0');native('land',top==='desk'?'1':'0');
   gridPoll.stop();stopDesk();stopLive();stopVs();stopVid();
@@ -566,7 +589,7 @@ function searcher(p,adding,changed){
     if(me!==seq)return;busy=false;list=adding&&r?r.filter(c=>!c.vid):r;draw()};
   q.oninput=()=>{$(p+'X').hidden=!q.value;if(!q.value)reset()};
   $(p+'X').onclick=()=>{reset();q.focus()};
-  return{draw,reset,active:()=>busy||!!list}}
+  return{draw,reset,active:()=>busy||!!list,async find(v){q.value=v;await $(p+'Form').onsubmit({preventDefault(){}});return list}}}
 const H=searcher('h',false,()=>home()),A=searcher('a',true);
 function openSet(){native('tap');fillSet();go('settings')}
 function openAdd(){native('tap');A.reset();go('add');if(!NG)$('aQ').focus()}
@@ -645,7 +668,7 @@ function roll(t,el){if(!el){el=$('num');size(t)}
     const s=document.createElement('span');s.setAttribute('aria-hidden','true');s.dataset.k=dg?'d':'c';
     if(dg){s.className='d';s.innerHTML='<i>'+[0,1,2,3,4,5,6,7,8,9].map(x=>'<em>'+x+'</em>').join('')+'</i>'}else s.textContent=ch;
     return s});
-  el.replaceChildren(...cols);void el.offsetWidth;
+  el.replaceChildren(...cols);shade(el,t,cols);void el.offsetWidth;
   cols.forEach((c,i)=>{if(c.dataset.k==='d')c.firstChild.style.transform='translateY(-'+t[i]*10+'%)'})}
 addEventListener('resize',()=>{if(cur&&stack[stack.length-1]==='live')size(fmt(value()))});
 $('live').onclick=()=>clean(!$('live').classList.contains('clean'));
@@ -677,16 +700,22 @@ document.addEventListener('visibilitychange',()=>{if(stack[stack.length-1]!=='vi
 /* look of the live screen */
 const FONTS={round:['ui-rounded,-apple-system,system-ui,sans-serif','Rounded'],sans:['-apple-system,system-ui,sans-serif','Standard'],serif:['ui-serif,Georgia,serif','Serif'],mono:['ui-monospace,Menlo,monospace','Typewriter'],slim:['"Avenir Next Condensed","Arial Narrow",sans-serif','Narrow'],chalk:['"Chalkboard SE","Comic Sans MS",cursive','Chalk']};
 const TINTS={'':'Profile picture only','#000000':'Black','#d92638':'Red','#e8741e':'Orange','#1f8f4e':'Green','#1767c9':'Blue','#6b35c9':'Purple','#d63c8c':'Pink'};
+const GRADS={'#ffd60a>#ff3d7f':'Sunset','#7df9c4>#2f9bff':'Ocean','#ff9ecb>#a45bff':'Candy','#ffc23d>#ff3b30':'Fire','#22e0ff>#ff3d9a':'Neon','#d4ff5a>#1fc77a':'Lime'};
 const COLS={'#ffffff':'White','#ffd60a':'Yellow','#7df9c4':'Mint','#ff9ecb':'Pink','#7fd4ff':'Sky'};
 var FONT='round';
 function look(id){return{tint:'',col:S.theme.col,font:S.theme.font,...S.looks[id]}}
-function dress(e,l){e.style.setProperty('--nf',(FONTS[l.font]||FONTS.round)[0]);e.style.setProperty('--nc',l.col)}
+function dress(e,l){e.style.setProperty('--nf',(FONTS[l.font]||FONTS.round)[0]);const[a,b]=l.col.split('>');e.style.setProperty('--nc',a);e.style.setProperty('--ga',b?a:'none');e.style.setProperty('--gb',b||'none')}
+const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+/* colors every digit for its place in the count */
+function shade(e,t,cols){const c=getComputedStyle(e),a=c.getPropertyValue('--ga').trim(),b=c.getPropertyValue('--gb').trim(),on=a[0]==='#';e.classList.toggle('gr',on);if(!on)return;
+  const x=hex(a),y=hex(b),all=width(t),at=p=>'rgb('+x.map((v,i)=>Math.round(v+(y[i]-v)*p))+')';let w=0;
+  cols.forEach((s,i)=>{s.style.setProperty('--g1',at(w/all));w+=width(t[i]);s.style.setProperty('--g2',at(Math.min(1,w/all)))})}
 function useLook(id){const l=id?look(id):{font:'round',col:'#ffffff'};FONT=l.font;dress(document.documentElement,l)}
 function drawTheme(){const l=look(cur.id);useLook(cur.id);$('tWho').textContent=T('Only for this channel:')+' '+cur.name;
   backdrop(PH[cur.id]||cur.pic,!!PH[cur.id],l.tint);$('phDel').hidden=!PH[cur.id];
   const make=(box,list,key,on)=>$(box).replaceChildren(...Object.keys(list).map(k=>{const b=el('button');b.setAttribute('aria-pressed',l[key]===k);on(b,k);b.onclick=()=>{native('tap');S.looks[cur.id]={...S.looks[cur.id],[key]:k};save();drawTheme()};return b}));
   make('tTint',TINTS,'tint',(b,k)=>{b.setAttribute('aria-label',T(TINTS[k]));if(k)b.style.backgroundColor=k;else b.style.backgroundImage='url('+JSON.stringify(cur.pic)+')'});
-  make('tCol',COLS,'col',(b,k)=>{b.setAttribute('aria-label',T(COLS[k]));b.style.backgroundColor=k});
+  make('tCol',{...COLS,...GRADS},'col',(b,k)=>{b.setAttribute('aria-label',T(COLS[k]||GRADS[k]));b.style.background=GRADS[k]?'linear-gradient(90deg,'+k.replace('>',',')+')':k});
   make('tFont',FONTS,'font',(b,k)=>{b.setAttribute('aria-label',T(FONTS[k][1]));b.textContent='123';b.style.fontFamily=FONTS[k][0]});
   drawCommon()}
 function setPhoto(id,data){if(data)PH[id]=data;else delete PH[id];native('photo',JSON.stringify({id,data:data||''}));drawTheme()}
@@ -804,7 +833,10 @@ const ICONS={"":["Red","data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
 function fillIcons(){$('icons').replaceChildren(...Object.entries(ICONS).map(([k,v])=>{const b=el('button'),i=new Image();i.alt='';i.src=v[1];b.append(i,T(v[0]));b.setAttribute('aria-pressed',(S.icon||'')===k);
   b.onclick=()=>{native('tap');S.icon=k;save();native('icon',k);fillIcons()};return b}))}
 $('lgSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;native('tap');S.lang=b.dataset.v;save();applyLang();fillSet()};
-function fillSet(){$('lgSeg').classList.toggle('short',S.lang==='nl');fillIcons();$('key').value=S.key;$('keyMsg').hidden=true;fillHow();$('seg').classList.toggle('short',S.fmt==='short')}
+function fillLook(){
+  $('mode').replaceChildren(...Object.keys(MODES).map(k=>{const b=el('button','',T(MODES[k]));b.setAttribute('aria-pressed',(S.theme.mode||'dark')===k);b.onclick=()=>{native('tap');S.theme.mode=k;save();native('mode',k);paintMode();fillLook()};return b}));
+  $('acc').replaceChildren(...Object.keys(ACC).map(k=>{const b=el('button');b.setAttribute('aria-label',T(ACC[k]));b.setAttribute('aria-pressed',(S.theme.acc||'')===k);b.style.background=k||'linear-gradient(135deg,#fff 50%,#0a0a0c 50%)';b.onclick=()=>{native('tap');S.theme.acc=k;save();paintMode();fillLook()};return b}))}
+function fillSet(){fillLook();$('lgSeg').classList.toggle('short',S.lang==='nl');fillIcons();$('key').value=S.key;$('keyMsg').hidden=true;fillHow();$('seg').classList.toggle('short',S.fmt==='short')}
 $('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;native('tap');S.fmt=b.dataset.v;save();fillSeg()};
 function fillHow(){$('how').hidden=!!S.key}
 function fillSeg(){$('seg').classList.toggle('short',S.fmt==='short')}
@@ -820,11 +852,14 @@ window.openVersus=(a,b)=>whenSeen(()=>{if(!isMine(a)||!isMine(b)||a===b)return;c
 window.openGrid=ids=>whenSeen(()=>{ids=ids.filter(isMine);if(ids.length<2)return;closeSheet();pickMax=4;pair=ids;stack=['home','pick'];drawPick();$('startVs').click()});
 window.openFromWidget=id=>whenSeen(()=>{const c=S.mine.find(x=>x.id===id)||S.mine[0];if(!c)return;closeSheet();cur=c;stack=['home','chan'];fillChan();$('goLive').click()});
 
+/* a link shared from the YouTube app. A channel opens at once, a video shows both choices */
+window.openShared=v=>whenSeen(async()=>{closeSheet();stack=['home'];show();const l=await H.find(v);if(stack.length===1&&l&&l.length===1&&!l[0].vid)openChan(l[0])});
+
 try{if(window.__log)mergeLog(JSON.parse(window.__log))}catch(e){}
 /* tells the app which buttons to put in Apple's own bars. Only names are sent, never positions, so scrolling can't move them */
 let gLast='',gWait=0;const gEls=[];
 window.gtap=i=>gEls[i]&&gEls[i].click();
-function glass(){gWait=0;const o={l:[],r:[],b:[],side:innerHeight<=480};
+function glass(){gWait=0;const o={l:[],r:[],b:[],side:innerHeight<=480,lt:document.documentElement.classList.contains('lt'),acc:S.theme.acc||'',ink:document.documentElement.style.getPropertyValue('--on')};
   if($('sheet').classList.contains('off'))for(const b of $(stack[stack.length-1]).querySelectorAll('.top button,.chrome button')){
     if(b.closest('.clean')||b.closest('[hidden]'))continue;
     let i=gEls.indexOf(b);if(i<0)i=gEls.push(b)-1;
