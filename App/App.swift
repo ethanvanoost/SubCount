@@ -51,6 +51,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let web = WebController()
         w.rootViewController = web
         #if DEBUG
+        if CommandLine.arguments.contains("-tv") || CommandLine.arguments.contains("-card") { w.rootViewController = TestScreen(web) }
         if CommandLine.arguments.contains("-widgets") { w.rootViewController = UIHostingController(rootView: WidgetGallery()) }
         #endif
         w.makeKeyAndVisible()
@@ -331,6 +332,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         let sign = "\(s.key)|\(s.fmt)|\(s.mine)|\(s.lang ?? "en")|\(looks)"
         guard sign != shown else { return }
         shown = sign
+        TVModel.shared.reload()
         setQuick(s)
         // Siri learns the channel names from this.
         SiriShortcuts.updateAppShortcutParameters()
@@ -345,7 +347,10 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         case "save":
             UserDefaults.standard.set(v, forKey: "state")
             share(v)
-            if let s = AppState.parse(Data(v.utf8)) { Task { await Island.update(s.mine, s) } }
+            if let s = AppState.parse(Data(v.utf8)) {
+                TVModel.shared.update(s)
+                Task { await Island.update(s.mine, s) }
+            }
         case "hist": UserDefaults.standard.set(v, forKey: "hist")
         case "awake": UIApplication.shared.isIdleTimerDisabled = v == "1"
         case "clean":
@@ -363,6 +368,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         case "photo": savePhoto(v)
         case "land": turn(v == "1")
         case "share": Task { await shareCard(v) }
+        case "tv": TVModel.shared.show(v)
         case "tap": UIImpactFeedbackGenerator(style: .light).impactOccurred()
         case "win": UINotificationFeedbackGenerator().notificationOccurred(.success)
         case "open":
@@ -417,6 +423,23 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
 }
 
 #if DEBUG
+/// The TV picture and the milestone card, for build screenshots.
+private func TestScreen(_ web: UIViewController) -> UIViewController {
+    let raw = UserDefaults.standard.string(forKey: "state") ?? ""
+    guard let c = AppState.parse(Data(raw.utf8))?.mine.first else { return web }
+    if CommandLine.arguments.contains("-tv") {
+        struct Out: Encodable { let c: Channel; let m = "subs"; let f = "exact"; let both = true; let goal = 1_500_000.0 }
+        TVModel.shared.connected = true
+        TVModel.shared.show(String(data: (try? JSONEncoder().encode(Out(c: c))) ?? Data(), encoding: .utf8) ?? "")
+        return UIHostingController(rootView: TVView().frame(width: 390, height: 219))
+    }
+    let v = UIViewController(), i = UIImageView(frame: CGRect(x: 15, y: 150, width: 360, height: 450))
+    v.view.backgroundColor = .darkGray
+    v.view.addSubview(i)
+    Task { i.image = await ShareCard.image(ShareAsk(c: c, m: "subs", f: "exact", g: 1_000_000)) }
+    return v
+}
+
 /// Shows both widget layouts at their real sizes, for build screenshots.
 struct WidgetGallery: View {
     private func model(_ name: String, _ subs: Double, _ views: Double, _ fmt: String, _ a: UIColor, _ b: UIColor) -> CountModel {
