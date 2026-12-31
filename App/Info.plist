@@ -111,8 +111,21 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>INAlternativeAppNames</key>
+	<array>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>Sub Count</string>
+			<key>INAlternativeAppNamePronunciationHint</key>
+			<string>sub count</string>
+		</dict>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Lets you take a photo to use as a background.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Only used if you record a video while picking a background.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Lets you save a share card to your photos.</string>
 	<key>UIApplicationSceneManifest</key>

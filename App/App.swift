@@ -1,5 +1,6 @@
 import UIKit
 import WebKit
+import AppIntents
 import WidgetKit
 import SwiftUI
 import AVFoundation
@@ -8,6 +9,7 @@ import BackgroundTasks
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ app: UIApplication, didFinishLaunchingWithOptions o: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        SiriShortcuts.updateAppShortcutParameters()
         BGTaskScheduler.shared.register(forTaskWithIdentifier: Background.id, using: nil) { task in
             Background.schedule()
             let work = Task {
@@ -66,6 +68,29 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 }
 
+/// Background pictures people choose, one file per channel.
+enum Photos {
+    private static let folder: URL? = {
+        guard let u = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?.appendingPathComponent("photos") else { return nil }
+        try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true)
+        return u
+    }()
+
+    static func valid(_ id: String) -> Bool { id.range(of: "^UC[A-Za-z0-9_-]{22}$", options: .regularExpression) != nil }
+
+    static func save(_ id: String, _ picture: String) {
+        guard let f = folder?.appendingPathComponent(id) else { return }
+        if picture.isEmpty { try? FileManager.default.removeItem(at: f) } else { try? Data(picture.utf8).write(to: f, options: .atomic) }
+    }
+
+    static func all() -> [(String, String)] {
+        guard let folder, let names = try? FileManager.default.contentsOfDirectory(atPath: folder.path) else { return [] }
+        return names.filter(valid).compactMap { n in
+            (try? String(contentsOf: folder.appendingPathComponent(n), encoding: .utf8)).map { (n, $0) }
+        }
+    }
+}
+
 final class WebController: UIViewController, WKScriptMessageHandler, WKNavigationDelegate {
     private var web: WKWebView!
     private var clean = false
@@ -94,6 +119,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         if GlassButtons.available {
             c.userContentController.addUserScript(WKUserScript(source: "window.__glass=true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         }
+        for (id, picture) in Photos.all() { c.userContentController.addUserScript(photoScript(id, picture)) }
         c.userContentController.add(self, name: "app")
         web = WKWebView(frame: view.bounds, configuration: c)
         web.autoresizingMask = [.flexibleWidth, .flexibleHeight]
@@ -190,6 +216,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         case "glass": glass?.show(v)
         case "ding": playDing()
         case "icon": UIApplication.shared.setAlternateIconName(["Midnight", "Ocean", "Gold"].contains(v) ? v : nil)
+        case "photo": savePhoto(v)
         case "land": turn(v == "1")
         case "share": Task { await shareCard(v) }
         case "tap": UIImpactFeedbackGenerator(style: .light).impactOccurred()
@@ -208,6 +235,18 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         }
         ding?.currentTime = 0
         ding?.play()
+    }
+
+    private func photoScript(_ id: String, _ picture: String) -> WKUserScript {
+        WKUserScript(source: "(window.__photos=window.__photos||{})['\(id)']=\(quoted(picture) ?? "''");", injectionTime: .atDocumentStart, forMainFrameOnly: true)
+    }
+
+    private func savePhoto(_ json: String) {
+        struct Ask: Decodable { let id: String; let data: String }
+        guard let a = try? JSONDecoder().decode(Ask.self, from: Data(json.utf8)), Photos.valid(a.id) else { return }
+        Photos.save(a.id, a.data)
+        // The page may have to reload later, and then needs the current picture.
+        web.configuration.userContentController.addUserScript(photoScript(a.id, a.data))
     }
 
     /// The desk clock lies on its side, even when the iPhone's rotation is locked.

@@ -32,7 +32,9 @@ struct SiriShortcuts: AppShortcutsProvider {
         AppShortcut(intent: SubscriberCount(),
                     phrases: ["How many subscribers do I have in \(.applicationName)",
                               "How many subs do I have in \(.applicationName)",
-                              "Check my subscribers in \(.applicationName)"],
+                              "Check my subscribers in \(.applicationName)",
+                              "\(.applicationName) subscribers",
+                              "Ask \(.applicationName) how many subscribers I have"],
                     shortTitle: "Subscribers",
                     systemImageName: "person.2.fill")
     }

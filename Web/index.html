@@ -22,7 +22,7 @@ button{cursor:pointer}
 #bg{position:fixed;inset:-14%;z-index:0;background:var(--ink)}
 #bg i{position:absolute;inset:0;background:center/cover;filter:blur(60px) saturate(1.7) brightness(.6);opacity:0;transition:opacity .7s}
 #bg i.on{opacity:1}
-#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.08),rgba(0,0,0,.34))}
+#bg::after{content:"";z-index:1;position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.08),rgba(0,0,0,.34))}
 
 .screen{position:fixed;inset:0;z-index:1;overflow-y:auto;-webkit-overflow-scrolling:touch;transition:opacity .28s,transform .38s cubic-bezier(.2,.9,.25,1)}
 .screen.off{opacity:0;pointer-events:none;transform:scale(.965);visibility:hidden;transition:opacity .2s,transform .3s,visibility 0s .3s}
@@ -97,11 +97,8 @@ h1{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1;margin-
 .val{font:600 17px var(--round);font-variant-numeric:tabular-nums;flex:none}
 
 /* live screen themes */
-#bg.black,#bg.black::after{background:#000}
-#bg.sunset{background:linear-gradient(170deg,#ff8a3d,#d8315b 48%,#3c1a5b)}
-#bg.ocean{background:linear-gradient(170deg,#0fa3b1,#14589c 50%,#0b1f4b)}
-#bg.forest{background:linear-gradient(170deg,#7bb342,#1f7a4d 48%,#0b2f2a)}
-#bg:is(.black,.sunset,.ocean,.forest) i{opacity:0!important}
+#bg b{position:absolute;inset:0;opacity:.6;transition:background-color .4s}
+#bg i.ph{filter:brightness(.72);inset:10.4%}
 .sw{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
 .sw button{width:50px;height:50px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);background:center/cover}
 .sw button[aria-pressed=true]{outline:3px solid #fff;outline-offset:3px}
@@ -133,16 +130,28 @@ h1{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1;margin-
 #cells .vn{position:static}#cells .plus{font-size:24px;top:auto;bottom:12%;left:0;right:0;text-align:center}
 @media (orientation:landscape){#cells .plus{top:36%;bottom:auto;left:auto;right:7%}}
 
-/* desk clock */
-#desk{display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:0 var(--r) 0 var(--l)}
-#dTime{font:700 min(27vw,46vh)/1 var(--nf);color:var(--nc);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-#dDate{font-size:min(5vw,22px);color:rgba(255,255,255,.8);margin-top:4px}
-#dRow{display:flex;align-items:center;gap:18px;margin-top:min(6vh,40px);max-width:100%}
-#dRow .av{width:min(74px,18vh);height:min(74px,18vh)}
-#dCount{position:relative}
-#dCount .num{justify-content:flex-start;font-size:min(11vw,17vh,68px)}
-#dLab{color:rgba(255,255,255,.8);font-size:16px}
-#dErr,#gErr{position:absolute;left:var(--l);right:var(--r);bottom:var(--b);text-align:center;font-size:15px;color:#ffd0cf;z-index:3}
+/* desk: the count fills the screen, the time sits in a corner */
+#desk{overflow:hidden}
+#dCount{position:absolute;inset:0 0 34px;display:grid;place-content:center}
+#dCount .plus{top:9%;right:9%;font-size:40px}
+#dRow{position:absolute;left:var(--l);right:var(--r);bottom:var(--b);display:flex;align-items:center;gap:11px;font-weight:600;font-size:17px;color:rgba(255,255,255,.9)}
+#dRow .av{width:34px;height:34px}
+#dWho{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dTime{font-variant-numeric:tabular-nums;font-size:20px}
+#dErr,#gErr{position:absolute;left:var(--l);right:var(--r);bottom:calc(var(--b) + 44px);text-align:center;font-size:15px;color:#ffd0cf;z-index:3}
+
+/* swiping between channels */
+.sl>.who,.sl>#count,.sl>#goal,.sl>#dCount,.sl>#dRow{animation:sl .38s cubic-bezier(.2,.9,.25,1)}
+.sr>.who,.sr>#count,.sr>#goal,.sr>#dCount,.sr>#dRow{animation:sr .38s cubic-bezier(.2,.9,.25,1)}
+@keyframes sl{from{transform:translateX(90px);opacity:0}}@keyframes sr{from{transform:translateX(-90px);opacity:0}}
+#dots{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:7px;font-size:14px;color:rgba(255,255,255,.85)}
+#dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}#dots i.on{background:#fff}
+
+/* dragging cards into order */
+.ch .grab{width:40px;height:64px;margin:0 -10px 0 -4px;display:grid;place-items:center;flex:none;touch-action:none;opacity:.85}
+.mine.drag .ch{transition:transform .22s}
+.mine.drag .ch.held{transition:none;z-index:2;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.ch:has(.grab):active{transform:none}
 
 /* the count went up */
 .plus{position:absolute;right:2%;top:-4px;font:700 30px var(--nf);color:var(--nc);pointer-events:none;animation:up 1.900s cubic-bezier(.2,.8,.3,1) forwards}
@@ -202,25 +211,8 @@ h1{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1;margin-
 #vs .chrome{z-index:3}
 @media (orientation:landscape){#vs{flex-direction:row}#vA,#vB{padding:0 18px}.side .av{width:58px;height:58px}#gap{top:auto;bottom:var(--b);transform:translateX(-50%)}}
 
-/* growth */
 .box .seg{margin-top:0}
-.seg.three{grid-template-columns:repeat(3,1fr)}
-.seg.three::before{width:calc((100% - 8px)/3);transform:translateX(calc(var(--i,0)*100%))}
 .seg.slim button{padding:7px 4px;font-size:15px}
-#grow .box{background:rgba(0,0,0,.26)}
-#grow .box p{color:rgba(255,255,255,.75)}
-#gVal{font:700 34px/1.15 var(--round);font-variant-numeric:tabular-nums;margin-top:16px}
-#plot{position:relative;height:190px;margin:12px 0 16px;touch-action:pan-y}
-#plot svg{display:block;width:100%;height:100%;overflow:visible;stroke:none}
-#plot text{fill:rgba(255,255,255,.7);font:12px -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-.tiles div{background:rgba(0,0,0,.26);border-radius:22px;padding:14px;min-width:0}
-.tiles span{display:block;font-size:14px;color:rgba(255,255,255,.75)}
-.tiles b{display:block;font:700 21px var(--round);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#log{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
-#log th{font-weight:400;color:rgba(255,255,255,.75);text-align:right;padding-bottom:6px}
-#log td{padding:9px 0;text-align:right;border-top:.5px solid rgba(255,255,255,.18)}
-#log th:first-child,#log td:first-child{text-align:left}
 
 /* goal sheet */
 #sheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:calc(var(--t) + 70px) 16px 16px;background:rgba(0,0,0,.35);transition:opacity .25s;overflow:auto}
@@ -236,7 +228,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:no
 </style>
 </head>
 <body>
-<div id="bg"><i></i><i></i></div>
+<div id="bg"><i></i><i></i><b></b></div>
 
 <main id="home" class="screen"><div class="wrap">
   <div class="top"><button class="glass pill small" id="edit">Edit</button><span class="sp"></span><button class="glass round" data-s="slider.horizontal.3" id="openSet" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button><button class="glass round" data-s="plus" id="openAdd" aria-label="Add channel"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
@@ -268,7 +260,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:no
   <div class="top"><button data-s="chevron.left" class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
   <div class="hero"><img class="av" id="cAv" alt=""><h1 id="cName"></h1><p id="cHan"></p></div>
   <div class="card stats"><div><span>Subscribers</span><b id="cSub"></b></div><div><span>Total views</span><b id="cView"></b></div><div><span>Videos</span><b id="cVid"></b></div></div>
-  <div class="stack"><button class="pill wide main" id="goLive">View live subscriber count</button><button class="pill wide glass" id="openGrow"><svg viewBox="0 0 24 24"><path d="M4 18 10 11l4 4 6-8M15 7h5v5"/></svg>Growth</button><button class="pill wide glass" id="togMine"></button></div>
+  <div class="stack"><button class="pill wide main" id="goLive">View live subscriber count</button><button class="pill wide glass" id="togMine"></button></div>
 </div></section>
 
 <section id="live" class="screen off">
@@ -276,7 +268,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:no
   <button id="count"><span id="num"></span><span id="lab"></span></button>
   <div id="goal" hidden><div class="bar"><i></i></div><p><span id="gLeft"></span><span id="gOf"></span></p><p id="gEta"></p></div>
   <div id="lerr"></div>
-  <div class="chrome t"><button data-s="chevron.left" class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span class="grp"><button class="glass round" data-s="clock" id="openDesk" aria-label="Desk clock"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg></button><button class="glass round" data-s="paintpalette" id="openTheme" aria-label="Change the look"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.6 0 2-1 1.6-2-.6-1.600.3-2.800 2-2.800H18a2.800 2.800 0 0 0 2.700-2.900C20.500 7.400 16.700 3.500 12 3.500Z"/><path d="M8 11h.01M11 7.800h.01M15.500 8.800h.01"/></svg></button></span></div>
+  <div class="chrome t"><button data-s="chevron.left" class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span id="dots" aria-hidden="true"></span><span class="grp"><button class="glass round" data-s="clock" id="openDesk" aria-label="Desk clock"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg></button><button class="glass round" data-s="paintpalette" id="openTheme" aria-label="Change the look"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.6 0 2-1 1.6-2-.6-1.600.3-2.800 2-2.800H18a2.800 2.800 0 0 0 2.700-2.900C20.500 7.400 16.700 3.500 12 3.500Z"/><path d="M8 11h.01M11 7.800h.01M15.500 8.800h.01"/></svg></button></span></div>
   <div class="chrome b"><button class="glass pill" data-s="flag" id="setGoal"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/></svg><span id="setGoalT">Set a goal</span></button><button class="glass round" data-s="square.and.arrow.up" id="share" aria-label="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 3.5l4 4M7 11H5.5v9h13v-9H17"/></svg></button></div>
 </section>
 
@@ -290,8 +282,10 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:no
 
 <section id="theme" class="screen off"><div class="wrap">
   <div class="top"><button data-s="chevron.left" class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
-  <h1>Live screen look</h1>
-  <div class="card box"><h3>Background</h3><div class="sw" id="tBg"></div></div>
+  <h1>Live screen look</h1><p class="note" id="tWho" style="margin:-8px 2px 16px"></p>
+  <div class="card box"><h3>Background color</h3><div class="sw" id="tTint"></div></div>
+  <div class="card box"><h3>Own photo</h3><p>Replaces the profile picture behind the count.</p>
+    <div class="two" style="margin-top:14px"><button class="pill glass" id="phAdd">Choose photo</button><button class="pill glass" id="phDel">Remove</button></div><input type="file" accept="image/*" id="phIn" hidden></div>
   <div class="card box"><h3>Number color</h3><div class="sw" id="tCol"></div></div>
   <div class="card box"><h3>Number font</h3><div class="chips" id="tFont"></div></div>
   <div class="card box"><h3>When the count goes up</h3><p>A little jump, with a sound for new subscribers. Silent mode mutes it.</p><div class="seg slim" id="tFx" style="margin-top:14px"><button data-v="0">Off</button><button data-v="1">On</button></div></div>
@@ -314,25 +308,11 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:no
 </section>
 
 <section id="desk" class="screen off">
-  <div id="dTime"></div><div id="dDate"></div>
-  <div id="dRow"><img class="av" id="dAv" alt=""><div><div id="dCount"><span class="num" id="dNum"></span></div><div id="dLab"></div></div></div>
+  <div id="dCount"><span class="num" id="dNum"></span></div>
+  <div id="dRow"><img class="av" id="dAv" alt=""><span id="dWho"></span><span id="dTime"></span></div>
   <div id="dErr"></div>
   <div class="chrome t"><button data-s="chevron.left" class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
 </section>
-
-<section id="grow" class="screen off"><div class="wrap">
-  <div class="top"><button data-s="chevron.left" class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
-  <h1>Growth</h1>
-  <div class="card box">
-    <div class="seg slim" id="gMet"><button data-v="subs">Subscribers</button><button data-v="views">Views</button></div>
-    <div id="gVal"></div><p id="gDay"></p>
-    <div id="plot"></div>
-    <div class="seg three slim" id="gRan"><button data-v="7">7 days</button><button data-v="30">30 days</button><button data-v="400">All</button></div>
-  </div>
-  <div class="tiles" id="tiles"></div>
-  <p class="note" id="gNote" style="margin:0 2px 16px"></p>
-  <div class="card box" id="logBox"><h3>Daily numbers</h3><table id="log"></table></div>
-</div></section>
 
 <section id="settings" class="screen off"><div class="wrap">
   <div class="top"><button data-s="chevron.left" class="glass round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
@@ -362,11 +342,15 @@ const POLL=10000;
 let S={key:'',fmt:'exact',goals:{}};
 try{Object.assign(S,JSON.parse(window.__saved||localStorage.getItem('s')||'{}'))}catch(e){}
 delete S.alerts;
-S.theme={bg:'blur',col:'#ffffff',font:'round',fx:true,...S.theme};
+S.theme={col:'#ffffff',font:'round',fx:true,...S.theme};delete S.theme.bg;
+S.looks=S.looks||{};
+/* own photos, by channel id. Kept apart from the state because they are big */
+const PH=window.__photos||{};
+for(const k in PH)if(!PH[k])delete PH[k];
 if(!S.mine)S.mine=S.recent||[];
 delete S.recent;
 /* languages: the English text is the key */
-const NL={"Edit": "Wijzig", "Done": "Klaar", "Settings": "Instellingen", "Add channel": "Kanaal toevoegen", "My Channels": "Mijn kanalen", "Channel name, or any link": "Kanaalnaam of een link", "Clear": "Wis", "Versus": "Versus", "Grid": "Raster", "Back": "Terug", "Add a channel": "Kanaal toevoegen", "Channel name or link": "Kanaalnaam of link", "Subscribers": "Abonnees", "Total views": "Totaal weergaven", "Videos": "Video’s", "View live subscriber count": "Bekijk live abonnees", "Growth": "Groei", "Desk clock": "Bureauklok", "Change the look": "Uiterlijk aanpassen", "Set a goal": "Stel een doel in", "Edit goal": "Doel wijzigen", "Share": "Deel", "Views": "Weergaven", "Likes": "Likes", "Comments": "Reacties", "Live screen look": "Uiterlijk van livescherm", "Background": "Achtergrond", "Number color": "Kleur van het getal", "Number font": "Lettertype van het getal", "When the count goes up": "Als het aantal stijgt", "A little jump, with a sound for new subscribers. Silent mode mutes it.": "Een sprongetje, met een geluid bij nieuwe abonnees. In stille modus hoor je niets.", "Off": "Uit", "On": "Aan", "Start": "Start", "Switch between subscribers and views": "Wissel tussen abonnees en weergaven", "7 days": "7 dagen", "30 days": "30 dagen", "All": "Alles", "Daily numbers": "Aantallen per dag", "Number style": "Getalnotatie", "Used everywhere in the app.": "Geldt in de hele app en in de widgets.", "Exact": "Precies", "Compact": "Kort", "YouTube only shares subscriber counts rounded to 3 digits, so 1.432.231 arrives as 1.430.000. Total views are not rounded.": "YouTube geeft abonnees alleen afgerond op 3 cijfers door, dus 1.432.231 wordt 1.430.000. Totaal weergaven is niet afgerond.", "Language": "Taal", "YouTube API key": "YouTube-API-sleutel", "Saved only on this device.": "Alleen op dit apparaat bewaard.", "Paste your key": "Plak je sleutel", "Save key": "Bewaar sleutel", "App icon": "App-symbool", "Home screen widgets": "Widgets op het beginscherm", "Get a free key": "Gratis sleutel krijgen", "Open Google Cloud and create a project": "Open Google Cloud en maak een project", "In the Library, enable YouTube Data API v3": "Zet in Library de YouTube Data API v3 aan", "In Credentials, create an API key": "Maak in Credentials een API-sleutel", "Copy it and paste it above": "Kopieer hem en plak hem hierboven", "Open Google Cloud": "Open Google Cloud", "Goal": "Doel", "Save goal": "Bewaar doel", "Hidden": "Verborgen", "Add your YouTube API key in Settings first.": "Voeg eerst je YouTube-API-sleutel toe in Instellingen.", "Can’t reach YouTube. Check your internet connection.": "YouTube is niet bereikbaar. Controleer je internetverbinding.", "Today’s free YouTube limit is used up. It resets at midnight Pacific time.": "De gratis YouTube-limiet van vandaag is op. Rond 9 uur ’s ochtends begint een nieuwe dag.", "That API key isn’t valid. Copy it again from Google Cloud and paste it in Settings.": "Die API-sleutel klopt niet. Kopieer hem opnieuw uit Google Cloud en plak hem in Instellingen.", "YouTube Data API v3 isn’t enabled for this key yet. Enable it in Google Cloud, then wait a few minutes.": "YouTube Data API v3 staat nog niet aan voor deze sleutel. Zet hem aan in Google Cloud en wacht een paar minuten.", "This key’s restrictions block the app. In Google Cloud set application restrictions to None and allow YouTube Data API v3.": "De beperkingen van deze sleutel blokkeren de app. Zet in Google Cloud Application restrictions op None en sta YouTube Data API v3 toe.", "YouTube returned an error (": "YouTube gaf een fout (", "). Try again.": "). Probeer het opnieuw.", "Channels you add show up here with their subscriber count.": "Kanalen die je toevoegt, staan hier met hun aantal abonnees.", "Add your free YouTube API key, then add your first channel.": "Voeg je gratis YouTube-API-sleutel toe en daarna je eerste kanaal.", "Add API key": "API-sleutel toevoegen", "Remove ": "Verwijder ", "Add ": "Voeg toe: ", "No channel found. Check the spelling, or paste the channel’s link.": "Niets gevonden. Controleer de spelling of plak de link.", "Subscriber count hidden": "Aantal abonnees verborgen", " subscribers": " abonnees", "Type a name, or paste a youtube.com link.": "Typ een naam of plak een link van youtube.com.", "Something went wrong. Try again.": "Er ging iets mis. Probeer het opnieuw.", "In My Channels": "In Mijn kanalen", "Add to My Channels": "Voeg toe aan Mijn kanalen", "Connected. Hold a widget and tap Edit Widget to choose its channel.": "Verbonden. Houd een widget vast en tik op Wijzig widget om een kanaal te kiezen.", "Not connected. The app you installed SubCount with blocks widgets from reading your channels.": "Niet verbonden. Het programma waarmee je SubCount hebt geïnstalleerd, blokkeert het lezen van je kanalen.", "This channel is no longer available.": "Dit kanaal is niet meer beschikbaar.", "Update failed. Trying again.": "Bijwerken mislukt. Nieuwe poging volgt.", "Subscribers, rounded by YouTube": "Abonnees, afgerond door YouTube", "Goal reached!": "Doel gehaald!", " to go": " te gaan", "Goal ": "Doel ", "Add this channel to My Channels to get a goal date": "Voeg dit kanaal toe aan Mijn kanalen voor een doeldatum", "A goal date appears after 3 days of data": "Na 3 dagen verschijnt hier een doeldatum", "Not enough growth yet for a goal date": "Nog niet genoeg groei voor een doeldatum", "More than 10 years away at this pace": "In dit tempo duurt het meer dan 10 jaar", "Around ": "Rond ", " at this pace": " in dit tempo", "This video is no longer available.": "Deze video is niet meer beschikbaar.", "Pick two channels": "Kies twee kanalen", "Pick your channels": "Kies je kanalen", "Choose 2, 3 or 4.": "Kies er 2, 3 of 4.", "One channel hides its count": "Eén kanaal verbergt het aantal", "About ": "Ongeveer ", " apart": " verschil", "Tied on ": "Gelijk in ", " is ahead": " ligt voor", "Today": "Vandaag", "Add this channel to My Channels to start saving its numbers.": "Voeg dit kanaal toe aan Mijn kanalen om de aantallen te bewaren.", "YouTube rounds subscribers, so gains show up in steps of ": "YouTube rondt abonnees af, dus groei zie je in stappen van ", "The chart starts once there are two days of numbers. SubCount saves one each day you open it, and the widget helps on other days.": "De grafiek begint na twee dagen. SubCount bewaart elke dag dat je de app opent een aantal, en de widget helpt op andere dagen.", "Line chart. The daily numbers are in the table below.": "Lijngrafiek. De aantallen per dag staan in de tabel eronder.", "Subscriber goal": "Doel voor abonnees", "View goal": "Doel voor weergaven", "Remove": "Verwijder", "Cancel": "Annuleer", "Key removed.": "Sleutel verwijderd.", "Checking key…": "Sleutel controleren…", "Key works and is saved.": "De sleutel werkt en is bewaard.", "Saved, but not checked. ": "Bewaard, maar niet gecontroleerd. ", "subs": "abo’s", "subscribers": "abonnees", "views": "weergaven", "Red": "Rood", "Midnight": "Middernacht", "Ocean": "Oceaan", "Gold": "Goud", "Blurred picture": "Vervaagde foto", "Black": "Zwart", "Sunset": "Zonsondergang", "Forest": "Bos", "White": "Wit", "Yellow": "Geel", "Mint": "Mint", "Pink": "Roze", "Sky": "Lucht", "Rounded": "Rond", "Standard": "Standaard", "Serif": "Klassiek", "Typewriter": "Typemachine", "Narrow": "Smal", "Chalk": "Krijt", "Day": "Dag", "Total": "Totaal", "Change": "Verschil"};
+const NL={"Edit": "Wijzig", "Done": "Klaar", "Settings": "Instellingen", "Add channel": "Kanaal toevoegen", "My Channels": "Mijn kanalen", "Channel name, or any link": "Kanaalnaam of een link", "Clear": "Wis", "Versus": "Versus", "Grid": "Raster", "Back": "Terug", "Add a channel": "Kanaal toevoegen", "Channel name or link": "Kanaalnaam of link", "Subscribers": "Abonnees", "Total views": "Totaal weergaven", "Videos": "Video’s", "View live subscriber count": "Bekijk live abonnees", "Desk clock": "Bureauklok", "Change the look": "Uiterlijk aanpassen", "Set a goal": "Stel een doel in", "Edit goal": "Doel wijzigen", "Share": "Deel", "Views": "Weergaven", "Likes": "Likes", "Comments": "Reacties", "Live screen look": "Uiterlijk van livescherm", "Background": "Achtergrond", "Number color": "Kleur van het getal", "Number font": "Lettertype van het getal", "When the count goes up": "Als het aantal stijgt", "A little jump, with a sound for new subscribers. Silent mode mutes it.": "Een sprongetje, met een geluid bij nieuwe abonnees. In stille modus hoor je niets.", "Off": "Uit", "On": "Aan", "Start": "Start", "Switch between subscribers and views": "Wissel tussen abonnees en weergaven", "All": "Alles", "Number style": "Getalnotatie", "Used everywhere in the app.": "Geldt in de hele app en in de widgets.", "Exact": "Precies", "Compact": "Kort", "YouTube only shares subscriber counts rounded to 3 digits, so 1.432.231 arrives as 1.430.000. Total views are not rounded.": "YouTube geeft abonnees alleen afgerond op 3 cijfers door, dus 1.432.231 wordt 1.430.000. Totaal weergaven is niet afgerond.", "Language": "Taal", "YouTube API key": "YouTube-API-sleutel", "Saved only on this device.": "Alleen op dit apparaat bewaard.", "Paste your key": "Plak je sleutel", "Save key": "Bewaar sleutel", "App icon": "App-symbool", "Home screen widgets": "Widgets op het beginscherm", "Get a free key": "Gratis sleutel krijgen", "Open Google Cloud and create a project": "Open Google Cloud en maak een project", "In the Library, enable YouTube Data API v3": "Zet in Library de YouTube Data API v3 aan", "In Credentials, create an API key": "Maak in Credentials een API-sleutel", "Copy it and paste it above": "Kopieer hem en plak hem hierboven", "Open Google Cloud": "Open Google Cloud", "Goal": "Doel", "Save goal": "Bewaar doel", "Hidden": "Verborgen", "Add your YouTube API key in Settings first.": "Voeg eerst je YouTube-API-sleutel toe in Instellingen.", "Can’t reach YouTube. Check your internet connection.": "YouTube is niet bereikbaar. Controleer je internetverbinding.", "Today’s free YouTube limit is used up. It resets at midnight Pacific time.": "De gratis YouTube-limiet van vandaag is op. Rond 9 uur ’s ochtends begint een nieuwe dag.", "That API key isn’t valid. Copy it again from Google Cloud and paste it in Settings.": "Die API-sleutel klopt niet. Kopieer hem opnieuw uit Google Cloud en plak hem in Instellingen.", "YouTube Data API v3 isn’t enabled for this key yet. Enable it in Google Cloud, then wait a few minutes.": "YouTube Data API v3 staat nog niet aan voor deze sleutel. Zet hem aan in Google Cloud en wacht een paar minuten.", "This key’s restrictions block the app. In Google Cloud set application restrictions to None and allow YouTube Data API v3.": "De beperkingen van deze sleutel blokkeren de app. Zet in Google Cloud Application restrictions op None en sta YouTube Data API v3 toe.", "YouTube returned an error (": "YouTube gaf een fout (", "). Try again.": "). Probeer het opnieuw.", "Channels you add show up here with their subscriber count.": "Kanalen die je toevoegt, staan hier met hun aantal abonnees.", "Add your free YouTube API key, then add your first channel.": "Voeg je gratis YouTube-API-sleutel toe en daarna je eerste kanaal.", "Add API key": "API-sleutel toevoegen", "Remove ": "Verwijder ", "Add ": "Voeg toe: ", "No channel found. Check the spelling, or paste the channel’s link.": "Niets gevonden. Controleer de spelling of plak de link.", "Subscriber count hidden": "Aantal abonnees verborgen", " subscribers": " abonnees", "Type a name, or paste a youtube.com link.": "Typ een naam of plak een link van youtube.com.", "Something went wrong. Try again.": "Er ging iets mis. Probeer het opnieuw.", "In My Channels": "In Mijn kanalen", "Add to My Channels": "Voeg toe aan Mijn kanalen", "Connected. Hold a widget and tap Edit Widget to choose its channel.": "Verbonden. Houd een widget vast en tik op Wijzig widget om een kanaal te kiezen.", "Not connected. The app you installed SubCount with blocks widgets from reading your channels.": "Niet verbonden. Het programma waarmee je SubCount hebt geïnstalleerd, blokkeert het lezen van je kanalen.", "This channel is no longer available.": "Dit kanaal is niet meer beschikbaar.", "Update failed. Trying again.": "Bijwerken mislukt. Nieuwe poging volgt.", "Subscribers, rounded by YouTube": "Abonnees, afgerond door YouTube", "Goal reached!": "Doel gehaald!", " to go": " te gaan", "Goal ": "Doel ", "Add this channel to My Channels to get a goal date": "Voeg dit kanaal toe aan Mijn kanalen voor een doeldatum", "A goal date appears after 3 days of data": "Na 3 dagen verschijnt hier een doeldatum", "Not enough growth yet for a goal date": "Nog niet genoeg groei voor een doeldatum", "More than 10 years away at this pace": "In dit tempo duurt het meer dan 10 jaar", "Around ": "Rond ", " at this pace": " in dit tempo", "This video is no longer available.": "Deze video is niet meer beschikbaar.", "Pick two channels": "Kies twee kanalen", "Pick your channels": "Kies je kanalen", "Choose 2, 3 or 4.": "Kies er 2, 3 of 4.", "One channel hides its count": "Eén kanaal verbergt het aantal", "About ": "Ongeveer ", " apart": " verschil", "Tied on ": "Gelijk in ", " is ahead": " ligt voor", "Today": "Vandaag", "Subscriber goal": "Doel voor abonnees", "View goal": "Doel voor weergaven", "Remove": "Verwijder", "Cancel": "Annuleer", "Key removed.": "Sleutel verwijderd.", "Checking key…": "Sleutel controleren…", "Key works and is saved.": "De sleutel werkt en is bewaard.", "Saved, but not checked. ": "Bewaard, maar niet gecontroleerd. ", "subs": "abo’s", "subscribers": "abonnees", "views": "weergaven", "Red": "Rood", "Midnight": "Middernacht", "Ocean": "Oceaan", "Gold": "Goud", "Black": "Zwart", "White": "Wit", "Yellow": "Geel", "Mint": "Mint", "Pink": "Roze", "Sky": "Lucht", "Rounded": "Rond", "Standard": "Standaard", "Serif": "Klassiek", "Typewriter": "Typemachine", "Narrow": "Smal", "Chalk": "Krijt", "Total": "Totaal", "Change": "Verschil", "Background color": "Achtergrondkleur", "Own photo": "Eigen foto", "Replaces the profile picture behind the count.": "Vervangt de profielfoto achter het aantal.", "Choose photo": "Kies foto", "Only for this channel:": "Alleen voor dit kanaal:", "Profile picture only": "Alleen profielfoto", "Orange": "Oranje", "Green": "Groen", "Blue": "Blauw", "Purple": "Paars"};
 const T=x=>S.lang==='nl'&&NL[x]||x;
 const STATIC=[];
 {const all=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())all.push(n);
@@ -442,18 +426,27 @@ async function lookup(raw){
 /* navigation */
 let stack=['home'],cur=null,homeT=0;
 function show(){const top=stack[stack.length-1];
-  for(const s of ['home','add','chan','live','settings','pick','vs','grow','video','theme','grid','desk'])$(s).classList.toggle('off',s!==top);
+  for(const s of ['home','add','chan','live','settings','pick','vs','video','theme','grid','desk'])$(s).classList.toggle('off',s!==top);
   native('awake',['live','vs','video','grid','desk'].includes(top)?'1':'0');native('land',top==='desk'?'1':'0');
   gridPoll.stop();stopDesk();stopLive();stopVs();stopVid();
   if(top==='live')startLive();else if(top==='vs')startVs();else if(top==='video')startVid();else if(top==='grid')startGrid();else if(top==='desk')startDesk();else native('clean','0');
-  backdrop(['chan','live','grow','theme','desk'].includes(top)?cur.pic:top==='video'?vid.pic:'');
-  $('bg').className=['live','video','theme','desk'].includes(top)&&S.theme.bg!=='blur'?S.theme.bg:'';
+  const lk=['live','theme','desk'].includes(top);useLook(['live','theme','desk'].includes(top)?cur.id:null);
+  if(lk)backdrop(PH[cur.id]||cur.pic,!!PH[cur.id],look(cur.id).tint);else backdrop(top==='chan'?cur.pic:top==='video'?vid.pic:'');
   clearInterval(homeT);if(top==='home'){refresh();homeT=setInterval(refresh,60000)}}
 function go(s){document.activeElement&&document.activeElement.blur();stack.push(s);$(s).scrollTop=0;show()}
-function back(){if(stack.length>1){stack.pop();const t=stack[stack.length-1];if(t==='chan')fillChan();if(t==='home'){A.reset();H.draw();home()}if(t==='add')A.draw();if(t==='pick')drawPick();show()}}
+function back(){if(stack.length>1){stack.pop();const t=stack[stack.length-1];if(t==='live')fillLive();if(t==='chan')fillChan();if(t==='home'){A.reset();H.draw();home()}if(t==='add')A.draw();if(t==='pick')drawPick();show()}}
 document.querySelectorAll('.back').forEach(b=>b.onclick=e=>{e.stopPropagation();native('tap');back()});
-let bgUrl='',bgI=0;
-function backdrop(u){u=u||'';if(u===bgUrl)return;bgUrl=u;const l=document.querySelectorAll('#bg i');l[bgI].classList.remove('on');if(!u)return;bgI^=1;l[bgI].style.backgroundImage='url('+JSON.stringify(u)+')';l[bgI].classList.add('on')}
+let bgKey='',bgNow=['',false,''];
+function backdrop(u,photo,tint){bgNow=[u||'',!!photo,tint||''];$('bg').querySelector('b').style.backgroundColor=tint||'transparent';
+  const key=(photo?'p':'')+(u||'');if(key===bgKey)return;bgKey=key;
+  const old=document.querySelectorAll('#bg i.on');old.forEach(e=>e.classList.remove('on'));setTimeout(()=>old.forEach(e=>e.remove()),800);
+  if(!u)return;const n=paint(u,photo);void n.offsetWidth;n.classList.add('on')}
+function paint(u,photo){const n=document.createElement('i');if(photo)n.className='ph';n.style.backgroundImage='url('+JSON.stringify(u)+')';$('bg').querySelector('b').before(n);return n}
+/* iOS can leave the blurred layer black when the screen changed while the app was still opening */
+function repaint(){if(!bgNow[0])return;const n=paint(bgNow[0],bgNow[1]);n.style.transition='none';n.classList.add('on');setTimeout(()=>{n.style.transition='';for(const e of document.querySelectorAll('#bg i'))if(e!==n)e.remove()},60)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)for(const t of[80,600])setTimeout(repaint,t)});
+/* links from widgets and Control Center wait until the app is really on screen */
+function whenSeen(f){if(!document.hidden)f();else document.addEventListener('visibilitychange',function g(){if(document.hidden)return;document.removeEventListener('visibilitychange',g);f()});for(const t of[400,1200])setTimeout(repaint,t)}
 
 /* my channels */
 const isMine=id=>S.mine.some(x=>x.id===id);
@@ -462,7 +455,7 @@ const icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>',PLUS='M12 5v14M
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const avatar=c=>{const i=new Image();i.className='av';i.alt='';i.src=c.pic;return i};
 let editing=false;
-function home(){const o=$('mine');o.replaceChildren();o.hidden=H.active();
+function home(){if(dragging)return;const o=$('mine');o.replaceChildren();o.hidden=H.active();
   if(!S.mine.length)editing=false;
   $('edit').hidden=!S.mine.length||H.active();$('edit').textContent=editing?T('Done'):T('Edit');$('duo').hidden=S.mine.length<2||H.active()||editing;
   if(!S.mine.length){
@@ -471,12 +464,24 @@ function home(){const o=$('mine');o.replaceChildren();o.hidden=H.active();
   const g=el('div','mine');
   for(const c of S.mine){const b=el('button','ch'),k=el('i','bk'),t=el('div'),n=el('b','',fmt(c.subs));
     if(c.pic)k.style.backgroundImage='url('+JSON.stringify(c.pic)+')';
-    if(c.subs!=null)n.append(el('small','',T('subs')));
+    if(editing&&n.textContent.length>9)n.style.fontSize='21px';
+    if(c.subs!=null&&!editing)n.append(el('small','',T('subs')));
     t.append(el('span','',c.name),n);b.append(k,avatar(c),t);
-    if(editing){b.insertAdjacentHTML('beforeend','<i class="rm">'+icon('M6 12h12')+'</i>');b.setAttribute('aria-label',T('Remove ')+c.name)}
-    b.onclick=()=>{native('tap');if(editing){toggleMine(c);home()}else openChan(c)};
+    if(editing){b.insertAdjacentHTML('beforeend','<i class="rm">'+icon('M6 12h12')+'</i><i class="grab">'+icon('M5 8h14M5 12h14M5 16h14')+'</i>');grab(b,g)}
+    b.onclick=e=>{if(!editing){native('tap');openChan(c)}else if(e.target.closest('.rm')){native('tap');toggleMine(c);home()}};
     g.append(b)}
   o.append(g)}
+/* drag a card by its handle */
+let dragging=false;
+function grab(card,box){const h=card.querySelector('.grab');h.onpointerdown=e=>{e.preventDefault();h.setPointerCapture(e.pointerId);native('tap');dragging=true;
+  const all=[...box.children],from=all.indexOf(card),size=all.length>1?all[1].offsetTop-all[0].offsetTop:1,scr=$('home'),top0=scr.scrollTop;let y=e.clientY,to=from;const y0=y;
+  box.classList.add('drag');card.classList.add('held');
+  const move=()=>{const d=y-y0+scr.scrollTop-top0;card.style.transform='translateY('+d+'px)';const n=Math.max(0,Math.min(all.length-1,from+Math.round(d/size)));if(n!==to){to=n;native('tap')}
+    all.forEach((c,i)=>{if(c!==card)c.style.transform=i>from&&i<=to?'translateY(-'+size+'px)':i<from&&i>=to?'translateY('+size+'px)':''})};
+  const edge=setInterval(()=>{const s=y<130?-7:y>innerHeight-90?7:0;if(s){scr.scrollTop+=s;move()}},16);
+  h.onpointermove=v=>{y=v.clientY;move()};
+  h.onpointerup=h.onpointercancel=()=>{clearInterval(edge);h.onpointermove=h.onpointerup=h.onpointercancel=null;dragging=false;
+    if(to!==from){const[m]=S.mine.splice(from,1);S.mine.splice(to,0,m);save()}home()}}}
 async function refresh(){if(!S.key||!S.mine.length||document.hidden)return;
   try{const ids=S.mine.map(c=>c.id),got=[];
     for(let i=0;i<ids.length;i+=50)got.push(...await chans({id:ids.slice(i,i+50).join(','),maxResults:50}));
@@ -525,7 +530,17 @@ function openChan(c){cur=c;remember(c);fillChan();go('chan');
 let linked=true;
 window.setLinked=on=>{linked=on;$('linkT').textContent=on?T('Connected. Hold a widget and tap Edit Widget to choose its channel.'):T('Not connected. The app you installed SubCount with blocks widgets from reading your channels.')};
 setLinked(true);
-$('goLive').onclick=()=>{native('tap');metric='subs';clean(false);$('lAv').src=cur.pic;$('lName').textContent=cur.name;$('num').replaceChildren();$('lerr').textContent='';go('live')};
+function fillLive(){$('lAv').src=cur.pic;$('lName').textContent=cur.name;$('num').replaceChildren();$('lerr').textContent='';
+  const n=S.mine.length,i=S.mine.findIndex(c=>c.id===cur.id);$('dots').replaceChildren(...(n<2||i<0?[]:n>9?[i+1+' / '+n]:S.mine.map((_,k)=>el('i',k===i?'on':''))))}
+function step2(d,scr){const n=S.mine.length;if(!n)return;const i=S.mine.findIndex(c=>c.id===cur.id);if(n<2&&i===0)return;
+  native('tap');cur=S.mine[i<0?(d>0?0:n-1):(i+d+n)%n];fillLive();$('dNum').replaceChildren();show();
+  const e=$(scr);e.classList.remove('sl','sr');void e.offsetWidth;e.classList.add(d>0?'sl':'sr')}
+for(const scr of['live','desk']){let x=0,y=0,at=0,one=false;const e=$(scr);
+  e.addEventListener('touchstart',v=>{one=v.touches.length===1;x=v.touches[0].clientX;y=v.touches[0].clientY},{passive:true});
+  e.addEventListener('touchend',v=>{if(!one)return;const t=v.changedTouches[0],dx=t.clientX-x,dy=t.clientY-y;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.4)return;at=Date.now();step2(dx<0?1:-1,scr)},{passive:true});
+  /* a swipe is not also a tap */
+  e.addEventListener('click',v=>{if(Date.now()-at<450){v.stopPropagation();v.preventDefault()}},true)}
+$('goLive').onclick=()=>{native('tap');metric='subs';clean(false);fillLive();go('live')};
 
 /* live */
 let metric='subs',timer=0,run=0;
@@ -563,7 +578,7 @@ function eta(n,v){if(v>=n)return'';
   if(grown<=0||(metric==='subs'&&v>=1000&&grown<2*step(v)))returnT('Not enough growth yet for a goal date');
   const left=Math.ceil((n-v)/(grown/days));
   return left>3650?T('More than 10 years away at this pace'):T('Around ')+dateText(today()+left)+T(' at this pace')}
-function width(t){if(S.theme.font==='mono')return t.length*.63;let w=0;for(const ch of t)w+=ch==='.'?.3:/[MKB]/.test(ch)?.85:.64;return w}
+function width(t,f=FONT){if(f==='mono')return t.length*.63;let w=0;for(const ch of t)w+=ch==='.'?.3:/[MKB]/.test(ch)?.85:.64;return w}
 function size(t){$('num').style.fontSize=Math.min(Math.min(innerWidth-36,1100)/width(t),innerHeight*.34,190)+'px'}
 function roll(t,el){if(!el){el=$('num');size(t)}
   const old=[...el.children];el.setAttribute('aria-label',t);
@@ -604,18 +619,28 @@ document.addEventListener('visibilitychange',()=>{if(stack[stack.length-1]!=='vi
 
 /* look of the live screen */
 const FONTS={round:['ui-rounded,-apple-system,system-ui,sans-serif','Rounded'],sans:['-apple-system,system-ui,sans-serif','Standard'],serif:['ui-serif,Georgia,serif','Serif'],mono:['ui-monospace,Menlo,monospace','Typewriter'],slim:['"Avenir Next Condensed","Arial Narrow",sans-serif','Narrow'],chalk:['"Chalkboard SE","Comic Sans MS",cursive','Chalk']};
-const BGS={blur:['','Blurred picture'],black:['#000','Black'],sunset:['linear-gradient(170deg,#ff8a3d,#d8315b 48%,#3c1a5b)','Sunset'],ocean:['linear-gradient(170deg,#0fa3b1,#14589c 50%,#0b1f4b)','Ocean'],forest:['linear-gradient(170deg,#7bb342,#1f7a4d 48%,#0b2f2a)','Forest']};
+const TINTS={'':'Profile picture only','#000000':'Black','#d92638':'Red','#e8741e':'Orange','#1f8f4e':'Green','#1767c9':'Blue','#6b35c9':'Purple','#d63c8c':'Pink'};
 const COLS={'#ffffff':'White','#ffd60a':'Yellow','#7df9c4':'Mint','#ff9ecb':'Pink','#7fd4ff':'Sky'};
-function applyTheme(){const r=document.documentElement.style;r.setProperty('--nf',(FONTS[S.theme.font]||FONTS.round)[0]);r.setProperty('--nc',S.theme.col)}
-function drawTheme(){applyTheme();$('bg').className=S.theme.bg!=='blur'?S.theme.bg:'';
-  const make=(box,list,key,dress)=>$(box).replaceChildren(...Object.keys(list).map(k=>{const b=el('button');b.setAttribute('aria-pressed',S.theme[key]===k);dress(b,k);b.onclick=()=>{native('tap');S.theme[key]=k;save();drawTheme()};return b}));
-  make('tBg',BGS,'bg',(b,k)=>{b.setAttribute('aria-label',T(BGS[k][1]));b.style.backgroundImage=k==='blur'?'url('+JSON.stringify(cur.pic)+')':k==='black'?'none':BGS[k][0];if(k==='black')b.style.backgroundColor='#000'});
+var FONT='round';
+function look(id){return{tint:'',col:S.theme.col,font:S.theme.font,...S.looks[id]}}
+function dress(e,l){e.style.setProperty('--nf',(FONTS[l.font]||FONTS.round)[0]);e.style.setProperty('--nc',l.col)}
+function useLook(id){const l=id?look(id):{font:'round',col:'#ffffff'};FONT=l.font;dress(document.documentElement,l)}
+function drawTheme(){const l=look(cur.id);useLook(cur.id);$('tWho').textContent=T('Only for this channel:')+' '+cur.name;
+  backdrop(PH[cur.id]||cur.pic,!!PH[cur.id],l.tint);$('phDel').hidden=!PH[cur.id];
+  const make=(box,list,key,on)=>$(box).replaceChildren(...Object.keys(list).map(k=>{const b=el('button');b.setAttribute('aria-pressed',l[key]===k);on(b,k);b.onclick=()=>{native('tap');S.looks[cur.id]={...S.looks[cur.id],[key]:k};save();drawTheme()};return b}));
+  make('tTint',TINTS,'tint',(b,k)=>{b.setAttribute('aria-label',T(TINTS[k]));if(k)b.style.backgroundColor=k;else b.style.backgroundImage='url('+JSON.stringify(cur.pic)+')'});
   make('tCol',COLS,'col',(b,k)=>{b.setAttribute('aria-label',T(COLS[k]));b.style.backgroundColor=k});
   make('tFont',FONTS,'font',(b,k)=>{b.setAttribute('aria-label',T(FONTS[k][1]));b.textContent='123';b.style.fontFamily=FONTS[k][0]});
   $('tFx').classList.toggle('short',S.theme.fx)}
+function setPhoto(id,data){if(data)PH[id]=data;else delete PH[id];native('photo',JSON.stringify({id,data:data||''}));drawTheme()}
+$('phAdd').onclick=()=>{native('tap');$('phIn').click()};
+$('phDel').onclick=()=>{native('tap');setPhoto(cur.id,'')};
+$('phIn').onchange=()=>{const f=$('phIn').files[0],id=cur.id;$('phIn').value='';if(!f)return;
+  const u=URL.createObjectURL(f),i=new Image();
+  i.onload=()=>{const k=Math.min(1,1500/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);setPhoto(id,c.toDataURL('image/jpeg',.82))};
+  i.onerror=()=>URL.revokeObjectURL(u);i.src=u};
 $('openTheme').onclick=e=>{e.stopPropagation();native('tap');drawTheme();go('theme')};
 $('tFx').onclick=e=>{const b=e.target.closest('button');if(b){native('tap');S.theme.fx=b.dataset.v==='1';save();drawTheme();if(S.theme.fx)native('ding')}};
-applyTheme();
 
 /* share */
 $('share').onclick=e=>{e.stopPropagation();native('tap');native('share',JSON.stringify({c:cur,m:metric,f:S.fmt}))};
@@ -642,9 +667,9 @@ async function tickVs(){const me=vsRun;let stop=false,msg='';
   drawVs(msg);if(!stop)vsT=setTimeout(tickVs,POLL)}
 function drawVs(msg){const c=sides();if(!c[0]||!c[1])return;
   const k=metric,v=c.map(x=>x[k]),t=v.map(fmt),land=innerWidth>innerHeight,W=(land?innerWidth/2:Math.min(innerWidth,1100))-56;
-  const f=Math.min(W/Math.max(...t.map(width)),innerHeight*(land?.26:.13),150)+'px';
+  const f=Math.min(W/Math.max(...t.map((x,i)=>width(x,look(c[i].id).font))),innerHeight*(land?.26:.13),150)+'px';
   ['vA','vB'].forEach((s,i)=>{const e=$(s),a=e.querySelector('.av');if(a.getAttribute('src')!==c[i].pic){a.src=c[i].pic;e.querySelector('.bk').style.backgroundImage='url('+JSON.stringify(c[i].pic)+')'}
-    e.querySelector('.nm').textContent=c[i].name;const n=e.querySelector('.num');n.style.fontSize=f;roll(t[i],n)});
+    e.querySelector('.nm').textContent=c[i].name;dress(e,look(c[i].id));const n=e.querySelector('.num');n.style.fontSize=f;roll(t[i],n)});
   const g=$('gap'),unit=T(k==='subs'?'subscribers':'views');g.replaceChildren();
   if(msg){g.append(msg);return}
   if(v[0]==null||v[1]==null){g.append(T('One channel hides its count'));return}
@@ -655,7 +680,7 @@ function drawVs(msg){const c=sides();if(!c[0]||!c[1])return;
 $('vs').onclick=()=>{const on=$('vs').classList.toggle('clean');native('clean',on?'1':'0')};
 document.querySelectorAll('.vn').forEach(b=>b.onclick=e=>{e.stopPropagation();native('tap');metric=metric==='subs'?'views':'subs';drawVs()});
 document.addEventListener('visibilitychange',()=>{if(stack[stack.length-1]!=='vs')return;stopVs();if(!document.hidden)startVs()});
-addEventListener('resize',()=>{const s=stack[stack.length-1];if(s==='vs')drawVs();if(s==='grid')drawGrid();if(s==='grow')drawGrow()});
+addEventListener('resize',()=>{const s=stack[stack.length-1];if(s==='vs')drawVs();if(s==='grid')drawGrid();if(s==='desk')drawDesk()});
 
 /* repeats some work every few seconds until stopped; work returns true to give up */
 function poller(work){let t=0,run=0;const stop=()=>{clearTimeout(t);run++};
@@ -671,60 +696,21 @@ const gridPoll=poller(ok=>fresh(pair,ok,'gErr',l=>{
 function drawGrid(){const c=pair.map(id=>S.mine.find(x=>x.id===id)),n=c.length,land=innerWidth>innerHeight,box=$('cells');box.className='n'+n;
   if(box.children.length!==n)box.replaceChildren(...c.map(x=>{const d=el('div','side'),k=el('i','bk'),b=el('button','vn');k.style.backgroundImage='url('+JSON.stringify(x.pic)+')';b.append(el('span','num'));b.setAttribute('aria-label',T('Switch between subscribers and views'));
     b.onclick=e=>{e.stopPropagation();native('tap');metric=metric==='subs'?'views':'subs';drawGrid()};d.append(k,avatar(x),el('span','nm',x.name),b,el('small'));return d}));
-  const t=c.map(x=>fmt(x[metric])),cols=n===4?2:land?n:1,rows=n===4?2:land?1:n,f=Math.min((innerWidth/cols-40)/Math.max(...t.map(width)),innerHeight/rows*.24,92)+'px';
-  [...box.children].forEach((d,i)=>{const e=d.querySelector('.num');e.style.fontSize=f;roll(t[i],e);d.querySelector('small').textContent=T(metric==='subs'?'subscribers':'views')})}
+  const t=c.map(x=>fmt(x[metric])),cols=n===4?2:land?n:1,rows=n===4?2:land?1:n,f=Math.min((innerWidth/cols-40)/Math.max(...t.map((x,i)=>width(x,look(c[i].id).font))),innerHeight/rows*.24,92)+'px';
+  [...box.children].forEach((d,i)=>{dress(d,look(c[i].id));const e=d.querySelector('.num');e.style.fontSize=f;roll(t[i],e);d.querySelector('small').textContent=T(metric==='subs'?'subscribers':'views')})}
 function startGrid(){drawGrid();gridPoll.start()}
 $('grid').onclick=()=>{const on=$('grid').classList.toggle('clean');native('clean',on?'1':'0')};
 
 /* desk clock */
 let deskT=0;
 const deskPoll=poller(ok=>fresh([cur.id],ok,'dErr',l=>{if(!l[0])return;const d=l[0].subs-cur.subs;cur=l[0];remember(cur);drawDesk();if(d>0)bump($('dCount'),d,true)}));
-function clock(){const n=new Date(),two=x=>String(x).padStart(2,'0');$('dTime').textContent=two(n.getHours())+':'+two(n.getMinutes());$('dDate').textContent=n.toLocaleDateString(S.lang==='nl'?'nl-NL':'en-GB',{weekday:'long',day:'numeric',month:'long'})}
-function drawDesk(){$('dAv').src=cur.pic;roll(fmt(cur.subs),$('dNum'));$('dLab').textContent=T('subscribers')}
+function clock(){const n=new Date(),two=x=>String(x).padStart(2,'0');$('dTime').textContent=two(n.getHours())+':'+two(n.getMinutes())}
+function drawDesk(){const t=fmt(cur.subs);$('dAv').src=cur.pic;$('dWho').textContent=cur.name+' · '+T('subscribers');$('dNum').style.fontSize=Math.min((innerWidth-90)/width(t),innerHeight*.72)+'px';roll(t,$('dNum'))}
 function startDesk(){clock();clearInterval(deskT);deskT=setInterval(clock,1000);drawDesk();deskPoll.start();native('clean','1')}
 function stopDesk(){clearInterval(deskT);deskPoll.stop()}
 $('openDesk').onclick=e=>{e.stopPropagation();native('tap');$('desk').classList.remove('clean');$('dNum').replaceChildren();$('dErr').textContent='';go('desk')};
 $('desk').onclick=()=>$('desk').classList.toggle('clean');
 document.addEventListener('visibilitychange',()=>{const t=stack[stack.length-1];if(t==='grid'){gridPoll.stop();if(!document.hidden)startGrid()}if(t==='desk'){stopDesk();if(!document.hidden)startDesk()}});
-
-/* growth */
-let gM='subs',gR=30;
-$('openGrow').onclick=()=>{native('tap');gM=cur.subs==null?'views':'subs';go('grow');drawGrow()};
-$('gMet').onclick=e=>{const b=e.target.closest('button');if(b){native('tap');gM=b.dataset.v;drawGrow()}};
-$('gRan').onclick=e=>{const b=e.target.closest('button');if(b){native('tap');gR=+b.dataset.v;drawGrow()}};
-const signed=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
-function drawGrow(){
-  $('gMet').classList.toggle('short',gM==='views');$('gRan').style.setProperty('--i',[7,30,400].indexOf(gR));
-  const k=gM==='subs'?1:2,all=(HI[cur.id]||[]).filter(e=>e[k]!=null),TD=today(),l=all.filter(e=>e[0]>TD-gR),last=all[all.length-1];
-  const rest=()=>{$('gVal').textContent=fmt(cur[gM]);$('gDay').textContent=last?(last[0]===TD?T('Today'):dateText(last[0])):''};rest();
-  /* gain since the last reading on or before that day */
-  const gain=n=>{const a=all.filter(e=>e[0]<=TD-n).pop();return a&&last?signed(last[k]-a[k]):'–'};
-  $('tiles').replaceChildren(...[[T('Today'),1],[T('7 days'),7],[T('30 days'),30]].map(([t,n])=>{const d=el('div');const g=gain(n),b=el('b','',g);b.style.fontSize=(g.length<7?21:g.length<9?17:14)+'px';d.append(el('span','',t),b);return d}));
-  $('gNote').textContent=!isMine(cur.id)?T('Add this channel to My Channels to start saving its numbers.'):gM==='subs'&&cur.subs>=1000?T('YouTube rounds subscribers, so gains show up in steps of ')+dots(step(cur.subs))+'.':'';
-  $('gNote').hidden=!$('gNote').textContent;
-  $('logBox').hidden=!all.length;
-  const tb=$('log');tb.innerHTML='<tr>'+['Day','Total','Change'].map(x=>'<th>'+T(x)+'</th>').join('')+'</tr>';
-  all.slice(-60).reverse().forEach(e=>{const p=all[all.indexOf(e)-1],r=el('tr');r.append(el('td','',e[0]===TD?T('Today'):dateText(e[0],true)),el('td','',fmt(e[k])),el('td','',p?signed(e[k]-p[k]):'–'));tb.append(r)});
-  plot(l,k,rest)}
-function plot(l,k,rest){const box=$('plot');box.replaceChildren();box.onpointerdown=box.onpointermove=box.onpointerup=box.onpointerleave=box.onpointercancel=null;
-  if(l.length<2){const p=el('p','',T('The chart starts once there are two days of numbers. SubCount saves one each day you open it, and the widget helps on other days.'));p.style.paddingTop='44px';p.style.textAlign='center';box.append(p);return}
-  const W=box.clientWidth,Hh=box.clientHeight,vs=l.map(e=>e[k]);let lo=Math.min(...vs),hi=Math.max(...vs);
-  if(lo===hi){const s=k===1?step(lo):Math.max(1,Math.round(lo*.001));lo=Math.max(0,lo-s);hi+=s}
-  const top=18,bot=Hh-22,x=d=>4+(d-l[0][0])/(l[l.length-1][0]-l[0][0])*(W-10),y=v=>bot-(v-lo)/(hi-lo)*(bot-top);
-  const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('role','img');svg.setAttribute('aria-label',T('Line chart. The daily numbers are in the table below.'));
-  const add=(t,a,tx)=>{const e=document.createElementNS(NS,t);for(const q in a)e.setAttribute(q,a[q]);if(tx!=null)e.textContent=tx;svg.append(e);return e};
-  for(const v of [hi,lo]){add('line',{x1:0,x2:W,y1:y(v),y2:y(v),stroke:'rgba(255,255,255,.2)','stroke-width':1});const left=(v===hi)===(vs[vs.length-1]>=vs[0]);add('text',{x:left?0:W,y:y(v)-5,'text-anchor':left?'start':'end'},fmt(v))}
-  const pts=l.map(e=>x(e[0]).toFixed(1)+','+y(e[k]).toFixed(1));
-  add('path',{d:'M'+pts.join('L'),fill:'none',stroke:'#fff','stroke-width':2.5,'stroke-linejoin':'round','stroke-linecap':'round'});
-  add('text',{x:0,y:Hh-4},dateText(l[0][0],true));add('text',{x:W,y:Hh-4,'text-anchor':'end'},l[l.length-1][0]===today()?T('Today'):dateText(l[l.length-1][0],true));
-  const cr=add('line',{y1:top,y2:bot,stroke:'rgba(255,255,255,.55)','stroke-width':1,visibility:'hidden'}),e=l[l.length-1];
-  const dot=add('circle',{r:5,fill:'#fff',stroke:'rgba(0,0,0,.45)','stroke-width':2,cx:x(e[0]),cy:y(e[k])});
-  box.append(svg);
-  const end=()=>{cr.setAttribute('visibility','hidden');dot.setAttribute('cx',x(e[0]));dot.setAttribute('cy',y(e[k]));rest()};
-  box.onpointerdown=box.onpointermove=ev=>{const px=ev.clientX-box.getBoundingClientRect().left,n=l.reduce((a,b)=>Math.abs(x(b[0])-px)<Math.abs(x(a[0])-px)?b:a);
-    cr.setAttribute('x1',x(n[0]));cr.setAttribute('x2',x(n[0]));cr.setAttribute('visibility','visible');dot.setAttribute('cx',x(n[0]));dot.setAttribute('cy',y(n[k]));
-    $('gVal').textContent=fmt(n[k]);$('gDay').textContent=n[0]===today()?T('Today'):dateText(n[0])};
-  box.onpointerup=box.onpointerleave=box.onpointercancel=end}
 
 /* goal */
 $('setGoal').onclick=e=>{e.stopPropagation();native('tap');const g=S.goals[cur.id+metric];
@@ -759,9 +745,9 @@ $('saveKey').onclick=async()=>{const k=$('key').value.trim(),m=$('keyMsg');$('ke
 $('openGC').onclick=()=>native('open');
 
 /* tapping a widget opens that channel's live view */
-window.openVersus=(a,b)=>{if(!isMine(a)||!isMine(b)||a===b)return;closeSheet();pickMax=2;pair=[a,b];stack=['home','pick'];drawPick();$('startVs').click()};
-window.openGrid=ids=>{ids=ids.filter(isMine);if(ids.length<2)return;closeSheet();pickMax=4;pair=ids;stack=['home','pick'];drawPick();$('startVs').click()};
-window.openFromWidget=id=>{const c=S.mine.find(x=>x.id===id)||S.mine[0];if(!c)return;closeSheet();cur=c;stack=['home','chan'];fillChan();$('goLive').click()};
+window.openVersus=(a,b)=>whenSeen(()=>{if(!isMine(a)||!isMine(b)||a===b)return;closeSheet();pickMax=2;pair=[a,b];stack=['home','pick'];drawPick();$('startVs').click()});
+window.openGrid=ids=>whenSeen(()=>{ids=ids.filter(isMine);if(ids.length<2)return;closeSheet();pickMax=4;pair=ids;stack=['home','pick'];drawPick();$('startVs').click()});
+window.openFromWidget=id=>whenSeen(()=>{const c=S.mine.find(x=>x.id===id)||S.mine[0];if(!c)return;closeSheet();cur=c;stack=['home','chan'];fillChan();$('goLive').click()});
 
 try{if(window.__log)mergeLog(JSON.parse(window.__log))}catch(e){}
 /* tells the app where to draw Apple's glass buttons */

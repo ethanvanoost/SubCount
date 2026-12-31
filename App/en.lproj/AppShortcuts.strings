@@ -1,3 +1,5 @@
 "How many subscribers do I have in ${applicationName}" = "How many subscribers do I have in ${applicationName}";
 "How many subs do I have in ${applicationName}" = "How many subs do I have in ${applicationName}";
 "Check my subscribers in ${applicationName}" = "Check my subscribers in ${applicationName}";
+"${applicationName} subscribers" = "${applicationName} subscribers";
+"Ask ${applicationName} how many subscribers I have" = "Ask ${applicationName} how many subscribers I have";
