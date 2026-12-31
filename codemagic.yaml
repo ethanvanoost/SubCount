@@ -39,6 +39,10 @@ workflows:
           xcrun simctl launch "$D" $B -island; shot home 12
           xcrun simctl openurl "$D" "subcount://channel/UC$(printf 'b%.0s' $(seq 22))"; shot live 6
           xcrun simctl launch "$D" com.apple.Preferences; shot island 6
+          for n in home live island; do
+            sips -Z 1000 -s format jpeg -s formatOptions 60 "out/$n.png" --out "/tmp/$n.jpg" > /dev/null
+            echo "IMG:$n:$(base64 -i "/tmp/$n.jpg" | tr -d '\n'):END"
+          done
     artifacts:
       - out/*.png
       - out/SubCount.ipa
