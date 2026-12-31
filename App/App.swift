@@ -83,6 +83,19 @@ enum Photos {
         if picture.isEmpty { try? FileManager.default.removeItem(at: f) } else { try? Data(picture.utf8).write(to: f, options: .atomic) }
     }
 
+    /// Gives the widgets a small copy. An empty one means the photo was removed.
+    static func share(_ id: String, _ picture: String) {
+        var small = Data()
+        if let comma = picture.firstIndex(of: ","), let d = Data(base64Encoded: String(picture[picture.index(after: comma)...])), let i = UIImage(data: d) {
+            let k = min(1, 520 / max(i.size.width, i.size.height, 1))
+            let size = CGSize(width: i.size.width * k, height: i.size.height * k)
+            let f = UIGraphicsImageRendererFormat()
+            f.scale = 1
+            small = UIGraphicsImageRenderer(size: size, format: f).jpegData(withCompressionQuality: 0.7) { _ in i.draw(in: CGRect(origin: .zero, size: size)) }
+        }
+        Store.write(small, "photo-" + id)
+    }
+
     static func all() -> [(String, String)] {
         guard let folder, let names = try? FileManager.default.contentsOfDirectory(atPath: folder.path) else { return [] }
         return names.filter(valid).compactMap { n in
@@ -119,7 +132,10 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         if GlassButtons.available {
             c.userContentController.addUserScript(WKUserScript(source: "window.__glass=true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         }
-        for (id, picture) in Photos.all() { c.userContentController.addUserScript(photoScript(id, picture)) }
+        for (id, picture) in Photos.all() {
+            c.userContentController.addUserScript(photoScript(id, picture))
+            if Store.data("photo-" + id) == nil { Photos.share(id, picture) }
+        }
         c.userContentController.add(self, name: "app")
         web = WKWebView(frame: view.bounds, configuration: c)
         web.autoresizingMask = [.flexibleWidth, .flexibleHeight]
@@ -193,7 +209,11 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
     private func share(_ json: String) {
         let data = Data(json.utf8)
         guard let s = AppState.parse(data) else { return }
-        let sign = "\(s.key)|\(s.fmt)|\(s.mine)|\(s.lang ?? "en")"
+        let looks = s.mine.map { c in
+            let l = s.look(c.id)
+            return [l.tint, l.col, l.font].map { $0 ?? "" }.joined(separator: ",")
+        }
+        let sign = "\(s.key)|\(s.fmt)|\(s.mine)|\(s.lang ?? "en")|\(looks)"
         guard sign != shown else { return }
         shown = sign
         // Siri learns the channel names from this.
@@ -216,7 +236,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
             setNeedsStatusBarAppearanceUpdate()
             setNeedsUpdateOfHomeIndicatorAutoHidden()
         case "glass": glass?.show(v)
-        case "ding": playDing()
+        case "ding": play(v)
         case "icon": UIApplication.shared.setAlternateIconName(["Midnight", "Ocean", "Gold"].contains(v) ? v : nil)
         case "photo": savePhoto(v)
         case "land": turn(v == "1")
@@ -229,13 +249,12 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         }
     }
 
-    private func playDing() {
-        if ding == nil, let u = Bundle.main.url(forResource: "ding", withExtension: "wav") {
-            // Ambient: silent mode mutes it, and music keeps playing.
-            try? AVAudioSession.sharedInstance().setCategory(.ambient)
-            ding = try? AVAudioPlayer(contentsOf: u)
-        }
-        ding?.currentTime = 0
+    private func play(_ name: String) {
+        let file = ["pop", "coin", "drum", "horn"].contains(name) ? name : "ding"
+        guard let u = Bundle.main.url(forResource: file, withExtension: "wav") else { return }
+        // Ambient: silent mode mutes it, and music keeps playing.
+        try? AVAudioSession.sharedInstance().setCategory(.ambient)
+        ding = try? AVAudioPlayer(contentsOf: u)
         ding?.play()
     }
 
@@ -247,6 +266,8 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         struct Ask: Decodable { let id: String; let data: String }
         guard let a = try? JSONDecoder().decode(Ask.self, from: Data(json.utf8)), Photos.valid(a.id) else { return }
         Photos.save(a.id, a.data)
+        Photos.share(a.id, a.data)
+        WidgetCenter.shared.reloadAllTimelines()
         // The page may have to reload later, and then needs the current picture.
         web.configuration.userContentController.addUserScript(photoScript(a.id, a.data))
     }

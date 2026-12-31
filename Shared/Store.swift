@@ -15,6 +15,20 @@ struct AppState: Codable {
     var fmt: String
     var mine: [Channel]
     var lang: String?
+    var theme: Look?             // what a channel without its own look gets
+    var looks: [String: Look]?   // by channel id
+
+    /// The parts of a channel's look that widgets and share cards copy.
+    struct Look: Codable {
+        var tint: String?
+        var col: String?
+        var font: String?
+    }
+
+    func look(_ id: String) -> Look {
+        let own = looks?[id]
+        return Look(tint: own?.tint, col: own?.col ?? theme?.col, font: own?.font ?? theme?.font)
+    }
 
     static func parse(_ data: Data) -> AppState? {
         let s = try? JSONDecoder().decode(AppState.self, from: data)

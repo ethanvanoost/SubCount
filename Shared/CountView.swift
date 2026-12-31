@@ -10,6 +10,37 @@ struct CountModel {
     var fmt: String
     var avatar: UIImage?
     var background: UIImage?
+    var look = AppState.Look()
+
+    /// Everything a widget needs to draw one channel, in the look chosen for it in the app.
+    static func load(_ c: Channel, _ s: AppState) async -> CountModel {
+        let look = s.look(c.id)
+        let avatar = await YouTube.picture(c.pic)
+        let photo = Store.data("photo-" + c.id).flatMap(UIImage.init(data:))
+        let plain = photo.flatMap(Blur.darkened) ?? avatar.flatMap(Blur.backdrop)
+        return CountModel(channel: c, fmt: s.fmt, avatar: avatar, background: Blur.tinted(plain, look.tint), look: look)
+    }
+
+    var numberColor: Color { UIColor(hex: look.col).map(Color.init(uiColor:)) ?? .white }
+
+    func numberFont(_ size: CGFloat) -> Font {
+        switch look.font {
+        case "sans": return .system(size: size, weight: .bold)
+        case "serif": return .system(size: size, weight: .bold, design: .serif)
+        case "mono": return .system(size: size, weight: .bold, design: .monospaced)
+        case "slim": return .custom("AvenirNextCondensed-Bold", fixedSize: size)
+        case "chalk": return .custom("ChalkboardSE-Bold", fixedSize: size)
+        default: return .system(size: size, weight: .bold, design: .rounded)
+        }
+    }
+}
+
+extension UIColor {
+    /// "#1767c9"
+    convenience init?(hex: String?) {
+        guard let h = hex, h.count == 7, h.hasPrefix("#"), let v = Int(h.dropFirst(), radix: 16) else { return nil }
+        self.init(red: CGFloat(v >> 16 & 255) / 255, green: CGFloat(v >> 8 & 255) / 255, blue: CGFloat(v & 255) / 255, alpha: 1)
+    }
 }
 
 struct SmallCount: View {
@@ -19,7 +50,7 @@ struct SmallCount: View {
             Avatar(image: m.avatar, size: 56)
             Spacer(minLength: 6)
             Text(formatCount(m.channel.subs, m.fmt))
-                .font(.system(size: 34, weight: .bold, design: .rounded)).monospacedDigit()
+                .font(m.numberFont(34)).foregroundStyle(m.numberColor).monospacedDigit()
                 .lineLimit(1).minimumScaleFactor(0.45)
             Text(Lang.t("subscribers")).font(.system(size: 13, weight: .medium)).opacity(0.8)
         }
@@ -47,7 +78,7 @@ struct LongCount: View {
     }
     private func stat(_ n: String, _ label: String) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(n).font(.system(size: 30, weight: .bold, design: .rounded)).monospacedDigit()
+            Text(n).font(m.numberFont(30)).foregroundStyle(m.numberColor).monospacedDigit()
                 .lineLimit(1).minimumScaleFactor(0.5)
             Text(label).font(.system(size: 13, weight: .medium)).opacity(0.8)
         }
@@ -74,7 +105,7 @@ struct VersusCount: View {
             Avatar(image: m.avatar, size: 40)
             Text(m.channel.name).font(.system(size: 13, weight: .medium)).lineLimit(1)
             Text(formatCount(m.channel.subs, m.fmt))
-                .font(.system(size: 26, weight: .bold, design: .rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
+                .font(m.numberFont(26)).foregroundStyle(m.numberColor).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
         }
         .padding(.horizontal, 10)
         .frame(maxWidth: .infinity)
@@ -133,7 +164,7 @@ struct GridCount: View {
         Text(m.channel.name).font(.system(size: size, weight: .medium)).lineLimit(1)
     }
     private func count(_ m: CountModel, _ size: CGFloat) -> some View {
-        Text(formatCount(m.channel.subs, m.fmt)).font(.system(size: size, weight: .bold, design: .rounded))
+        Text(formatCount(m.channel.subs, m.fmt)).font(m.numberFont(size)).foregroundStyle(m.numberColor)
             .monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
     }
 }
@@ -202,6 +233,25 @@ struct Backdrop: View {
 }
 
 enum Blur {
+    /// A person's own photo, a bit darker so white text stays readable.
+    static func darkened(_ image: UIImage) -> UIImage? { tinted(image, "#000000", 0.28) }
+
+    /// The same see-through color layer the app puts over the picture.
+    static func tinted(_ image: UIImage?, _ hex: String?, _ amount: CGFloat = 0.6) -> UIImage? {
+        guard let color = UIColor(hex: hex) else { return image }
+        let f = UIGraphicsImageRendererFormat()
+        f.scale = 1
+        let size = image?.size ?? CGSize(width: 40, height: 40)
+        return UIGraphicsImageRenderer(size: size, format: f).image { c in
+            let all = CGRect(origin: .zero, size: size)
+            UIColor(red: 0.1, green: 0.1, blue: 0.12, alpha: 1).setFill()
+            c.fill(all)
+            image?.draw(in: all)
+            color.withAlphaComponent(amount).setFill()
+            UIRectFillUsingBlendMode(all, .normal)
+        }
+    }
+
     /// The profile picture, blurred and darkened like the app's live view.
     static func backdrop(_ image: UIImage) -> UIImage? {
         let f = UIGraphicsImageRendererFormat()

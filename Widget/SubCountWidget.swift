@@ -34,8 +34,7 @@ struct Provider: AppIntentTimelineProvider {
         let live = await YouTube.channel(saved.id, key: state.key)
         if let live { Store.log(live) }
         let c = live ?? saved
-        let avatar = await YouTube.picture(c.pic)
-        return CountEntry(date: Date(), model: CountModel(channel: c, fmt: state.fmt, avatar: avatar, background: avatar.flatMap(Blur.backdrop)))
+        return CountEntry(date: Date(), model: await CountModel.load(c, state))
     }
 
     private func note(_ s: String) -> CountEntry { CountEntry(date: Date(), message: s) }
@@ -115,13 +114,8 @@ struct VersusProvider: AppIntentTimelineProvider {
         let live = await YouTube.channels([first.id, second.id], key: state.key)
         live.forEach(Store.log)
         return VersusEntry(date: Date(),
-                           a: await model(live.first { $0.id == first.id } ?? first, state.fmt),
-                           b: await model(live.first { $0.id == second.id } ?? second, state.fmt))
-    }
-
-    private func model(_ c: Channel, _ fmt: String) async -> CountModel {
-        let avatar = await YouTube.picture(c.pic)
-        return CountModel(channel: c, fmt: fmt, avatar: avatar, background: avatar.flatMap(Blur.backdrop))
+                           a: await CountModel.load(live.first { $0.id == first.id } ?? first, state),
+                           b: await CountModel.load(live.first { $0.id == second.id } ?? second, state))
     }
 }
 
@@ -189,9 +183,7 @@ struct GridProvider: AppIntentTimelineProvider {
         live.forEach(Store.log)
         var models: [CountModel] = []
         for old in picked {
-            let c = live.first(where: { $0.id == old.id }) ?? old
-            let avatar = await YouTube.picture(c.pic)
-            models.append(CountModel(channel: c, fmt: state.fmt, avatar: avatar, background: avatar.flatMap(Blur.backdrop)))
+            models.append(await CountModel.load(live.first(where: { $0.id == old.id }) ?? old, state))
         }
         return GridEntry(date: Date(), models: models)
     }
