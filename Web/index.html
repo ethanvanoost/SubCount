@@ -132,12 +132,12 @@ h1{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1;margin-
 
 /* desk: the count fills the screen, the time sits in a corner */
 #desk{overflow:hidden}
-#dCount{position:absolute;inset:0 0 34px;display:grid;place-content:center}
+#dCount{position:absolute;inset:0 0 40px;display:grid;place-content:center}
 #dCount .plus{top:9%;right:9%;font-size:40px}
 #dRow{position:absolute;left:var(--l);right:var(--r);bottom:var(--b);display:flex;align-items:center;gap:11px;font-weight:600;font-size:17px;color:rgba(255,255,255,.9)}
 #dRow .av{width:34px;height:34px}
 #dWho{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#dTime{font-variant-numeric:tabular-nums;font-size:20px}
+#dTime{font-variant-numeric:tabular-nums;font-size:34px;line-height:1}
 #dErr,#gErr{position:absolute;left:var(--l);right:var(--r);bottom:calc(var(--b) + 44px);text-align:center;font-size:15px;color:#ffd0cf;z-index:3}
 
 /* swiping between channels */
@@ -429,9 +429,9 @@ function show(){const top=stack[stack.length-1];
   for(const s of ['home','add','chan','live','settings','pick','vs','video','theme','grid','desk'])$(s).classList.toggle('off',s!==top);
   native('awake',['live','vs','video','grid','desk'].includes(top)?'1':'0');native('land',top==='desk'?'1':'0');
   gridPoll.stop();stopDesk();stopLive();stopVs();stopVid();
-  if(top==='live')startLive();else if(top==='vs')startVs();else if(top==='video')startVid();else if(top==='grid')startGrid();else if(top==='desk')startDesk();else native('clean','0');
   const lk=['live','theme','desk'].includes(top);useLook(['live','theme','desk'].includes(top)?cur.id:null);
   if(lk)backdrop(PH[cur.id]||cur.pic,!!PH[cur.id],look(cur.id).tint);else backdrop(top==='chan'?cur.pic:top==='video'?vid.pic:'');
+  if(top==='live')startLive();else if(top==='vs')startVs();else if(top==='video')startVid();else if(top==='grid')startGrid();else if(top==='desk')startDesk();else native('clean','0');
   clearInterval(homeT);if(top==='home'){refresh();homeT=setInterval(refresh,60000)}}
 function go(s){document.activeElement&&document.activeElement.blur();stack.push(s);$(s).scrollTop=0;show()}
 function back(){if(stack.length>1){stack.pop();const t=stack[stack.length-1];if(t==='live')fillLive();if(t==='chan')fillChan();if(t==='home'){A.reset();H.draw();home()}if(t==='add')A.draw();if(t==='pick')drawPick();show()}}
@@ -569,13 +569,13 @@ const dayOf=d=>new Date(d*864e5);
 const dateText=(d,sh)=>{const x=dayOf(d),m=(S.lang==='nl'?MNL:MON)[x.getUTCMonth()];return x.getUTCDate()+' '+(sh?m.slice(0,3):m)+(!sh&&x.getUTCFullYear()!==new Date().getFullYear()?' '+x.getUTCFullYear():'')};
 const step=n=>n<1000?1:10**(String(Math.trunc(n)).length-3);
 function eta(n,v){if(v>=n)return'';
-  if(!isMine(cur.id))returnT('Add this channel to My Channels to get a goal date');
+  if(!isMine(cur.id))return T('Add this channel to My Channels to get a goal date');
   const k=metric==='subs'?1:2,l=(HI[cur.id]||[]).filter(e=>e[k]!=null&&e[0]>=today()-28);
   const a=l[0],days=a?today()-a[0]:0;
-  if(days<3)returnT('A goal date appears after 3 days of data');
+  if(days<3)return T('A goal date appears after 3 days of data');
   const grown=v-a[k];
   /* subscribers move in rounded steps, so one step says too little */
-  if(grown<=0||(metric==='subs'&&v>=1000&&grown<2*step(v)))returnT('Not enough growth yet for a goal date');
+  if(grown<=0||(metric==='subs'&&v>=1000&&grown<2*step(v)))return T('Not enough growth yet for a goal date');
   const left=Math.ceil((n-v)/(grown/days));
   return left>3650?T('More than 10 years away at this pace'):T('Around ')+dateText(today()+left)+T(' at this pace')}
 function width(t,f=FONT){if(f==='mono')return t.length*.63;let w=0;for(const ch of t)w+=ch==='.'?.3:/[MKB]/.test(ch)?.85:.64;return w}
