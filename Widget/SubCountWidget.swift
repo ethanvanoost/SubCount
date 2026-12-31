@@ -266,6 +266,7 @@ struct SubCountWidgets: WidgetBundle {
         SubCountWidget()
         VersusWidget()
         GridWidget()
+        IslandWidget()
         if #available(iOS 18.0, *) { LiveControl() }
     }
 }

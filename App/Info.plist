@@ -16,11 +16,32 @@
 	<dict>
 		<key>CFBundleAlternateIcons</key>
 		<dict>
+			<key>Candy</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array>
+					<string>IconCandy60x60</string>
+				</array>
+			</dict>
+			<key>Forest</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array>
+					<string>IconForest60x60</string>
+				</array>
+			</dict>
 			<key>Gold</key>
 			<dict>
 				<key>CFBundleIconFiles</key>
 				<array>
 					<string>IconGold60x60</string>
+				</array>
+			</dict>
+			<key>Grape</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array>
+					<string>IconGrape60x60</string>
 				</array>
 			</dict>
 			<key>Midnight</key>
@@ -30,11 +51,46 @@
 					<string>IconMidnight60x60</string>
 				</array>
 			</dict>
+			<key>Neon</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array>
+					<string>IconNeon60x60</string>
+				</array>
+			</dict>
 			<key>Ocean</key>
 			<dict>
 				<key>CFBundleIconFiles</key>
 				<array>
 					<string>IconOcean60x60</string>
+				</array>
+			</dict>
+			<key>Pixel</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array>
+					<string>IconPixel60x60</string>
+				</array>
+			</dict>
+			<key>Plus</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array>
+					<string>IconPlus60x60</string>
+				</array>
+			</dict>
+			<key>Snow</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array>
+					<string>IconSnow60x60</string>
+				</array>
+			</dict>
+			<key>Sunset</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array>
+					<string>IconSunset60x60</string>
 				</array>
 			</dict>
 		</dict>
@@ -50,6 +106,24 @@
 	<dict>
 		<key>CFBundleAlternateIcons</key>
 		<dict>
+			<key>Candy</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array>
+					<string>IconCandy60x60</string>
+					<string>IconCandy76x76</string>
+					<string>IconCandy83.5x83.5</string>
+				</array>
+			</dict>
+			<key>Forest</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array>
+					<string>IconForest60x60</string>
+					<string>IconForest76x76</string>
+					<string>IconForest83.5x83.5</string>
+				</array>
+			</dict>
 			<key>Gold</key>
 			<dict>
 				<key>CFBundleIconFiles</key>
@@ -57,6 +131,15 @@
 					<string>IconGold60x60</string>
 					<string>IconGold76x76</string>
 					<string>IconGold83.5x83.5</string>
+				</array>
+			</dict>
+			<key>Grape</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array>
+					<string>IconGrape60x60</string>
+					<string>IconGrape76x76</string>
+					<string>IconGrape83.5x83.5</string>
 				</array>
 			</dict>
 			<key>Midnight</key>
@@ -68,6 +151,15 @@
 					<string>IconMidnight83.5x83.5</string>
 				</array>
 			</dict>
+			<key>Neon</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array>
+					<string>IconNeon60x60</string>
+					<string>IconNeon76x76</string>
+					<string>IconNeon83.5x83.5</string>
+				</array>
+			</dict>
 			<key>Ocean</key>
 			<dict>
 				<key>CFBundleIconFiles</key>
@@ -75,6 +167,42 @@
 					<string>IconOcean60x60</string>
 					<string>IconOcean76x76</string>
 					<string>IconOcean83.5x83.5</string>
+				</array>
+			</dict>
+			<key>Pixel</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array>
+					<string>IconPixel60x60</string>
+					<string>IconPixel76x76</string>
+					<string>IconPixel83.5x83.5</string>
+				</array>
+			</dict>
+			<key>Plus</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array>
+					<string>IconPlus60x60</string>
+					<string>IconPlus76x76</string>
+					<string>IconPlus83.5x83.5</string>
+				</array>
+			</dict>
+			<key>Snow</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array>
+					<string>IconSnow60x60</string>
+					<string>IconSnow76x76</string>
+					<string>IconSnow83.5x83.5</string>
+				</array>
+			</dict>
+			<key>Sunset</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array>
+					<string>IconSunset60x60</string>
+					<string>IconSunset76x76</string>
+					<string>IconSunset83.5x83.5</string>
 				</array>
 			</dict>
 		</dict>
@@ -128,6 +256,8 @@
 	<string>Only used if you record a video while picking a background.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Lets you save a share card to your photos.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

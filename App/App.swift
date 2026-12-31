@@ -5,6 +5,7 @@ import WidgetKit
 import SwiftUI
 import AVFoundation
 import BackgroundTasks
+import ActivityKit
 
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -34,9 +35,9 @@ enum Background {
 
     static func run() async {
         guard let d = UserDefaults.standard.string(forKey: "state")?.data(using: .utf8), let s = AppState.parse(d) else { return }
-        for c in await YouTube.channels(s.mine.map(\.id), key: s.key) {
-            Store.log(c)
-        }
+        let now = await YouTube.channels(s.mine.map(\.id), key: s.key)
+        now.forEach(Store.log)
+        await Island.update(now, s)
     }
 }
 
@@ -60,7 +61,10 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         (window?.rootViewController as? WebController)?.open(c.first?.url)
     }
 
-    func sceneWillEnterForeground(_ scene: UIScene) { (window?.rootViewController as? WebController)?.mergeLog() }
+    func sceneWillEnterForeground(_ scene: UIScene) {
+        (window?.rootViewController as? WebController)?.mergeLog()
+        (window?.rootViewController as? WebController)?.tellIsland()
+    }
 
     func sceneDidEnterBackground(_ scene: UIScene) {
         WidgetCenter.shared.reloadAllTimelines()
@@ -104,6 +108,11 @@ enum Photos {
     }
 }
 
+private extension ActivityAuthorizationInfo {
+    /// iPads have no Dynamic Island.
+    @MainActor static var supported: Bool { UIDevice.current.userInterfaceIdiom == .phone }
+}
+
 final class WebController: UIViewController, WKScriptMessageHandler, WKNavigationDelegate {
     private var web: WKWebView!
     private var clean = false
@@ -112,7 +121,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
     private var pending: String?
     private var shown: String?
     private var link: Bool?
-    private var glass: GlassButtons?
+    private var glass: GlassBars?
     private var ding: AVAudioPlayer?
 
     override func viewDidLoad() {
@@ -129,7 +138,10 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
             c.userContentController.addUserScript(WKUserScript(source: "window.\(name)=\(js);", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         }
         if let saved { share(saved) }
-        if GlassButtons.available {
+        if ActivityAuthorizationInfo.supported {
+            c.userContentController.addUserScript(WKUserScript(source: "window.__island=true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
+        if GlassBars.available {
             c.userContentController.addUserScript(WKUserScript(source: "window.__glass=true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         }
         for (id, picture) in Photos.all() {
@@ -146,10 +158,35 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         web.scrollView.isScrollEnabled = false
         web.navigationDelegate = self
         view.addSubview(web)
-        glass = GlassButtons(host: view) { [weak self] id in self?.web.evaluateJavaScript("gtap(\(id))") }
+        glass = GlassBars(host: view) { [weak self] id in self?.web.evaluateJavaScript("gtap(\(id))") }
         load()
         NotificationCenter.default.addObserver(self, selector: #selector(openRequested), name: LiveRequest.name, object: nil)
         openRequested()
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        glass?.layout(in: view)
+    }
+
+    override func viewSafeAreaInsetsDidChange() {
+        super.viewSafeAreaInsetsDidChange()
+        glass?.layout(in: view)
+    }
+
+    /// Lets the page know which channel is in the Dynamic Island.
+    func tellIsland(failed: Bool = false) {
+        guard loaded else { return }
+        web.evaluateJavaScript("setIsland('\(Island.current?.attributes.id ?? "")',\(failed))")
+    }
+
+    private func island(_ id: String) async {
+        guard let d = UserDefaults.standard.string(forKey: "state")?.data(using: .utf8), let s = AppState.parse(d) else { return }
+        guard let c = s.mine.first(where: { $0.id == id }) else {
+            await Island.stop()
+            return tellIsland()
+        }
+        tellIsland(failed: !(await Island.start(c, s)))
     }
 
     /// The Control Center button asked for a channel.
@@ -182,8 +219,12 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
     func webViewWebContentProcessDidTerminate(_ w: WKWebView) { load() }
     func webView(_ w: WKWebView, didFinish n: WKNavigation!) {
         loaded = true
+        tellIsland()
         if let link { web.evaluateJavaScript("setLinked(\(link))") }
         openPending()
+        #if DEBUG
+        if CommandLine.arguments.contains("-island"), let s = Store.read(), let c = s.mine.first { Task { await island(c.id) } }
+        #endif
     }
 
     /// subcount://channel/<id> or subcount://versus/<id>/<id>, sent by a tapped widget.
@@ -229,6 +270,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         case "save":
             UserDefaults.standard.set(v, forKey: "state")
             share(v)
+            if let s = AppState.parse(Data(v.utf8)) { Task { await Island.update(s.mine, s) } }
         case "hist": UserDefaults.standard.set(v, forKey: "hist")
         case "awake": UIApplication.shared.isIdleTimerDisabled = v == "1"
         case "clean":
@@ -237,7 +279,8 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
             setNeedsUpdateOfHomeIndicatorAutoHidden()
         case "glass": glass?.show(v)
         case "ding": play(v)
-        case "icon": UIApplication.shared.setAlternateIconName(["Midnight", "Ocean", "Gold"].contains(v) ? v : nil)
+        case "icon": UIApplication.shared.setAlternateIconName(["Midnight", "Ocean", "Gold", "Grape", "Forest", "Candy", "Snow", "Sunset", "Neon", "Pixel", "Plus"].contains(v) ? v : nil)
+        case "island": Task { await island(v) }
         case "photo": savePhoto(v)
         case "land": turn(v == "1")
         case "share": Task { await shareCard(v) }
