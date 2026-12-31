@@ -28,6 +28,8 @@ workflows:
       - name: Screenshots
         ignore_failure: true
         script: |
+          # Only when the commit message asks for it, because it takes 6 minutes.
+          git log -1 --pretty=%s | grep -q 'shots' || exit 0
           D=$(xcrun simctl list devices available | grep -E 'iPhone [0-9]+ Pro \(' | tail -1 | grep -oE '[0-9A-F-]{36}')
           (xcrun simctl boot "$D"; xcrun simctl bootstatus "$D") || true
           xcodebuild -project SubCount.xcodeproj -scheme SubCount -configuration Debug -sdk iphonesimulator -destination "id=$D" \
