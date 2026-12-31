@@ -32,21 +32,21 @@ final class ShareController: UIViewController {
         started = true
         _ = Store.read()   // sets the language
         Task {
-            guard let link = await link() else {
+            guard let link = await findLink() else {
                 label.text = Lang.dutch ? "Dit is geen link van YouTube." : "This isn’t a YouTube link."
                 return
             }
             Store.write(Data(link.utf8), "shared")
             var u = URLComponents(string: "subcount://find")
             u?.queryItems = [URLQueryItem(name: "u", value: link)]
-            if let url = u?.url, await openApp(url) { return finish() }
             label.text = Lang.dutch ? "Klaar. Open SubCount om het te bekijken." : "Done. Open SubCount to see it."
+            if let url = u?.url { openApp(url) }
         }
     }
 
     private func finish() { extensionContext?.completeRequest(returningItems: nil) }
 
-    private func link() async -> String? {
+    private func findLink() async -> String? {
         let items = (extensionContext?.inputItems as? [NSExtensionItem] ?? []).flatMap { $0.attachments ?? [] }
         for i in items {
             for type in [UTType.url.identifier, UTType.plainText.identifier] where i.hasItemConformingToTypeIdentifier(type) {
@@ -59,12 +59,19 @@ final class ShareController: UIViewController {
     }
 
     /// Share menus have no official way to open their app, so this asks the app object behind the screen.
-    private func openApp(_ url: URL) async -> Bool {
+    /// When iOS says no, the text stays and the app finds the link itself later.
+    private func openApp(_ url: URL) {
+        typealias Open = @convention(c) (AnyObject, Selector, NSURL, NSDictionary, @escaping @convention(block) (Bool) -> Void) -> Void
+        let name = NSSelectorFromString("openURL:options:completionHandler:")
         var r: UIResponder? = self
         while let now = r {
-            if let app = now as? UIApplication { return await app.open(url) }
+            if now is UIApplication, now.responds(to: name), let code = now.method(for: name) {
+                unsafeBitCast(code, to: Open.self)(now, name, url as NSURL, [:]) { ok in
+                    DispatchQueue.main.async { if ok { self.finish() } }
+                }
+                return
+            }
             r = now.next
         }
-        return false
     }
 }
