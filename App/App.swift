@@ -259,6 +259,13 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
                 NSLog("SUBTEST island=%@ picture=%d", Island.current?.id ?? "none", Island.current?.attributes.pic.count ?? -1)
             }
         }
+        Task {
+            for _ in 0..<4 {
+                try? await Task.sleep(for: .seconds(3))
+                let r = try? await web.evaluateJavaScript("stack.join()+' ng='+document.documentElement.className+' ok='+document.body.className+' err='+(window.__err||'none')")
+                NSLog("SUBTEST page=%@", r as? String ?? "no answer")
+            }
+        }
         if CommandLine.arguments.contains("-live") { web.evaluateJavaScript("openFromWidget('')") }
         #endif
     }
