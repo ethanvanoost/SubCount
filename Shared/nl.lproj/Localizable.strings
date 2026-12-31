@@ -19,3 +19,7 @@
 "Up to four channels at once." = "Tot vier kanalen tegelijk.";
 "Get subscriber count" = "Vraag aantal abonnees op";
 "Tells you how many subscribers a saved channel has." = "Vertelt hoeveel abonnees een bewaard kanaal heeft.";
+"Get subscribers of a channel" = "Vraag abonnees van een kanaal op";
+"Asks for one of your saved channels and tells you its subscribers." = "Vraagt om een van je bewaarde kanalen en vertelt het aantal abonnees.";
+"Which channel?" = "Welk kanaal?";
+"Subscribers of a channel" = "Abonnees van een kanaal";

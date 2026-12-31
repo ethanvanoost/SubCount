@@ -11,9 +11,18 @@ struct ChannelEntity: AppEntity {
     var displayRepresentation: DisplayRepresentation { DisplayRepresentation(title: "\(name)") }
 }
 
-struct ChannelQuery: EntityQuery {
+struct ChannelQuery: EntityStringQuery {
     private var all: [ChannelEntity] { (Store.read()?.mine ?? []).map { ChannelEntity(id: $0.id, name: $0.name) } }
     func entities(for ids: [String]) async throws -> [ChannelEntity] { all.filter { ids.contains($0.id) } }
+    /// Finds a saved channel by a spoken or typed name: "ethan van oost" matches "Ethan van Oost".
+    func entities(matching text: String) async throws -> [ChannelEntity] {
+        func plain(_ s: String) -> String {
+            s.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil).filter { $0.isLetter || $0.isNumber }
+        }
+        let wanted = plain(text)
+        guard !wanted.isEmpty else { return all }
+        return all.filter { plain($0.name).contains(wanted) || wanted.contains(plain($0.name)) && !plain($0.name).isEmpty }
+    }
     func suggestedEntities() async throws -> [ChannelEntity] {
         // An empty list just closes the menu, so say what to do instead.
         all.isEmpty ? [ChannelEntity(id: "none", name: "Open SubCount and add a channel first")] : all

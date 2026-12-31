@@ -19,3 +19,7 @@
 "Up to four channels at once." = "Up to four channels at once.";
 "Get subscriber count" = "Get subscriber count";
 "Tells you how many subscribers a saved channel has." = "Tells you how many subscribers a saved channel has.";
+"Get subscribers of a channel" = "Get subscribers of a channel";
+"Asks for one of your saved channels and tells you its subscribers." = "Asks for one of your saved channels and tells you its subscribers.";
+"Which channel?" = "Which channel?";
+"Subscribers of a channel" = "Subscribers of a channel";

@@ -7,14 +7,28 @@ struct SubscriberCount: AppIntent {
     @Parameter(title: "Channel") var channel: ChannelEntity?
 
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
-        let text = await answer()
+        let text = await Answer.subscribers(channel?.id)
         return .result(value: text, dialog: "\(text)")
     }
+}
 
+/// "How many subscribers does Ethan have in SubCount?" Looks through the saved channels.
+struct ChannelSubscribers: AppIntent {
+    static let title: LocalizedStringResource = "Get subscribers of a channel"
+    static let description = IntentDescription("Asks for one of your saved channels and tells you its subscribers.")
+    @Parameter(title: "Channel", requestValueDialog: "Which channel?") var channel: ChannelEntity
+
+    func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
+        let text = await Answer.subscribers(channel.id)
+        return .result(value: text, dialog: "\(text)")
+    }
+}
+
+enum Answer {
     /// Siri speaks the iPhone's language, so this follows that and not the switch in the app.
-    private func answer() async -> String {
+    static func subscribers(_ id: String?) async -> String {
         let nl = Bundle.main.preferredLocalizations.first == "nl"
-        guard let state = Store.read(), let saved = state.mine.first(where: { $0.id == channel?.id }) ?? state.mine.first else {
+        guard let state = Store.read(), let saved = state.mine.first(where: { $0.id == id }) ?? state.mine.first else {
             return nl ? "Voeg eerst een kanaal toe in SubCount." : "Add a channel in SubCount first."
         }
         let c = await YouTube.channel(saved.id, key: state.key) ?? saved
@@ -32,10 +46,20 @@ struct SiriShortcuts: AppShortcutsProvider {
         AppShortcut(intent: SubscriberCount(),
                     phrases: ["How many subscribers do I have in \(.applicationName)",
                               "How many subs do I have in \(.applicationName)",
+                              "How much subscribers do I have in \(.applicationName)",
+                              "How much subs do I have in \(.applicationName)",
                               "Check my subscribers in \(.applicationName)",
+                              "Check my subs in \(.applicationName)",
                               "\(.applicationName) subscribers",
                               "Ask \(.applicationName) how many subscribers I have"],
                     shortTitle: "Subscribers",
                     systemImageName: "person.2.fill")
+        AppShortcut(intent: ChannelSubscribers(),
+                    phrases: ["How many subscribers does \(\.$channel) have in \(.applicationName)",
+                              "How many subs does \(\.$channel) have in \(.applicationName)",
+                              "How much subscribers does \(\.$channel) have in \(.applicationName)",
+                              "How much subs does \(\.$channel) have in \(.applicationName)"],
+                    shortTitle: "Subscribers of a channel",
+                    systemImageName: "person.crop.circle.badge.questionmark")
     }
 }

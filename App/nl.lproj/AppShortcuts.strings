@@ -1,5 +1,12 @@
 "How many subscribers do I have in ${applicationName}" = "Hoeveel abonnees heb ik in ${applicationName}";
-"How many subs do I have in ${applicationName}" = "Hoeveel abonnees heb ik op ${applicationName}";
+"How many subs do I have in ${applicationName}" = "Hoeveel subs heb ik in ${applicationName}";
+"How much subscribers do I have in ${applicationName}" = "Hoeveel abonnees heb ik op ${applicationName}";
+"How much subs do I have in ${applicationName}" = "Hoeveel subs heb ik op ${applicationName}";
 "Check my subscribers in ${applicationName}" = "Bekijk mijn abonnees in ${applicationName}";
+"Check my subs in ${applicationName}" = "Check mijn subs in ${applicationName}";
 "${applicationName} subscribers" = "${applicationName} abonnees";
 "Ask ${applicationName} how many subscribers I have" = "Vraag ${applicationName} hoeveel abonnees ik heb";
+"How many subscribers does ${channel} have in ${applicationName}" = "Hoeveel abonnees heeft ${channel} in ${applicationName}";
+"How many subs does ${channel} have in ${applicationName}" = "Hoeveel subs heeft ${channel} in ${applicationName}";
+"How much subscribers does ${channel} have in ${applicationName}" = "Hoeveel abonnees heeft ${channel} op ${applicationName}";
+"How much subs does ${channel} have in ${applicationName}" = "Hoeveel subs heeft ${channel} op ${applicationName}";

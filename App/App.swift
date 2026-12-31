@@ -196,6 +196,8 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         let sign = "\(s.key)|\(s.fmt)|\(s.mine)|\(s.lang ?? "en")"
         guard sign != shown else { return }
         shown = sign
+        // Siri learns the channel names from this.
+        SiriShortcuts.updateAppShortcutParameters()
         let linked = Store.write(data)
         if loaded { web.evaluateJavaScript("setLinked(\(linked))") } else { link = linked }
         WidgetCenter.shared.reloadAllTimelines()
