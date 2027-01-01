@@ -42,4 +42,7 @@ jobs:
           target: google_apis
           profile: pixel_6
           disable-animations: false
+          ram-size: 4096M
+          cores: 4
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swangle_indirect
           script: bash .github/android-test.sh
