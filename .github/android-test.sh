@@ -1,6 +1,9 @@
 #!/bin/bash
 # Starts the app with made-up channels, takes pictures, and checks that data survives.
 P=com.subcount.viewer
+adb() { timeout 60 "$(which adb)" "$@" < /dev/null; }
+# Sent after every step, because stopping the emulator sometimes never ends.
+send() { (cd out && rm -rf .git && git init -q -b android-out && git add . && git -c user.name=build -c user.email=build@localhost commit -qm "tested: $1" && timeout 60 git push -qf "$TO" android-out; rm -rf .git); }
 shot() { sleep "$2"; adb exec-out screencap -p > out/$1.png; }
 prefs() { adb shell run-as $P cat shared_prefs/subcount.xml; }
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
@@ -16,7 +19,7 @@ PY
 adb push /tmp/p.xml /data/local/tmp/p.xml && adb shell "cat /data/local/tmp/p.xml | run-as $P sh -c 'mkdir -p shared_prefs; cat > shared_prefs/subcount.xml'"
 adb shell am start -W -n $P/.IconRed; shot home 9
 adb shell am start -W -n $P/.MainActivity --esa open UCaaaaaaaaaaaaaaaaaaaaaa; shot live 7
-adb shell input keyevent BACK; sleep 1; adb shell input keyevent BACK; sleep 1; shot back 1
+adb shell input keyevent BACK; sleep 1; adb shell input keyevent BACK; sleep 1; shot back 1; send part
 adb shell am start -W -n $P/.MainActivity -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "https://youtu.be/abc"; shot shared 4
 adb shell am start -W -n $P/.MainActivity --esa open UCaaaaaaaaaaaaaaaaaaaaaa,UCbbbbbbbbbbbbbbbbbbbbbb; shot versus 6
 echo "before: $(prefs | grep -o 'rev&quot;:[0-9]*' | head -1)" > out/test.txt
@@ -24,4 +27,5 @@ adb shell am force-stop $P; adb shell am start -W -n $P/.IconRed; sleep 7
 echo "after: $(prefs | grep -o 'rev&quot;:[0-9]*' | head -1) channels: $(prefs | grep -o 'UC[a-z]*&quot;,&quot;name' | wc -l)" >> out/test.txt
 adb shell cmd appwidget grantbind --package $P --user 0 2>/dev/null
 adb logcat -d | grep -E "AndroidRuntime|chromium.*(Uncaught|ERROR:CONSOLE)|$P.*(FATAL|Exception)" | tail -60 > out/logcat.txt
+send done
 exit 0

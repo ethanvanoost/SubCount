@@ -32,16 +32,14 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Try it in an emulator
         continue-on-error: true
+        timeout-minutes: 15
+        env:
+          TO: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: 33
           arch: x86_64
           target: google_apis
           profile: pixel_6
           disable-animations: false
           script: bash .github/android-test.sh
-      - name: Publish the pictures
-        if: always()
-        run: |
-          cd out && git init -q -b android-out && git add . && git -c user.name=build -c user.email=build@localhost commit -qm "Android build of ${{ github.sha }}, tested"
-          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} android-out
