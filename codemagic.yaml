@@ -39,14 +39,22 @@ workflows:
           S=$(python3 -c "import json;print(json.dumps({'key':'','fmt':'exact','goals':{'UC'+'a'*22+'subs':{'n':1500000}},'looks':{'UC'+'a'*22:{'tint':'#000000','col':'#22e0ff>#ff3d9a','font':'round','glow':True,'fall':'bat'}},'theme':{'both':True,'bar':'ring','barCol':'count','clock':True,'next':True,'mode':'light','acc':'#0a7aff','col':'#ffd60a>#ff3d7f','font':'round'},'mine':[{'id':'UC'+c*22,'name':n,'pic':'https://avatars.githubusercontent.com/u/9919?s=240','subs':s,'views':s*90,'videos':12,'handle':''} for c,n,s in (('a','Harbor Kitchen',1430000),('b','Night Trains',2010),('d','Pixel Forge',89400),('e','Tiny Farm',560),('f','Loud Garage',7710),('g','Moon Atlas',15600))]}))")
           xcrun simctl spawn "$D" defaults write $B state -string "$S"
           shot() { sleep "$2"; xcrun simctl io "$D" screenshot "out/$1.png"; }
-          xcrun simctl launch "$D" $B -island; shot home 25
-          xcrun simctl terminate "$D" $B; xcrun simctl launch "$D" $B -live; shot live 25
-          xcrun simctl terminate "$D" $B; xcrun simctl launch "$D" $B -tv; shot tv 8
-          xcrun simctl terminate "$D" $B; xcrun simctl launch "$D" $B -tv -dots; shot card 8
-          xcrun simctl terminate "$D" $B; xcrun simctl launch "$D" $B -island; sleep 12
+          island() { # name, bar style, count color, bar color
+            T=$(python3 -c "import json,sys;s=json.loads(sys.argv[1]);s['theme']['bar']=sys.argv[2];s['theme']['barCol']=sys.argv[4];s['looks']={};s['theme']['col']=sys.argv[3];print(json.dumps(s))" "$S" "$2" "$3" "$4")
+            xcrun simctl terminate "$D" $B || true
+            xcrun simctl spawn "$D" defaults write $B state -string "$T"
+            xcrun simctl launch "$D" $B -island; sleep "$5"
+            xcrun simctl launch "$D" com.apple.Preferences; shot "$1" 12
+          }
+          island warm bar '#ffffff' '' 30
+          island plain bar '#ffffff' '' 14
+          island colors bar '#22e0ff>#ff3d9a' count 14
+          island ring ring '#ffffff' '' 14
+          island ringcolors ring '#22e0ff>#ff3d9a' count 14
           xcrun simctl spawn "$D" log show --last 4m --predicate 'eventMessage CONTAINS "SUBTEST"' --style compact | tail -14
-          for n in live tv card; do
-            sips -Z 1000 -s format jpeg -s formatOptions 60 "out/$n.png" --out "/tmp/$n.jpg" > /dev/null
+          for n in warm plain colors ring ringcolors; do
+            sips -c 420 1206 --cropOffset 1 0 "out/$n.png" --out "/tmp/$n.png" > /dev/null
+            sips -s format jpeg -s formatOptions 70 "/tmp/$n.png" --out "/tmp/$n.jpg" > /dev/null
             echo "IMG:$n:$(base64 -i "/tmp/$n.jpg" | tr -d '\n'):END"
           done
     artifacts:
