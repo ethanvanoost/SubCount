@@ -1,0 +1,4 @@
+build/
+.gradle/
+app/src/main/assets/index.html
+app/src/main/assets/*.wav

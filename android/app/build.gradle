@@ -1,0 +1,27 @@
+plugins { id "com.android.application" }
+
+// The version and the page are shared with the iPhone app.
+def project_yml = file("../../project.yml").text
+def version_name = (project_yml =~ /MARKETING_VERSION: "([^"]+)"/)[0][1]
+def version_code = (project_yml =~ /CURRENT_PROJECT_VERSION: "([^"]+)"/)[0][1] as int
+
+android {
+    namespace "com.subcount.viewer"
+    compileSdk 35
+    defaultConfig {
+        applicationId "com.subcount.viewer"
+        minSdk 26
+        targetSdk 35
+        versionCode version_code
+        versionName version_name
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
+
+tasks.register("shared", Copy) {
+    from("../../Web") { include "index.html" }
+    from("../../App") { include "*.wav" }
+    into "src/main/assets"
+}
+preBuild.dependsOn "shared"

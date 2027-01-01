@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_one">One channel</string>
+    <string name="w_two">Versus</string>
+    <string name="w_four">Grid</string>
+</resources>
