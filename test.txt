@@ -1,0 +1,3 @@
+saved after the tour: seen&quot;:true rev&quot;:1
+changed: fmt&quot;:&quot;short rev&quot;:6
+after restart: fmt&quot;:&quot;short rev&quot;:6 channels 4
