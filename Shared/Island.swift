@@ -58,6 +58,12 @@ enum Island {
         return UIGraphicsImageRenderer(size: size, format: f).jpegData(withCompressionQuality: quality) { _ in i.draw(in: CGRect(origin: .zero, size: size)) }
     }
 
+    /// Ends leftovers from an earlier start. Two at once would share the Dynamic Island and hide the count.
+    static func tidy() async {
+        guard let keep = current?.id else { return }
+        for a in Activity<CountActivity>.activities where a.id != keep { await a.end(nil, dismissalPolicy: .immediate) }
+    }
+
     static func stop() async {
         for a in Activity<CountActivity>.activities { await a.end(nil, dismissalPolicy: .immediate) }
     }

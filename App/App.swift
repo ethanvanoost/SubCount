@@ -72,9 +72,15 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         (window?.rootViewController as? WebController)?.open(c.first?.url)
     }
 
+    func sceneDidDisconnect(_ scene: UIScene) {
+        (window?.rootViewController as? WebController)?.close()
+        window = nil
+    }
+
     func sceneWillEnterForeground(_ scene: UIScene) {
         (window?.rootViewController as? WebController)?.mergeLog()
         (window?.rootViewController as? WebController)?.tellIsland()
+        Task { await Island.tidy() }
     }
 
     func sceneDidEnterBackground(_ scene: UIScene) {
@@ -98,6 +104,35 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             id = .invalid
         }
         id = app.beginBackgroundTask { work.cancel() }
+    }
+}
+
+/// The app's data is kept twice: in the app, and in the store that the widgets read.
+enum Saves {
+    private struct Mark: Decodable {
+        struct Item: Decodable {}
+        let rev: Double?
+        let key: String?
+        let mine: [Item]?
+    }
+
+    /// The save number first. Without one, the copy that holds the most.
+    private static func rank(_ s: String) -> (Double, Int)? {
+        guard let m = try? JSONDecoder().decode(Mark.self, from: Data(s.utf8)) else { return nil }
+        return (m.rev ?? 0, (m.mine?.count ?? 0) + (m.key?.isEmpty == false ? 1 : 0))
+    }
+
+    static func best() -> String? {
+        [UserDefaults.standard.string(forKey: "state"), Store.data("state").flatMap { String(data: $0, encoding: .utf8) }]
+            .compactMap { s in s.flatMap { v in rank(v).map { (v, $0) } } }
+            .max { $0.1 < $1.1 }?.0
+    }
+
+    /// Whether this is a later version than what is saved now.
+    static func newer(_ s: String) -> Bool {
+        guard let new = rank(s) else { return false }
+        guard let old = best().flatMap(rank) else { return true }
+        return new.0 > old.0
     }
 }
 
@@ -144,6 +179,8 @@ private extension ActivityAuthorizationInfo {
 
 final class WebController: UIViewController, WKScriptMessageHandler, WKNavigationDelegate {
     private var web: WKWebView!
+    private var closed = false
+    private var refused = Date.distantPast
     private var clean = false
     private var light = false
     private var loaded = false
@@ -153,32 +190,15 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
     private var link: Bool?
     private var glass: GlassBars?
     private var ding: AVAudioPlayer?
+    #if DEBUG
+    private var edited = false
+    #endif
 
     override func viewDidLoad() {
         super.viewDidLoad()
         let ink = UIColor(red: 0.031, green: 0.031, blue: 0.039, alpha: 1)
         view.backgroundColor = ink
         let c = WKWebViewConfiguration()
-        let saved = UserDefaults.standard.string(forKey: "state")
-        setMode(saved)
-        let start = ["__saved": saved,
-                     "__hist": UserDefaults.standard.string(forKey: "hist"),
-                     "__log": Store.data("log").flatMap { String(data: $0, encoding: .utf8) }]
-        for (name, value) in start {
-            guard let value, let js = quoted(value) else { continue }
-            c.userContentController.addUserScript(WKUserScript(source: "window.\(name)=\(js);", injectionTime: .atDocumentStart, forMainFrameOnly: true))
-        }
-        if let saved { share(saved) }
-        if ActivityAuthorizationInfo.supported {
-            c.userContentController.addUserScript(WKUserScript(source: "window.__island=true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
-        }
-        if GlassBars.available {
-            c.userContentController.addUserScript(WKUserScript(source: "window.__glass=true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
-        }
-        for (id, picture) in Photos.all() {
-            c.userContentController.addUserScript(photoScript(id, picture))
-            if Store.data("photo-" + id) == nil { Photos.share(id, picture) }
-        }
         c.userContentController.add(self, name: "app")
         web = WKWebView(frame: view.bounds, configuration: c)
         web.autoresizingMask = [.flexibleWidth, .flexibleHeight]
@@ -190,7 +210,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         web.navigationDelegate = self
         view.addSubview(web)
         glass = GlassBars(host: view) { [weak self] id in self?.web.evaluateJavaScript("gtap(\(id))") }
-        load()
+        start()
         NotificationCenter.default.addObserver(self, selector: #selector(openRequested), name: LiveRequest.name, object: nil)
         openRequested()
     }
@@ -240,7 +260,57 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         web.evaluateJavaScript("mergeLog(JSON.parse(\(js)))")
     }
 
+    /// While the iPhone is locked, saved data can't always be read, and the app would look empty.
+    private func start() {
+        if UIApplication.shared.isProtectedDataAvailable { return load() }
+        NotificationCenter.default.addObserver(self, selector: #selector(unlocked), name: UIApplication.protectedDataDidBecomeAvailableNotification, object: nil)
+    }
+
+    @objc private func unlocked() {
+        NotificationCenter.default.removeObserver(self, name: UIApplication.protectedDataDidBecomeAvailableNotification, object: nil)
+        load()
+    }
+
+    /// What the page knows from its first moment. Read again for every load: iOS often ends the page in the background,
+    /// and the next one has to start with the newest data.
+    private func prepare() {
+        let u = web.configuration.userContentController
+        u.removeAllUserScripts()
+        let saved = Saves.best()
+        setMode(saved)
+        let start = ["__saved": saved,
+                     "__hist": UserDefaults.standard.string(forKey: "hist"),
+                     "__log": Store.data("log").flatMap { String(data: $0, encoding: .utf8) }]
+        for (name, value) in start {
+            guard let value, let js = quoted(value) else { continue }
+            u.addUserScript(WKUserScript(source: "window.\(name)=\(js);", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
+        if let saved {
+            UserDefaults.standard.set(saved, forKey: "state")
+            share(saved)
+        }
+        if ActivityAuthorizationInfo.supported {
+            u.addUserScript(WKUserScript(source: "window.__island=true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
+        if GlassBars.available {
+            u.addUserScript(WKUserScript(source: "window.__glass=true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
+        for (id, picture) in Photos.all() {
+            u.addUserScript(photoScript(id, picture))
+            if Store.data("photo-" + id) == nil { Photos.share(id, picture) }
+        }
+    }
+
+    /// For a window that iOS has thrown away. Its page must not go on saving.
+    func close() {
+        closed = true
+        web.configuration.userContentController.removeAllScriptMessageHandlers()
+        web.loadHTMLString("", baseURL: nil)
+    }
+
     private func load() {
+        guard !closed else { return }
+        prepare()
         guard let u = Bundle.main.url(forResource: "index", withExtension: "html"), let html = try? String(contentsOf: u, encoding: .utf8) else { return }
         loaded = false
         // An https base URL gives the page a normal origin for calls to YouTube's API.
@@ -263,9 +333,17 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         Task {
             for _ in 0..<4 {
                 try? await Task.sleep(for: .seconds(3))
-                let r = try? await web.evaluateJavaScript("stack.join()+' ng='+document.documentElement.className+' ok='+document.body.className+' err='+(window.__err||'none')")
+                let r = try? await web.evaluateJavaScript("'key='+S.key+' mine='+S.mine.length+' rev='+S.rev+' '+stack.join()+' ng='+document.documentElement.className+' ok='+document.body.className+' err='+(window.__err||'none')")
                 NSLog("SUBTEST page=%@", r as? String ?? "no answer")
             }
+        }
+        if CommandLine.arguments.contains("-edit"), !edited {
+            edited = true
+            web.evaluateJavaScript("S.key='typed';S.mine=S.mine.slice(0,2);save()")
+        }
+        if CommandLine.arguments.contains("-old"), !edited {
+            edited = true
+            web.evaluateJavaScript("native('save','{\"key\":\"\",\"mine\":[],\"rev\":1}')")
         }
         if CommandLine.arguments.contains("-live") { web.evaluateJavaScript("openFromWidget('')") }
         #endif
@@ -345,6 +423,14 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         guard let b = m.body as? [String: Any], let a = b["a"] as? String, let v = b["v"] as? String else { return }
         switch a {
         case "save":
+            guard Saves.newer(v) else {
+                // An outdated page. Give it the newest data instead of letting it replace that.
+                if Date().timeIntervalSince(refused) > 5 {
+                    refused = Date()
+                    load()
+                }
+                return
+            }
             UserDefaults.standard.set(v, forKey: "state")
             share(v)
             if let s = AppState.parse(Data(v.utf8)) {
@@ -401,8 +487,6 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         Photos.save(a.id, a.data)
         Photos.share(a.id, a.data)
         WidgetCenter.shared.reloadAllTimelines()
-        // The page may have to reload later, and then needs the current picture.
-        web.configuration.userContentController.addUserScript(photoScript(a.id, a.data))
     }
 
     /// The desk clock lies on its side, even when the iPhone's rotation is locked.
