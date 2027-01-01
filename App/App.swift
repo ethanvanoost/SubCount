@@ -377,11 +377,16 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         }
     }
 
-    private func play(_ name: String) {
-        let file = ["pop", "coin", "drum", "horn"].contains(name) ? name : "ding"
+    /// "coin", or "coin|quiet" to let silent mode mute it. Music keeps playing either way.
+    private func play(_ ask: String) {
+        let parts = ask.split(separator: "|").map(String.init), name = parts.first ?? ""
+        let file = ["pop", "coin", "drum", "horn", "win"].contains(name) ? name : "ding"
         guard let u = Bundle.main.url(forResource: file, withExtension: "wav") else { return }
-        // Ambient: silent mode mutes it, and music keeps playing.
-        try? AVAudioSession.sharedInstance().setCategory(.ambient)
+        // A goal is often reached together with a new subscriber: the fanfare goes first.
+        if file != "win", let d = ding, d.isPlaying, d.url?.lastPathComponent == "win.wav" { return }
+        let audio = AVAudioSession.sharedInstance()
+        if parts.contains("quiet") { try? audio.setCategory(.ambient) } else { try? audio.setCategory(.playback, options: .mixWithOthers) }
+        try? audio.setActive(true)
         ding = try? AVAudioPlayer(contentsOf: u)
         ding?.play()
     }

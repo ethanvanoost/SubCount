@@ -66,10 +66,22 @@ struct IslandWidget: Widget {
                 Text(formatCount(a.state.subs, "short")).font(.system(size: 15, weight: .bold, design: .rounded)).monospacedDigit()
                     .foregroundStyle(color(a.state))
             } minimal: {
-                picture(a, 24, 2.5)
+                // Another app shares the Dynamic Island, so there is only a small circle: the count, made to fit.
+                Text(tiny(a.state.subs)).font(.system(size: 13, weight: .bold, design: .rounded)).monospacedDigit()
+                    .lineLimit(1).minimumScaleFactor(0.5).foregroundStyle(color(a.state))
             }
             .widgetURL(link(a.attributes.id))
         }
+    }
+
+    /// At most four characters: 999, 1.5K, 15K, 999K, 1.4M.
+    private func tiny(_ n: Double?) -> String {
+        guard let n else { return "–" }
+        for (unit, letter) in [(1e9, "B"), (1e6, "M"), (1e3, "K")] where n >= unit {
+            let v = n / unit
+            return (v < 10 && Int(v * 10) % 10 > 0 ? "\(Int(v)).\(Int(v * 10) % 10)" : "\(Int(v))") + letter
+        }
+        return "\(Int(n))"
     }
 
     /// With the goal around it, when that is the chosen style.
