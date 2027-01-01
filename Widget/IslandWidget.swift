@@ -31,7 +31,7 @@ struct IslandWidget: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: CountActivity.self) { a in
             HStack(spacing: 14) {
-                IslandPicture(data: a.attributes.pic, size: 56)
+                picture(a, 58, 4.5)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(a.attributes.name).font(.system(size: 15, weight: .semibold)).lineLimit(1)
                     count(a.state, 32)
@@ -48,7 +48,7 @@ struct IslandWidget: Widget {
             .widgetURL(link(a.attributes.id))
         } dynamicIsland: { a in
             DynamicIsland {
-                DynamicIslandExpandedRegion(.leading) { IslandPicture(data: a.attributes.pic, size: 48).padding(.leading, 4) }
+                DynamicIslandExpandedRegion(.leading) { picture(a, 50, 4).padding(.leading, 4) }
                 DynamicIslandExpandedRegion(.trailing) { refresh.padding(.trailing, 4) }
                 DynamicIslandExpandedRegion(.center) {
                     Text(a.attributes.name).font(.system(size: 16, weight: .semibold)).lineLimit(1)
@@ -61,14 +61,23 @@ struct IslandWidget: Widget {
                     }
                 }
             } compactLeading: {
-                IslandPicture(data: a.attributes.pic, size: 24)
+                picture(a, 24, 2.5)
             } compactTrailing: {
                 Text(formatCount(a.state.subs, "short")).font(.system(size: 15, weight: .bold, design: .rounded)).monospacedDigit()
                     .foregroundStyle(color(a.state))
             } minimal: {
-                IslandPicture(data: a.attributes.pic, size: 24)
+                picture(a, 24, 2.5)
             }
             .widgetURL(link(a.attributes.id))
+        }
+    }
+
+    /// With the goal around it, when that is the chosen style.
+    @ViewBuilder private func picture(_ a: ActivityViewContext<CountActivity>, _ size: CGFloat, _ line: CGFloat) -> some View {
+        if a.state.bar == "ring", let goal = a.state.goal, goal > 0, let subs = a.state.subs {
+            GoalRing(part: subs / goal, color: countStyle(a.state.barColor), size: size, line: line) { IslandPicture(data: a.attributes.pic, size: $0) }
+        } else {
+            IslandPicture(data: a.attributes.pic, size: size)
         }
     }
 
@@ -86,13 +95,13 @@ struct IslandWidget: Widget {
     @ViewBuilder private func goal(_ s: CountActivity.ContentState) -> some View {
         if let goal = s.goal, goal > 0, let subs = s.subs {
             VStack(spacing: 4) {
-                ProgressView(value: min(1, max(0, subs / goal))).tint(color(s))
-                HStack {
+                if s.bar != "ring" { GoalBar(style: s.bar ?? "bar", part: subs / goal, color: countStyle(s.barColor), height: 5) }
+                if s.text != false { HStack {
                     Text(subs >= goal ? Lang.t("Goal reached!") : formatCount(goal - subs, s.fmt) + Lang.t(" to go"))
                     Spacer()
                     Text(Lang.t("Goal ") + formatCount(goal, s.fmt))
                 }
-                .font(.system(size: 12, weight: .medium)).monospacedDigit().opacity(0.8)
+                .font(.system(size: 12, weight: .medium)).monospacedDigit().opacity(0.8) }
             }
         }
     }

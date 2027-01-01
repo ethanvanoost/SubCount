@@ -428,7 +428,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
     let raw = UserDefaults.standard.string(forKey: "state") ?? ""
     guard let c = AppState.parse(Data(raw.utf8))?.mine.first else { return web }
     if CommandLine.arguments.contains("-tv") {
-        struct Out: Encodable { let c: Channel; let m = "subs"; let f = "exact"; let both = true; let goal = 1_500_000.0 }
+        struct Out: Encodable { let c: Channel; let m = "subs"; let f = "exact"; let both = true; let goal = 1_500_000.0; let bar = CommandLine.arguments.contains("-dots") ? "dots" : "ring"; let col = "#22e0ff>#ff3d9a" }
         TVModel.shared.connected = true
         TVModel.shared.show(String(data: (try? JSONEncoder().encode(Out(c: c))) ?? Data(), encoding: .utf8) ?? "")
         return UIHostingController(rootView: TVView().frame(width: 390, height: 219))

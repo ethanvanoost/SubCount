@@ -24,7 +24,16 @@ struct AppState: Codable {
         var col: String?
         var font: String?
         var glow: Bool?
+        // Only in the theme: how every goal bar looks.
+        var bar: String?
+        var barCol: String?
+        var hide: [String]?
     }
+
+    func hides(_ part: String) -> Bool { theme?.hide?.contains(part) == true }
+
+    /// nil is white, and "count" follows the count.
+    func barColor(_ id: String) -> String? { theme?.barCol == "count" ? look(id).col : theme?.barCol }
 
     struct Goal: Codable { var n: Double }
     var goals: [String: Goal]?   // by channel id followed by "subs" or "views"

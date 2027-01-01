@@ -11,6 +11,9 @@ struct CountActivity: ActivityAttributes {
         var color: String?
         var time: Date
         var goal: Double?
+        var bar: String?
+        var barColor: String?
+        var text: Bool?
     }
     var id: String
     var name: String
@@ -28,7 +31,7 @@ enum Island {
     static func image() -> UIImage? { Store.data(picture).flatMap(UIImage.init(data:)) }
 
     static func content(_ c: Channel, _ s: AppState) -> ActivityContent<CountActivity.ContentState> {
-        ActivityContent(state: .init(subs: c.subs, fmt: s.fmt, label: Lang.t("subscribers"), color: s.look(c.id).col, time: Date(), goal: s.goals?[c.id + "subs"]?.n), staleDate: nil)
+        ActivityContent(state: .init(subs: c.subs, fmt: s.fmt, label: Lang.t("subscribers"), color: s.look(c.id).col, time: Date(), goal: s.hides("goal") ? nil : s.goals?[c.id + "subs"]?.n, bar: s.theme?.bar, barColor: s.barColor(c.id), text: !s.hides("gtext")), staleDate: nil)
     }
 
     /// Returns false when iOS doesn't allow it.
@@ -63,8 +66,9 @@ enum Island {
     static func update(_ channels: [Channel], _ s: AppState, force: Bool = false) async {
         guard let a = current, let c = channels.first(where: { $0.id == a.attributes.id }) else { return }
         let new = content(c, s), old = a.content.state
-        let same = old.subs == new.state.subs && old.fmt == new.state.fmt && old.color == new.state.color && old.label == new.state.label && old.goal == new.state.goal
-        if same && !force && Date().timeIntervalSince(old.time) < 60 { return }
+        var same = new.state
+        same.time = old.time
+        if same == old && !force && Date().timeIntervalSince(old.time) < 60 { return }
         await a.update(new)
     }
 }

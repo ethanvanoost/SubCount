@@ -10,6 +10,9 @@ import UIKit
         let f: String
         let both: Bool
         let goal: Double?
+        var bar: String?
+        var col: String?
+        var text: Bool?
     }
     @Published private(set) var ask: Ask?
     @Published private(set) var model: CountModel?
@@ -63,7 +66,11 @@ struct TVView: View {
         let subs = a.m == "subs", main = subs ? a.c.subs : a.c.views, other = subs ? a.c.views : a.c.subs
         return VStack(spacing: 0) {
             HStack(spacing: 2.4 * u) {
-                Avatar(image: m.avatar, size: 13 * u)
+                if a.bar == "ring", let goal = a.goal, goal > 0, let main {
+                    GoalRing(part: main / goal, color: countStyle(a.col), size: 19 * u, line: 1.3 * u) { Avatar(image: m.avatar, size: $0) }
+                } else {
+                    Avatar(image: m.avatar, size: 13 * u)
+                }
                 Text(a.c.name).font(.system(size: 6 * u, weight: .semibold)).lineLimit(1)
             }
             Text(formatCount(main, a.f)).font(m.numberFont(34 * u)).foregroundStyle(m.numberColor).shadow(color: m.glow, radius: 2 * u)
@@ -74,14 +81,13 @@ struct TVView: View {
             }
             if let goal = a.goal, goal > 0, let main {
                 VStack(spacing: 1.4 * u) {
-                    Capsule().fill(.white.opacity(0.25)).frame(width: 90 * u, height: 2.4 * u)
-                        .overlay(alignment: .leading) { Capsule().fill(.white).frame(width: 90 * u * min(1, max(0.027, main / goal))) }
-                    HStack {
+                    if a.bar != "ring" { GoalBar(style: a.bar ?? "bar", part: main / goal, color: countStyle(a.col), height: 2.4 * u).frame(width: 90 * u) }
+                    if a.text != false { HStack {
                         Text(main >= goal ? Lang.t("Goal reached!") : formatCount(goal - main, a.f) + Lang.t(" to go"))
                         Spacer()
                         Text(Lang.t("Goal ") + formatCount(goal, a.f))
                     }
-                    .font(.system(size: 3.2 * u, weight: .medium)).monospacedDigit().frame(width: 90 * u)
+                    .font(.system(size: 3.2 * u, weight: .medium)).monospacedDigit().frame(width: 90 * u) }
                 }
                 .padding(.top, 5 * u)
             }
