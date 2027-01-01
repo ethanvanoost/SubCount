@@ -9,6 +9,9 @@ prefs() { adb shell run-as $P cat shared_prefs/subcount.xml; }
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 adb logcat -c
 adb shell am start -W -n $P/.IconRed; shot tour 12
+adb shell input tap 940 218; sleep 3; adb shell input tap 540 2236; shot skipped 4
+echo "saved after the tour: $(prefs | grep -o 'seen&quot;:true' | head -1) $(prefs | grep -oE 'rev&quot;:[0-9]+' | head -1)" > out/test.txt
+adb shell am force-stop $P; adb shell am start -W -n $P/.IconRed; shot again 9
 adb shell am force-stop $P
 python3 - <<'PY'
 import json,html
@@ -20,11 +23,13 @@ adb push /tmp/p.xml /data/local/tmp/p.xml && adb shell "cat /data/local/tmp/p.xm
 adb shell am start -W -n $P/.IconRed; shot home 9
 send home
 adb shell am start -W -n $P/.DrawActivity; shot cards 9; send cards
-echo "before: $(prefs | grep -o 'rev&quot;:[0-9]*' | head -1)" > out/test.txt
-adb shell am force-stop $P; adb shell am start -W -n $P/.IconRed; sleep 7
-echo "after: $(prefs | grep -o 'rev&quot;:[0-9]*' | head -1) channels: $(prefs | grep -o 'UC[a-z]*&quot;,&quot;name' | wc -l)" >> out/test.txt
+# reorder nothing, just change the number style in Settings, then restart
+adb shell am start -W -n $P/.IconRed; sleep 5; adb shell input tap 768 218; sleep 4; adb shell input tap 780 740; shot style 3
+echo "changed: $(prefs | grep -oE 'fmt&quot;:&quot;[a-z]+' | head -1) $(prefs | grep -oE 'rev&quot;:[0-9]+' | head -1)" >> out/test.txt
+adb shell am force-stop $P; adb shell am start -W -n $P/.IconRed; shot restarted 8
+echo "after restart: $(prefs | grep -oE 'fmt&quot;:&quot;[a-z]+' | head -1) $(prefs | grep -oE 'rev&quot;:[0-9]+' | head -1) channels $(prefs | grep -o 'Kitchen\|Trains\|Forge\|Tiny' | sort -u | wc -l)" >> out/test.txt
 send data
-adb shell am start -W -n $P/.MainActivity --esa open UCaaaaaaaaaaaaaaaaaaaaaa; shot live 7
+adb shell am start -W -n $P/.MainActivity --esa open UCaaaaaaaaaaaaaaaaaaaaaa; shot live 16
 adb shell input keyevent BACK; sleep 1; adb shell input keyevent BACK; sleep 1; shot back 1; send part
 adb shell am start -W -n $P/.MainActivity -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "https://youtu.be/abc"; shot shared 4
 adb shell am start -W -n $P/.MainActivity --esa open UCaaaaaaaaaaaaaaaaaaaaaa,UCbbbbbbbbbbbbbbbbbbbbbb; shot versus 6
